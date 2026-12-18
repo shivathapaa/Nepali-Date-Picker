@@ -85,7 +85,7 @@ npm run build        # static site into sample/jsApp/dist/
 npm run preview      # serve that build locally
 ```
 
-Requires **Node.js 18 or newer**.
+Requires **Node.js 20.19+ or 22.12+**.
 
 To check what a real `npm install` would give instead, run `npm run verify:pack` in `js/`: it packs
 both packages into tarballs, installs them into a throwaway consumer, round-trips a conversion and

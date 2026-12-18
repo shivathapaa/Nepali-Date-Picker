@@ -15,6 +15,6 @@
     "clean": "rm -rf packages/*/dist packages/*/node_modules node_modules"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   }
 }
