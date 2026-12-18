@@ -29,6 +29,20 @@ extensions.configure<org.jetbrains.dokka.gradle.DokkaExtension> {
     moduleName.set("Nepali Date Picker")
 }
 
+// The Kotlin Gradle plugin pins the mocha and karma tooling that runs the Kotlin/JS tests. These
+// resolutions lift dependencies of mocha and karma-webpack to releases without known advisories,
+// each still offering the calls those runners make. karma's own glob 7 stays: later glob releases
+// drop the callback API and the synchronous Glob class that karma and rimraf rely on.
+plugins.withType<org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin> {
+    the<org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension>().apply {
+        resolution("**/mocha/serialize-javascript", "7.1.5")
+        resolution("**/mocha/diff", "8.0.4")
+        resolution("**/mocha/glob", "15.0.8")
+        resolution("**/mocha/minimatch", "11.0.18")
+        resolution("**/karma-webpack/minimatch", "11.0.18")
+    }
+}
+
 /**
  * Full verification across every leaf subproject. Includes browser tests
  * (`jsBrowserTest`, `wasmJsBrowserTest`) which require Chrome installed on
