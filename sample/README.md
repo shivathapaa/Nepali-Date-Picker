@@ -65,7 +65,7 @@ dependencies and can take several minutes; later runs are fast.
 - **Android Studio** or the Android SDK for `androidApp` (`minSdk` 24, `compileSdk` 37.1).
 - **Xcode** on macOS for `iosApp` and `iosSwiftApp`.
 - **Node.js 20.19+ or 22.12+** for `jsApp`.
-- **Flutter 3.44 or newer** for `flutterApp` (Android and iOS only; the plugin bridges the compiled binaries, so web and desktop have no path to them).
+- **Flutter 3.47 or newer** for `flutterApp` (Android and iOS only; the plugin bridges the compiled binaries, so web and desktop have no path to them).
 
 ## Which one should I run?
 
