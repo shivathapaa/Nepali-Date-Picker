@@ -356,10 +356,10 @@ object NepaliDateConverter {
      * @param endDate The ending date.
      * @return The number of days between the two dates, negative when [endDate] comes before
      * [startDate].
-     * @throws IllegalArgumentException if either date's year is outside
-     * [NepaliCalendarDefaults.NepaliYearRange], its month is outside 1..12, or its day is outside
-     * 1..32. A day the month does not have, such as the 32nd of a 31-day month, is not rejected
-     * and counts on into the next month.
+     * @throws IllegalArgumentException if either date is not a date in the supported Bikram Sambat
+     * calendar: its year is outside [NepaliCalendarDefaults.NepaliYearRange], its month is outside
+     * 1..12, or its day is past the length that month has in that year, which the conversion table
+     * sets anywhere from 29 to 32 days.
      */
     fun getNepaliDaysInBetween(startDate: SimpleDate, endDate: SimpleDate): Int {
         return calendarModel.nepaliDaysInBetween(startDate, endDate)

@@ -358,9 +358,10 @@ internal object DateConverters {
      * @param endDate The ending date.
      * @return The number of days between the two dates, negative when [endDate] comes before
      *         [startDate].
-     * @throws IllegalArgumentException if either date's year is outside
-     *         [NepaliCalendarDefaults.NepaliYearRange], its month is outside 1..12, or its day is
-     *         outside 1..32. A day the month does not have still counts, on into the next month.
+     * @throws IllegalArgumentException if either date is not a date in the supported Bikram Sambat
+     *         calendar: its year is outside [NepaliCalendarDefaults.NepaliYearRange], its month is
+     *         outside 1..12, or its day is past the length that month has in that year, which the
+     *         table sets anywhere from 29 to 32 days.
      */
     fun nepaliDaysInBetween(startDate: SimpleDate, endDate: SimpleDate): Int {
         val referenceYear: Int
@@ -371,16 +372,10 @@ internal object DateConverters {
             referenceYear = startDate.year
         }
 
-        if (!isNepaliCalendarInConversionRange(
-                startDate.year,
-                startDate.month,
-                startDate.dayOfMonth
-            )
-            || !isNepaliCalendarInConversionRange(endDate.year, endDate.month, endDate.dayOfMonth)
-        ) {
+        if (!isExistingNepaliDate(startDate) || !isExistingNepaliDate(endDate)) {
             throw IllegalArgumentException(
-                "Out of Range: Nepali start year ${startDate.year} or end year " +
-                        "${endDate.year} is out of range to compare. Check range value from NepaliDatePickerDefaults."
+                "Out of Range: Nepali start date $startDate or end date $endDate is not a date " +
+                        "in the supported Bikram Sambat calendar."
             )
         }
 
@@ -399,6 +394,15 @@ internal object DateConverters {
 
         return endOffset - startOffset
     }
+
+    /**
+     * Whether [date] is a date in the supported Bikram Sambat calendar. A month runs 29 to 32 days
+     * depending on the year, so the day is held to the table's length for that month rather than
+     * to the 32 any month could have.
+     */
+    private fun isExistingNepaliDate(date: SimpleDate): Boolean =
+        isNepaliCalendarInConversionRange(date.year, date.month, date.dayOfMonth) &&
+                date.dayOfMonth <= supportedNepaliDaysInMonthArray(date.year)[date.month]
 
     private fun getCustomCalendarUsingDayMonthYear(
         year: Int,

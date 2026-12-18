@@ -10,6 +10,7 @@
 
 package dev.shivathapaa.nepalidatepickerkmp
 
+import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliCalendarDefaults
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliCalendarModel
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDateConverter
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
@@ -234,6 +235,48 @@ class DateArithmeticTests {
                 SimpleDate(2081, 1, 1),
                 SimpleDate(2101, 1, 1)
             )
+        }
+    }
+
+    @Test
+    fun nepaliDaysInBetween_aDayTheMonthDoesNotHave_throws() {
+        // Baisakh 2081 has 31 days, so its 32nd is not a date at either end of the span. It used
+        // to pass the 1..32 check and count on into Jestha.
+        assertEquals(31, NepaliDateConverter.getTotalDaysInNepaliMonth(2081, 1))
+        assertFailsWith<IllegalArgumentException> {
+            NepaliDateConverter.getNepaliDaysInBetween(SimpleDate(2081, 1, 1), SimpleDate(2081, 1, 32))
+        }
+        assertFailsWith<IllegalArgumentException> {
+            NepaliDateConverter.getNepaliDaysInBetween(SimpleDate(2081, 1, 32), SimpleDate(2081, 2, 1))
+        }
+    }
+
+    @Test
+    fun nepaliDaysInBetween_the32ndOfA32DayMonth_isAccepted() {
+        assertEquals(32, NepaliDateConverter.getTotalDaysInNepaliMonth(2081, 4))
+        assertEquals(
+            1,
+            NepaliDateConverter.getNepaliDaysInBetween(SimpleDate(2081, 4, 32), SimpleDate(2081, 5, 1))
+        )
+    }
+
+    @Test
+    fun nepaliDaysInBetween_everyMonth_acceptsItsLastDayAndRefusesTheDayAfter() {
+        // Month lengths come from the conversion table and run 29 to 32 days by year, so every
+        // month of every supported year is held to its own length rather than a sample.
+        for (year in NepaliCalendarDefaults.NepaliYearRange) {
+            for (month in 1..12) {
+                val lastDay = NepaliDateConverter.getTotalDaysInNepaliMonth(year, month)
+                val first = SimpleDate(year, month, 1)
+                assertEquals(
+                    lastDay - 1,
+                    NepaliDateConverter.getNepaliDaysInBetween(first, SimpleDate(year, month, lastDay)),
+                    "$year-$month"
+                )
+                assertFailsWith<IllegalArgumentException>("$year-$month") {
+                    NepaliDateConverter.getNepaliDaysInBetween(first, SimpleDate(year, month, lastDay + 1))
+                }
+            }
         }
     }
 
