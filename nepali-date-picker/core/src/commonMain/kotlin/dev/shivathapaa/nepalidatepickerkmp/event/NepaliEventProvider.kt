@@ -25,8 +25,7 @@ import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
  *
  * This library ships **no data** by design. Nepali holiday lists change year to year and every
  * institution keeps its own, so nothing here could be right for long. Implement this with your own
- * source (a static map, a CMS, an HR API, the Patro paid catalog) and hand it to
- * [NepaliCalendarPolicy].
+ * source (a static map, a CMS, an HR API) and hand it to [NepaliCalendarPolicy].
  *
  * Implementations must:
  *   - return a stable [Set] for a given [year] (calling twice should yield the same contents),
@@ -48,9 +47,6 @@ import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
  *     override fun events(year: Int): Set<NepaliCalendarEvent> = byYear[year].orEmpty()
  * }
  * ```
- *
- * The reference paid implementation is `dev.shivathapaa.patro:patro-calendar`, which ships curated
- * holiday and festival data alongside its inline calendar UI.
  */
 @Stable
 interface NepaliEventProvider {
