@@ -3,7 +3,7 @@ description: >-
   Nepali (Bikram Sambat) date picker and BS/AD conversion engine for Flutter,
   bridging the compiled Kotlin Multiplatform library: Material3 pickers,
   formatting and events.
-version: 3.3.0
+version: 3.4.0
 homepage: https://github.com/shivathapaa/Nepali-Date-Picker
 repository: https://github.com/shivathapaa/Nepali-Date-Picker
 issue_tracker: https://github.com/shivathapaa/Nepali-Date-Picker/issues

@@ -15,7 +15,7 @@ library. The exact same engine ships to Maven Central, Swift Package Manager and
 
 ```yaml
 dependencies:
-  nepali_date_picker_kmp: ^3.3.0
+  nepali_date_picker_kmp: ^3.4.0
 ```
 
 Android needs `compileSdk 37.1`, `minSdk 24` or later and the Kotlin Gradle plugin 2.4 or newer.
