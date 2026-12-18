@@ -70,7 +70,7 @@ object MonthCalendarSerializer : KSerializer<MonthCalendar> {
                     3 -> { totalDaysInMonth = decodeIntElement(descriptor, 3); bits = bits or 4 }
                     4 -> { firstDayOfMonth = decodeIntElement(descriptor, 4); bits = bits or 8 }
                     5 -> { lastDayOfMonth = decodeIntElement(descriptor, 5); bits = bits or 16 }
-                    6 -> decodeIntElement(descriptor, 6)
+                    6 -> { val _ = decodeIntElement(descriptor, 6) }
                     CompositeDecoder.DECODE_DONE -> break
                     else -> throw SerializationException("Unexpected index $idx for MonthCalendar")
                 }
