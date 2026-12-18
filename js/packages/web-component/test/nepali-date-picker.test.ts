@@ -72,6 +72,16 @@ describe('<nepali-date-picker>', () => {
     expect(label?.textContent?.trim()).toBe(getBsMonthName(3, 'full', 'ne'));
   });
 
+  // A speech user names a cell by the number on it, so that number has to be part of the label.
+  it('names every Nepali day cell with the number it shows', async () => {
+    const el = await mount({ value: '2081-03-15', language: 'ne' });
+    const cells = [...el.renderRoot.querySelectorAll<HTMLButtonElement>('button.day:not(.adjacent)')];
+    expect(cells.length).toBeGreaterThan(0);
+    for (const cell of cells) {
+      expect(cell.getAttribute('aria-label')).toContain(cell.textContent!.trim());
+    }
+  });
+
   it('disables days outside the min/max range', async () => {
     const el = await mount({ value: '2081-01-15', min: '2081-01-10', max: '2081-01-20' });
     expect(dayByText(el, '5').getAttribute('aria-disabled')).toBe('true');

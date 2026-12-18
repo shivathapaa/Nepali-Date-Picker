@@ -196,13 +196,14 @@ export const calendarStyles = css`
   .day .primary {
     transform: translate(-2px, -2px);
   }
+  /* The corner number takes the cell's own colour at full strength, so it keeps the large number's
+     contrast on a selected, range-end or marked day; its size and corner set it apart. */
   .day .secondary {
     position: absolute;
     right: 4px;
     bottom: 3px;
     font-size: 0.62rem;
     line-height: 1;
-    opacity: 0.75;
   }
   .day.today {
     box-shadow: inset 0 0 0 1.5px var(--_ndp-today-ring);

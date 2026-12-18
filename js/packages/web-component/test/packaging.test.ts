@@ -147,4 +147,14 @@ describe('theming', () => {
       }
     }
   });
+
+  // At 75% the corner number fell to about 3:1 on a selected, range-end or marked day.
+  it('draws the corner number of a paired cell at full strength', () => {
+    const css = calendarStyles.cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+    const rules = [...css.matchAll(/([^{}]*\.secondary(?![\w-])[^{}]*)\{([^}]*)\}/g)];
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [, selector, body] of rules) {
+      expect(body, selector!.trim()).not.toMatch(/opacity/);
+    }
+  });
 });

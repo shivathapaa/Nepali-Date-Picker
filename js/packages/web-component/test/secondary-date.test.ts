@@ -260,6 +260,25 @@ describe('paired dates', () => {
       `${getBsMonthName(nepali!.month, 'full', 'en')} ${nepali!.dayOfMonth}, ${nepali!.year}`,
     );
   });
+
+  it('speaks both dates of a Nepali cell in the digits the cell shows', async () => {
+    const el = await mount<NepaliDatePicker>('nepali-date-picker', {
+      value: iso(MONTH, 15),
+      language: 'ne',
+      'show-secondary-date': '',
+    });
+    const [first] = ownCells(el);
+    const gregorian = getAdCalendarsInBsMonth(MONTH.year, MONTH.month)[0];
+    const label = first!.getAttribute('aria-label') ?? '';
+    const year = (value: number): string => localizeDigits(String(value), 'devanagari');
+
+    expect(label).toContain(
+      `${getBsMonthName(MONTH.month, 'full', 'ne')} ${textOf(first!, '.primary')}, ${year(MONTH.year)}`,
+    );
+    expect(label).toContain(
+      `${getAdMonthName(gregorian.month, 'full', 'ne')} ${textOf(first!, '.secondary')}, ${year(gregorian.year)}`,
+    );
+  });
 });
 
 describe('paired dates in the other elements', () => {
