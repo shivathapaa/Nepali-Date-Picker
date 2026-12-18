@@ -40,6 +40,9 @@ internal val TimeFormatTokens = listOf(
     "SSSS", "SSS", "SS", "S", "a", "A"
 )
 
+/** A nanosecond count is a nine-digit fraction of a second, which the S tokens read from the left. */
+private const val NanosecondDigits = 9
+
 internal val dateTokenRegex: Regex = tokenRegex(DateFormatTokens)
 internal val timeTokenRegex: Regex = tokenRegex(TimeFormatTokens)
 internal val dateTimeTokenRegex: Regex = tokenRegex(DateFormatTokens + TimeFormatTokens)
@@ -92,10 +95,12 @@ internal fun timeFormatReplacements(
     val second = time.second.toString()
     val second2Digit = time.second.toString().padStart(2, '0')
 
-    val nanoStr = time.nanosecond.toString().take(1)
-    val nanoStr2Digit = time.nanosecond.toString().padStart(2, '0').take(2)
-    val nanoStr3Digit = time.nanosecond.toString().padStart(3, '0').take(3)
-    val nanoStr4Digit = time.nanosecond.toString().padStart(4, '0').take(4)
+    // Padded to all nine digits before the S tokens take theirs, so 5 ms reads 005, not 500.
+    val fraction = time.nanosecond.toString().padStart(NanosecondDigits, '0')
+    val nanoStr = fraction.take(1)
+    val nanoStr2Digit = fraction.take(2)
+    val nanoStr3Digit = fraction.take(3)
+    val nanoStr4Digit = fraction.take(4)
 
     val amPm = when (language) {
         NepaliDatePickerLang.NEPALI -> nepaliDayPeriod(hour)

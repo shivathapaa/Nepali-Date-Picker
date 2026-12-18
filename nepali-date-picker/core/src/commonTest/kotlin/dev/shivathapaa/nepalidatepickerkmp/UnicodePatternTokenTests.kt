@@ -128,6 +128,41 @@ class UnicodePatternTokenTests {
     }
 
     @Test
+    fun fractionalSeconds_readTheNanosecondAsANineDigitFraction() {
+        // Regression: the S tokens took the leading digits of the bare number, so 5 ms printed
+        // 500 and 123 ns printed 123. Each row is what S, SS, SSS and SSSS must print.
+        val expected = mapOf(
+            5_000_000 to listOf("0", "00", "005", "0050"),
+            50_000_000 to listOf("0", "05", "050", "0500"),
+            123 to listOf("0", "00", "000", "0000"),
+            0 to listOf("0", "00", "000", "0000"),
+            123_456_789 to listOf("1", "12", "123", "1234")
+        )
+        val tokens = listOf("S", "SS", "SSS", "SSSS")
+        for ((nanosecond, digits) in expected) {
+            val withFraction = SimpleTime(hour = 14, minute = 45, second = 15, nanosecond = nanosecond)
+            tokens.zip(digits).forEach { (token, want) ->
+                assertEquals(
+                    want,
+                    NepaliDateConverter.formatTimeByUnicodePattern(token, withFraction, english),
+                    "nanosecond $nanosecond, token $token"
+                )
+            }
+        }
+    }
+
+    @Test
+    fun fractionalSeconds_keepTheirLeadingZerosInDevanagari() {
+        val fiveMilliseconds = SimpleTime(hour = 14, minute = 45, second = 15, nanosecond = 5_000_000)
+        assertEquals(
+            "००५",
+            NepaliDateConverter.formatTimeByUnicodePattern(
+                "SSS", fiveMilliseconds, NepaliDatePickerLang.NEPALI
+            )
+        )
+    }
+
+    @Test
     fun longerTokenWins_whenAShorterOneIsItsPrefix() {
         assertEquals("2081", nepaliDate("yyyy"))
         assertEquals("81", nepaliDate("yy"))
