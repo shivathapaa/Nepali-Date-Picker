@@ -124,6 +124,7 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 const tags = [
+  'nepali-calendar',
   'nepali-date-picker',
   'nepali-date-range-picker',
   'nepali-date-picker-dialog',
