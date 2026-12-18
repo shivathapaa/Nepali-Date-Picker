@@ -88,7 +88,7 @@ kotlin {
         // js uses the platform Intl API for time zones, so the published npm package
         // has zero dependencies. wasmJs still relies on @js-joda/timezone for zone data.
         wasmJsMain.dependencies {
-            npm("@js-joda/timezone", "2.25.0")
+            npm("@js-joda/timezone", "3.2.1")
         }
     }
 }
