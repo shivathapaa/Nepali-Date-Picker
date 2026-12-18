@@ -112,4 +112,25 @@ tasks.register<Sync>("packJsCore") {
         filter { line -> if (line.startsWith("//# sourceMappingURL=")) "" else line }
     }
     into(rootProject.layout.projectDirectory.dir("js/packages/core/dist"))
+
+    // Kotlin/JS also writes a module for every transitive dependency, and the ones the package
+    // entry never imports are empty stubs. Only the modules the entry reaches through its static
+    // imports ship; the entry name is the `main` of js/packages/core/package.json.
+    val entry = "NepaliDatePickerKmp-nepali-date-picker-core.mjs"
+    val relativeImport = Regex("""(?:\bfrom|\bimport)\s*\(?\s*['"]\./([^'"]+\.mjs)['"]""")
+    doLast {
+        val modules = destinationDir.listFiles { file -> file.extension == "mjs" }.orEmpty()
+            .associateBy { it.name }
+        val reached = mutableSetOf<String>()
+        val pending = ArrayDeque(listOf(entry))
+        while (pending.isNotEmpty()) {
+            val name = pending.removeFirst()
+            val module = modules[name] ?: continue
+            if (reached.add(name)) {
+                relativeImport.findAll(module.readText()).mapTo(pending) { it.groupValues[1] }
+            }
+        }
+        check(entry in reached) { "packJsCore: $entry is missing from $destinationDir" }
+        modules.filterKeys { it !in reached }.values.forEach { it.delete() }
+    }
 }
