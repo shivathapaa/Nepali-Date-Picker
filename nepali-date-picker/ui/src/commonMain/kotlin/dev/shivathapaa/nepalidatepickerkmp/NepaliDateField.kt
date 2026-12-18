@@ -20,6 +20,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -36,12 +38,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.window.DialogProperties
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.CalendarViewAdapter
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliCalendarDefaults
@@ -55,7 +57,6 @@ import dev.shivathapaa.nepalidatepickerkmp.data.CustomCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateFormatter.Pattern
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
-import dev.shivathapaa.nepalidatepickerkmp.data.latinDigitOrNull
 import dev.shivathapaa.nepalidatepickerkmp.data.toSimpleDate
 import dev.shivathapaa.nepalidatepickerkmp.icons.NepaliIcons
 
@@ -65,9 +66,9 @@ import dev.shivathapaa.nepalidatepickerkmp.icons.NepaliIcons
  * The field accepts both Latin (`2082/02/14`) and Devanagari (`२०८२/०२/१४`) digit
  * input regardless of [locale]; output digit script always follows
  * [NepaliDateLocale.resolvedDigitScript]. Users type digits only - separators are
- * inserted by a [VisualTransformation], so the underlying state holds 8 ASCII digits.
+ * drawn over the input as it is typed, so the underlying state holds 8 ASCII digits.
  *
- * Validation pipeline (runs on every keystroke):
+ * Validation pipeline (runs after every edit to the typed digits):
  *   1. Length < 8 digits → emit `null`, [isError] stays as the caller passed it.
  *   2. Length == 8 → parse with [dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateFormatter]. Parse failure → emit `null`
  *      with a non-empty error surfaced to the caller via the supplied [isError].
@@ -81,8 +82,9 @@ import dev.shivathapaa.nepalidatepickerkmp.icons.NepaliIcons
  * [supportingText] yourself based on the surface API exposed by your form layer.
  *
  * @param value externally-controlled selection. `null` means "no date".
- * @param onValueChange invoked on every keystroke with the parsed-and-validated
- *   [SimpleDate]?. `null` indicates "input is incomplete or invalid".
+ * @param onValueChange invoked after every edit to the typed digits, including paste, undo and
+ *   redo, with the parsed-and-validated [SimpleDate]?. `null` indicates "input is incomplete or
+ *   invalid".
  * @param dateFormat input/display pattern. See [Pattern] for the supported set.
  * @param yearRange BS year range the field will accept. Out-of-range parses emit null.
  * @param selectableDates predicate that further restricts which dates the field accepts.
@@ -142,63 +144,38 @@ fun NepaliDateTextField(
         value.toDisplayedDate(adapter)?.toDigitString(dateFormat) ?: ""
     }
 
-    var text by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(TextFieldValue(text = displayedDigits))
+    val textState = rememberSaveable(saver = TextFieldState.Saver) {
+        TextFieldState(initialText = displayedDigits, initialSelection = TextRange.Zero)
     }
+    val edits = remember(textState) { NepaliDateFieldEdits(textState) }
 
     // External value change (e.g. dialog confirmed) syncs into local state.
     LaunchedEffect(displayedDigits) {
-        if (text.text != displayedDigits) {
-            text = TextFieldValue(
-                text = displayedDigits,
-                selection = TextRange(displayedDigits.length)
+        if (!textState.text.contentEquals(displayedDigits)) edits.write(displayedDigits)
+    }
+
+    LaunchedEffect(edits, adapter, dateFormat) {
+        edits.collect { digits ->
+            onValueChangeUpdated(
+                resolveTypedDate(digits, dateFormat, adapter, selectableDatesUpdated)
             )
         }
     }
 
-    OutlinedTextField(
-        value = text,
-        onValueChange = { input ->
-            val filtered = sanitizeDigits(input.text, maxDigits = dateFormat.digitCount)
-            // Preserve cursor at end after filtering - keystrokes are append-mostly.
-            val newSelection = if (input.selection.collapsed && input.selection.end == input.text.length) {
-                TextRange(filtered.length)
-            } else {
-                val clampedStart = input.selection.start.coerceAtMost(filtered.length)
-                val clampedEnd = input.selection.end.coerceAtMost(filtered.length)
-                TextRange(clampedStart, clampedEnd)
-            }
-            text = TextFieldValue(text = filtered, selection = newSelection)
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
 
-            if (filtered.length < dateFormat.digitCount) {
-                onValueChangeUpdated(null)
-                return@OutlinedTextField
-            }
-            // 8 ASCII digits in pattern order - go straight to SimpleDate without round-tripping
-            // through NepaliDateFormatter.parse (which would re-validate identical envelope rules).
-            val parsed = parseDigits(filtered, dateFormat)
-            if (parsed == null || parsed.year !in adapter.yearRange) {
-                onValueChangeUpdated(null)
-                return@OutlinedTextField
-            }
-            // Resolve to the canonical Bikram Sambat date: that is both what selectableDates judges
-            // and what the caller receives, whichever calendar was typed.
-            val canonicalCalendar: CustomCalendar? =
-                adapter.calendarOf(parsed)?.let(adapter::toCanonical)
-            if (canonicalCalendar == null ||
-                !selectableDatesUpdated.isSelectableYear(canonicalCalendar.year) ||
-                !selectableDatesUpdated.isSelectableDate(canonicalCalendar)
-            ) {
-                onValueChangeUpdated(null)
-                return@OutlinedTextField
-            }
-            onValueChangeUpdated(canonicalCalendar.toSimpleDate())
-        },
+    OutlinedTextField(
+        state = textState,
         modifier = modifier,
         enabled = enabled,
         readOnly = readOnly,
         textStyle = textStyle,
-        label = label,
+        label = if (label != null) {
+            { label() }
+        } else {
+            null
+        },
         placeholder = placeholder,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
@@ -206,12 +183,21 @@ fun NepaliDateTextField(
         suffix = suffix,
         supportingText = supportingText,
         isError = isError,
-        visualTransformation = remember(dateFormat, locale) {
+        inputTransformation = remember(dateFormat) {
+            NepaliDateDigitsInputTransformation(maxDigits = dateFormat.digitCount)
+        },
+        outputTransformation = remember(dateFormat, locale) {
             NepaliDateMaskTransformation(dateFormat, locale.resolvedDigitScript)
         },
         keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        singleLine = true,
+        onKeyboardAction = remember(keyboardActions, keyboardOptions, focusManager, keyboardController) {
+            keyboardActions.toKeyboardActionHandler(
+                imeAction = keyboardOptions.imeAction,
+                focusManager = focusManager,
+                keyboardController = keyboardController
+            )
+        },
+        lineLimits = TextFieldLineLimits.SingleLine,
         shape = shape,
         interactionSource = interactionSource,
         colors = colors,
@@ -357,18 +343,33 @@ fun NepaliDateField(
 
 // internals
 
-// NepaliDateMaskTransformation lives in its own file (same package) so
-// NepaliDateInputContent in NepaliDateInput.kt can share it.
-
-/** Sanitize input: strip non-digits, fold Devanagari → Latin, cap length. */
-private fun sanitizeDigits(raw: String, maxDigits: Int): String {
-    val builder = StringBuilder(raw.length)
-    for (ch in raw) {
-        if (builder.length >= maxDigits) break
-        val latin = ch.latinDigitOrNull() ?: continue
-        builder.append(latin)
+/**
+ * The Bikram Sambat date that [digits] spell in [dateFormat], typed in [adapter]'s calendar.
+ *
+ * `null` while the digits are incomplete, do not form a month 1..12 and day 1..32, fall outside
+ * the adapter's year range, are not a real day in its calendar, or are rejected by
+ * [selectableDates].
+ */
+private fun resolveTypedDate(
+    digits: String,
+    dateFormat: Pattern,
+    adapter: CalendarViewAdapter,
+    selectableDates: NepaliSelectableDates,
+): SimpleDate? {
+    // 8 ASCII digits in pattern order go straight to SimpleDate, without round-tripping through
+    // NepaliDateFormatter.parse, which would re-validate the same envelope rules.
+    val parsed = parseDigits(digits, dateFormat) ?: return null
+    if (parsed.year !in adapter.yearRange) return null
+    // Resolve to the canonical Bikram Sambat date: that is both what selectableDates judges and
+    // what the caller receives, whichever calendar was typed.
+    val canonicalCalendar: CustomCalendar =
+        adapter.calendarOf(parsed)?.let(adapter::toCanonical) ?: return null
+    if (!selectableDates.isSelectableYear(canonicalCalendar.year) ||
+        !selectableDates.isSelectableDate(canonicalCalendar)
+    ) {
+        return null
     }
-    return builder.toString()
+    return canonicalCalendar.toSimpleDate()
 }
 
 /**

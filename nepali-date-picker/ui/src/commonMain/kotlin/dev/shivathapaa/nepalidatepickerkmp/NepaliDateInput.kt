@@ -20,21 +20,23 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.CalendarViewAdapter
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliCalendarModel
@@ -128,46 +130,47 @@ internal fun NepaliDateInputTextField(
     // survive one, and it does not react to the selection going null part-way through typing.
     val calendarEra = adapter.calendarSystem.era
     val errorText = rememberSaveable(calendarEra) { mutableStateOf("") }
-    var text by
-    rememberSaveable(calendarEra, stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(TextFieldValue(text = displayedDigits, selection = TextRange(0, 0)))
+    val textState = rememberSaveable(calendarEra, saver = TextFieldState.Saver) {
+        TextFieldState(initialText = displayedDigits, initialSelection = TextRange.Zero)
+    }
+    val edits = remember(textState) { NepaliDateFieldEdits(textState) }
+
+    val adapterUpdated by rememberUpdatedState(adapter)
+    val validatorUpdated by rememberUpdatedState(nepaliDateInputValidator)
+    val onDateSelectionChangeUpdated by rememberUpdatedState(onDateSelectionChange)
+
+    LaunchedEffect(edits) {
+        edits.collect { input ->
+            val trimmedText = input.trim()
+            if (
+                trimmedText.isEmpty() ||
+                trimmedText.length < LengthOfCharOfFormattedInputDate
+            ) {
+                errorText.value = ""
+                onDateSelectionChangeUpdated(null)
+            } else {
+                val parsedDate = adapterUpdated.parse(trimmedText)
+                errorText.value =
+                    validatorUpdated.validate(
+                        dateToValidate = parsedDate,
+                        nepaliDateInputIdentifier = nepaliDateInputIdentifier
+                    )
+                // Set the parsed date only if the error validation returned an empty string.
+                // Otherwise, set it to null, as the validation failed. The selection is always
+                // stored in Bikram Sambat, whichever calendar was typed.
+                onDateSelectionChangeUpdated(
+                    if (errorText.value.isEmpty()) {
+                        parsedDate?.let(adapterUpdated::toCanonical)
+                    } else {
+                        null
+                    }
+                )
+            }
+        }
     }
 
     OutlinedTextField(
-        value = text,
-        onValueChange = { input ->
-            if (
-                input.text.length <= LengthOfCharOfFormattedInputDate &&
-                input.text.all { it.isDigit() }
-            ) {
-                text = input
-                val trimmedText = input.text.trim()
-                if (
-                    trimmedText.isEmpty() ||
-                    trimmedText.length < LengthOfCharOfFormattedInputDate
-                ) {
-                    errorText.value = ""
-                    onDateSelectionChange(null)
-                } else {
-                    val parsedDate = adapter.parse(trimmedText)
-                    errorText.value =
-                        nepaliDateInputValidator.validate(
-                            dateToValidate = parsedDate,
-                            nepaliDateInputIdentifier = nepaliDateInputIdentifier
-                        )
-                    // Set the parsed date only if the error validation returned an empty string.
-                    // Otherwise, set it to null, as the validation failed. The selection is always
-                    // stored in Bikram Sambat, whichever calendar was typed.
-                    onDateSelectionChange(
-                        if (errorText.value.isEmpty()) {
-                            parsedDate?.let(adapter::toCanonical)
-                        } else {
-                            null
-                        }
-                    )
-                }
-            }
-        },
+        state = textState,
         modifier =
             modifier
                 .padding(
@@ -178,21 +181,30 @@ internal fun NepaliDateInputTextField(
                             NepaliDateInputTextNonErroneousBottomPadding
                         }
                 ),
-        label = label,
+        label = if (label != null) {
+            { label() }
+        } else {
+            null
+        },
         placeholder = placeholder,
         supportingText = { if (errorText.value.isNotBlank()) Text(errorText.value) },
         isError = errorText.value.isNotBlank(),
-        visualTransformation = NepaliDateMaskTransformation(
-            pattern = NepaliDateFormatter.Pattern.YYYY_SLASH_MM_SLASH_DD,
-            digitScript = language.defaultDigitScript(),
-        ),
+        inputTransformation = remember {
+            NepaliDateStrictDigitsInputTransformation(maxDigits = LengthOfCharOfFormattedInputDate)
+        },
+        outputTransformation = remember(language) {
+            NepaliDateMaskTransformation(
+                pattern = NepaliDateFormatter.Pattern.YYYY_SLASH_MM_SLASH_DD,
+                digitScript = language.defaultDigitScript(),
+            )
+        },
         keyboardOptions =
             KeyboardOptions(
                 autoCorrectEnabled = false,
                 keyboardType = KeyboardType.Number,
                 imeAction = ImeAction.Done
             ),
-        singleLine = true,
+        lineLimits = TextFieldLineLimits.SingleLine,
         colors = colors.dateTextFieldColors
     )
 }
