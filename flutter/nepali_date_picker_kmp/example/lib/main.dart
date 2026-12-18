@@ -6,7 +6,7 @@
 // Material3 picker and the native dialog. The full multi-page showcase
 // lives in the repository at sample/flutterApp.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
 void main() {

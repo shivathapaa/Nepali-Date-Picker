@@ -2,7 +2,7 @@
 // Use of this source code is governed by the MPL 2.0 license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 import 'package:nepali_date_picker_kmp/src/pickers/platform_picker_view.dart';
