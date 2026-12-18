@@ -92,7 +92,7 @@ embed them directly.
 
 | | |
 | --- | --- |
-| Minimum deployment target | iOS 14, macOS 12 (engine only) |
+| Minimum deployment target | iOS 15, macOS 12 (engine only) |
 | Architectures, `nepali-date-picker` | `ios-arm64` (device), `ios-arm64-simulator` (Apple silicon) |
 | Architectures, `nepali-date-picker-core` | the same two, plus `macos-arm64` |
 | Swift tools | 5.5+ |
@@ -119,8 +119,8 @@ The package vends two products. **Depend on exactly one.**
 
 | Product | Contains | Platforms | Swift import | Download |
 | --- | --- | --- | --- | --- |
-| `nepali-date-picker` | The Compose pickers **plus** the full conversion engine | iOS 14+ | `nepali_date_picker` | ~84 MB |
-| `nepali-date-picker-core` | The conversion engine only, no UI | iOS 14+, macOS 12+ | `nepali_date_picker_core` | ~6 MB |
+| `nepali-date-picker` | The Compose pickers **plus** the full conversion engine | iOS 15+ | `nepali_date_picker` | ~84 MB |
+| `nepali-date-picker-core` | The conversion engine only, no UI | iOS 15+, macOS 12+ | `nepali_date_picker_core` | ~6 MB |
 
 Pick `nepali-date-picker-core` when you build your own SwiftUI or UIKit interface and only need
 BS ↔ AD conversion, month details, formatting and comparison. It is also the only product a

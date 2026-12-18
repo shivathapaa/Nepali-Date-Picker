@@ -48,7 +48,7 @@ jobs:
     # them here is what stops the manifest and the page from drifting apart.
     env:
       SWIFT_TOOLS: '5.5'
-      IOS_MIN: '14'
+      IOS_MIN: '15'
       MACOS_MIN: '12'
       SPM_REPO: shivathapaa/Nepali-Date-Picker-SPM
     steps:
