@@ -6,7 +6,7 @@
 // matching the DemoSection and LabeledValue conventions of the Compose and
 // SwiftUI showcases.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One demo: a headline, a one-sentence subtitle, and the content below a
 /// divider, on its own card.

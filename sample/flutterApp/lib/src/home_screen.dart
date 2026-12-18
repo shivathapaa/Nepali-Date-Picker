@@ -5,7 +5,7 @@
 // The index: a Today readout, then the same four sections in the same order
 // as the Compose and SwiftUI showcases, Pickers, Fields, Events, Engine.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
 import 'screens/calendar_screen.dart';

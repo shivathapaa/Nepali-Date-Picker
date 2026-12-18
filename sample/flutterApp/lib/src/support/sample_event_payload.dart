@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
 /// Everything this sample knows about an event beyond the day it falls on,

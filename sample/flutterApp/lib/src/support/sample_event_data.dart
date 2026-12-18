@@ -6,7 +6,7 @@
 // offsets and colours the SwiftUI sample's SampleEventData carries. Built
 // once per run because the offsets hang off today.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
 import 'sample_defaults.dart';

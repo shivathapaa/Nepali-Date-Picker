@@ -5,7 +5,7 @@
 // The app-bar appearance control: brightness and palette, in the same order
 // and with the same labels and swatches as the Compose and SwiftUI menus.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
 import 'sample_palettes.dart';

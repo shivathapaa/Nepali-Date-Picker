@@ -5,7 +5,7 @@
 // The colour roles behind each sample palette, in the same values the Compose
 // and SwiftUI showcases use, so the three render the same calendar.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
 /// The Material roles the native appearance proxy takes, one set per mode.
