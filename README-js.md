@@ -50,7 +50,7 @@ there is nothing left for the browser to resolve:
 <nepali-date-picker value="2081-05-24"></nepali-date-picker>
 ```
 
-313 kB minified, 82 kB gzipped, all seven elements. It is ES-module only: every browser that
+282 kB minified, 80 kB gzipped, all eight elements. It is ES-module only: every browser that
 implements custom elements also supports module scripts. This file is browser-only; on a server,
 import the package itself (see [Server rendering](#server-rendering)).
 
@@ -65,7 +65,7 @@ import '@nepali-date-picker/web-component';
 
 To register only the element(s) you use, import the matching **subpath** instead. The saving is
 modest: the shared conversion engine is most of the payload, so one element is only a few kB gzipped
-lighter than all seven.
+lighter than all eight.
 
 | Import | Registers |
 | --- | --- |
