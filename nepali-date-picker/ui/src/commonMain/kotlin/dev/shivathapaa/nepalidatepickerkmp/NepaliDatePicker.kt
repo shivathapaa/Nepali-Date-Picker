@@ -1670,7 +1670,9 @@ internal fun NepaliMonth(
  * The number, or the pair of numbers, a day cell draws.
  *
  * A dual-date cell carries the displayed calendar's day at its centre and the other calendar's in
- * the bottom-end corner, which is the corner its dots move away from.
+ * the bottom-end corner, which is the corner its dots move away from. Both numbers take the cell's
+ * content colour at full strength, so the corner number keeps the large one's contrast on a
+ * selected or marked day; its size and corner set it apart.
  */
 @Composable
 internal fun NepaliDayNumbers(
@@ -1706,8 +1708,7 @@ internal fun NepaliDayNumbers(
                 locale = secondaryDateLanguage
             ),
             modifier = Modifier.align(Alignment.BottomEnd)
-                .padding(end = DualDateDayNumberEndPadding)
-                .alpha(SecondaryDayNumberAlpha),
+                .padding(end = DualDateDayNumberEndPadding),
             style = MaterialTheme.typography.labelSmall.copy(fontSize = SecondaryDayNumberSize)
         )
     }
@@ -2016,9 +2017,6 @@ private val DualDateDayNumberSize = 16.5.sp
 
 /** Size of the other calendar's number in a dual-date cell. */
 private val SecondaryDayNumberSize = 8.sp
-
-/** How far the other calendar's number is faded against the day's own. */
-private const val SecondaryDayNumberAlpha = 0.75f
 internal val NepaliDatePickerTitlePadding = PaddingValues(start = 24.dp, end = 12.dp, top = 16.dp)
 private val NepaliDatePickerHeadlinePadding =
     PaddingValues(start = 24.dp, end = 12.dp, bottom = 12.dp)
