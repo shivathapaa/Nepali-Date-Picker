@@ -223,10 +223,11 @@ private fun ShowcaseIndex(state: LazyListState, onOpen: (String) -> Unit) {
             }
             items(group.entries, key = { it.title }) { entry ->
                 ListItem(
-                    headlineContent = { Text(entry.title) },
+                    modifier = Modifier.clickable { onOpen(entry.title) },
                     supportingContent = { Text(entry.summary) },
-                    modifier = Modifier.clickable { onOpen(entry.title) }
-                )
+                ) {
+                    Text(entry.title)
+                }
                 HorizontalDivider()
             }
         }
