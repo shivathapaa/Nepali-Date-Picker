@@ -184,8 +184,11 @@ export const calendarStyles = css`
     opacity: 0.4;
     cursor: default;
   }
-  .day.adjacent {
-    opacity: 0.38;
+  /* A neighbouring month's day is drawn in the muted colour, which keeps text contrast, so it reads
+     as context around the displayed month. A selected, range-end or in-range day keeps its own
+     colours, and event colours give way on it while its dots stay. */
+  .day.adjacent:not(.selected, .range-start, .range-end, .in-range) {
+    color: var(--_ndp-muted);
   }
   /* A cell carrying two dates is a rounded square rather than a circle, so the corner number has
      somewhere to sit. Matches the Compose dual-date cell. */

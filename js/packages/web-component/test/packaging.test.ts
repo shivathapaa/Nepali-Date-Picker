@@ -157,4 +157,15 @@ describe('theming', () => {
       expect(body, selector!.trim()).not.toMatch(/opacity/);
     }
   });
+
+  // At 38% opacity a neighbouring month's day fell to about 2.4:1; the muted colour keeps 5.3:1.
+  it('draws neighbouring-month days in the muted colour rather than faded', () => {
+    const css = calendarStyles.cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+    const rules = [...css.matchAll(/([^{}]*\.adjacent(?![\w-])[^{}]*)\{([^}]*)\}/g)];
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [, selector, body] of rules) {
+      expect(body, selector!.trim()).not.toMatch(/opacity/);
+    }
+    expect(rules.some(([, , body]) => /color:\s*var\(--_ndp-muted\)/.test(body!))).toBe(true);
+  });
 });
