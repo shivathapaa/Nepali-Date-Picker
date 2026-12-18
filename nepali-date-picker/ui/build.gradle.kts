@@ -41,7 +41,7 @@ kotlin {
         // Internal machinery shared by the iOS ViewController factories and the Android View
         // factories: appearance scheme derivation, event decorators and content measuring.
         // Nothing in it is exported; each platform keeps its own public host surface.
-        val embedMain by creating {
+        val embedMain = create("embedMain") {
             dependsOn(commonMain.get())
         }
 

@@ -66,7 +66,7 @@ kotlin {
         // Shared by all Compose targets. Provides actual typealias for commonMain's
         // @OptionalExpectation annotations, preserving Compose stability hints while
         // non-Compose targets compile them away.
-        val composeTargetsMain by creating {
+        val composeTargetsMain = create("composeTargetsMain") {
             dependsOn(commonMain.get())
             dependencies {
                 implementation(libs.runtime)
@@ -88,7 +88,7 @@ kotlin {
         // js uses the platform Intl API for time zones, so the published npm package
         // has zero dependencies. wasmJs still relies on @js-joda/timezone for zone data.
         wasmJsMain.dependencies {
-            implementation(npm("@js-joda/timezone", "2.25.0"))
+            npm("@js-joda/timezone", "2.25.0")
         }
     }
 }
