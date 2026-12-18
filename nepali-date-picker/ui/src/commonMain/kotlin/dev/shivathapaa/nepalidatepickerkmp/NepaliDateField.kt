@@ -81,7 +81,9 @@ import dev.shivathapaa.nepalidatepickerkmp.icons.NepaliIcons
  * [SimpleDate]?. When the caller wants to display per-rule error messages, wire
  * [supportingText] yourself based on the surface API exposed by your form layer.
  *
- * @param value externally-controlled selection. `null` means "no date".
+ * @param value externally-controlled selection. `null` means "no date". A new value rewrites the
+ *   field, except that `null` leaves typed digits that do not form a valid date in place, so a
+ *   caller that stores every reported value keeps a half-typed date.
  * @param onValueChange invoked after every edit to the typed digits, including paste, undo and
  *   redo, with the parsed-and-validated [SimpleDate]?. `null` indicates "input is incomplete or
  *   invalid".
@@ -149,9 +151,16 @@ fun NepaliDateTextField(
     }
     val edits = remember(textState) { NepaliDateFieldEdits(textState) }
 
-    // External value change (e.g. dialog confirmed) syncs into local state.
+    // External value change (e.g. dialog confirmed) syncs into local state, unless the typed digits
+    // already stand for that value: a caller storing the null an incomplete entry reports keeps
+    // the digits typed so far.
     LaunchedEffect(displayedDigits) {
-        if (!textState.text.contentEquals(displayedDigits)) edits.write(displayedDigits)
+        val typed = textState.text.toString()
+        if (typed != displayedDigits &&
+            resolveTypedDate(typed, dateFormat, adapter, selectableDatesUpdated) != value
+        ) {
+            edits.write(displayedDigits)
+        }
     }
 
     LaunchedEffect(edits, adapter, dateFormat) {

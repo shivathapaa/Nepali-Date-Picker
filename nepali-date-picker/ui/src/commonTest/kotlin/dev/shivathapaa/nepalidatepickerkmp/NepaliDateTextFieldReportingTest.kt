@@ -17,12 +17,14 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.input.ImeAction
@@ -124,6 +126,18 @@ class NepaliDateTextFieldReportingTest {
         assertEquals("20820214", dateField().typedDigits())
         assertEquals("2082/02/14", dateField().shownText())
         runOnIdle { assertEquals(0, calls) }
+    }
+
+    @Test
+    fun deletingADigitFromACompleteDateKeepsTheOthers() = runComposeUiTest {
+        setContent {
+            var value by remember { mutableStateOf<SimpleDate?>(SimpleDate(2082, 2, 14)) }
+            NepaliDateTextField(value = value, onValueChange = { value = it }, locale = EnglishLocale)
+        }
+
+        dateField().performTextReplacement("2082021")
+
+        assertEquals("2082021", dateField().typedDigits())
     }
 
     @Test
