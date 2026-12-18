@@ -1,8 +1,10 @@
 # Module core
 
-Compose-free Bikram Sambat engine. Converts between BS and AD dates, resolves month layouts,
-formats dates in Nepali or English locales, and compares calendars, all on plain `kotlinx-datetime`
-with zero Compose dependency, so it ships on server, CLI, and every native target.
+Bikram Sambat engine with no UI. Converts between BS and AD dates, resolves month layouts, formats
+dates in Nepali or English locales, and compares calendars, all on plain `kotlinx-datetime`, so it
+ships on server, CLI, and every native target. On the targets it shares with `:ui` it also depends on
+the Compose runtime, for its stability annotations only; on the targets only `:core` reaches, it has
+no Compose dependency.
 
 `NepaliDateConverter` is the entry point for most consumers. `NepaliCalendarModel` is the underlying
 locale-aware engine, and `NepaliCalendarDefaults` holds the supported year ranges and boundary
@@ -56,6 +58,6 @@ resolving; an implementation of the old provider renames `holidays(year)` to `ev
 
 # Package dev.shivathapaa.nepalidatepickerkmp.annotation
 
-Compose stability markers (`Immutable`, `Stable`). They resolve to the Compose runtime annotations on
-Compose-capable targets and compile away everywhere else, so `:core` advertises stability without
-depending on Compose.
+Compose stability markers (`Immutable`, `Stable`). On the targets `:core` shares with `:ui` they
+resolve to the Compose runtime annotations, which is the one Compose dependency those targets carry.
+Everywhere else they compile away, and `:core` depends on nothing from Compose.

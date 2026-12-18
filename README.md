@@ -5,7 +5,7 @@
 </p>
 
 A Nepali (Bikram Sambat) date picker for Kotlin Multiplatform, aligned with the Material3
-`DatePicker`, plus a Compose-free engine for converting, comparing and formatting dates across the
+`DatePicker`, plus a UI-free engine for converting, comparing and formatting dates across the
 Bikram Sambat and Gregorian calendars. Runs on Android, iOS, desktop JVM, web (JS and Wasm), macOS,
 Linux and Windows.
 
@@ -115,14 +115,16 @@ naming, parameter order and state handling. If you have used the Material3 date 
 needs almost no learning.
 
 The library splits along that line. `nepali-date-picker-ui` holds the composables;
-`nepali-date-picker-core` holds the calendar engine and carries **no Compose dependency at all**, so
-it ships to backend, CLI and native targets the UI cannot reach. Use either on its own, from
-platform code or from common Kotlin Multiplatform code.
+`nepali-date-picker-core` holds the calendar engine and no UI, so it ships to backend, CLI and
+native targets the UI cannot reach. On the targets it shares with `-ui`, `-core` depends on the
+Compose runtime for its stability annotations and on nothing else from Compose; on the targets only
+`-core` reaches, it has no Compose dependency at all. Use either on its own, from platform code or
+from common Kotlin Multiplatform code.
 
 ## Types and features
 
 The library is not limited to the picker UI. The `-core` artifact is a complete Bikram Sambat
-engine that runs with no Compose on the classpath.
+engine that works without any Compose UI.
 
 ### Data and conversion
 
@@ -158,7 +160,7 @@ The 3.1.0 `holiday` package remains as deprecated aliases, so old imports keep r
 
 ### Serialization _(optional)_
 
-- `nepali-date-picker-serialization` provides `KSerializer`s for `SimpleDate`, `SimpleTime`, `CustomCalendar`, `NepaliMonthCalendar`, `MonthCalendar`, `CalendarSystem`, `NepaliCalendarEvent`, `NepaliEventKind` and `NepaliDayStatus`, registered together by `NepaliDatePickerSerializersModule`. Kotlin-only by design: Swift and JavaScript consumers reach the identical payloads through `-core`'s formatters. See [Reading the same payload from Swift or JavaScript](#reading-the-same-payload-from-swift-or-javascript). _(3.1.0, extended in 3.2.0 and 3.3.0)_
+- `nepali-date-picker-serialization` provides `KSerializer`s for `SimpleDate`, `SimpleTime`, `CustomCalendar`, `NepaliMonthCalendar`, `MonthCalendar`, `CalendarSystem`, `NepaliCalendarEvent`, `NepaliEventKind` and `NepaliDayStatus`, registered together by `NepaliDatePickerSerializersModule`. Kotlin-only by design: Swift and JavaScript consumers reach the identical payloads through `-core`'s formatters. See [Reading the same payload from Swift or JavaScript](#reading-the-same-payload-from-swift-or-javascript). _(3.2.0, extended in 3.3.0)_
 
 Every event carries two fields the library never reads: `id`, which correlates it to the app's own record and gathers a span into one line of a list, and `payload`, an opaque string. A calendar that shows pictures keeps its image URLs in the payload and draws them itself: the library hands the string back untouched when a day or a line is tapped, on Kotlin, Swift, Android views, Flutter and the browser alike, and never fetches anything.
 
@@ -205,21 +207,25 @@ on npm, see [JavaScript and the web](#javascript-and-the-web-npm) below.
 
 > **Compose version.** `-ui` is built against Compose Multiplatform 1.12. If Gradle reports a
 > Compose runtime conflict, raise your own Compose version to match rather than pinning this
-> library back. `-core` has no Compose dependency, so it never conflicts.
+> library back. The same applies to `-core` on the targets it shares with `-ui`, where it depends on
+> the Compose runtime (and nothing else from Compose) for its stability annotations; on the targets
+> only `-core` reaches, it has no Compose dependency, so it cannot conflict there.
 
 ### Artifacts
 
-Starting with **3.0.0** the library ships as separate artifacts instead of one umbrella. **3.1.0** adds an optional `-serialization` artifact:
+Starting with **3.0.0** the library ships as separate artifacts instead of one umbrella. **3.2.0** adds an optional `-serialization` artifact:
 
 | Artifact | Contents | When to depend on it |
 | --- | --- | --- |
-| `io.github.shivathapaa:nepali-date-picker-core` | `NepaliDateConverter`, `NepaliCalendarModel`, `CustomCalendar`, `NepaliCalendarDefaults`, `NepaliSelectableDates`, `DigitScript`, `NepaliDateFormatter`, `NepaliTimeFormatter`, the `event` SPI, and other data utilities. Pure Kotlin + `kotlinx-datetime`, with **zero Compose / UI dependencies**. | Backend / CLI / embedded modules that only need date conversion, or any non-Compose Kotlin target. |
+| `io.github.shivathapaa:nepali-date-picker-core` | `NepaliDateConverter`, `NepaliCalendarModel`, `CustomCalendar`, `NepaliCalendarDefaults`, `NepaliSelectableDates`, `DigitScript`, `NepaliDateFormatter`, `NepaliTimeFormatter`, the `event` SPI, and other data utilities. Pure Kotlin + `kotlinx-datetime`, with no UI. On the targets it shares with `-ui` it also depends on the Compose runtime, for its stability annotations only. | Backend / CLI / embedded modules that only need date conversion, or any non-Compose Kotlin target. |
 | `io.github.shivathapaa:nepali-date-picker-ui` | All composables - `NepaliDatePicker`, `NepaliDatePickerDialog`, `NepaliDateRangePicker`, `NepaliWheelDatePicker`, `NepaliDatePickerDocked`, `NepaliDateTextField`, `NepaliDateField`, `NepaliDatePickerDefaults`, etc. Transitively brings in `-core`. | Any module that renders the picker UI. |
-| `io.github.shivathapaa:nepali-date-picker-serialization` _(3.1.0+, optional)_ | `kotlinx-serialization` `KSerializer`s for `SimpleDate`, `SimpleTime`, `CustomCalendar`, `NepaliMonthCalendar`, `MonthCalendar`, `CalendarSystem`, `NepaliCalendarEvent`, `NepaliEventKind` and `NepaliDayStatus`, in string and struct flavors, registered together by `NepaliDatePickerSerializersModule`. Ships the full `-core` target matrix. Maven only: a `KSerializer` does not cross to Objective-C or JavaScript, and neither platform needs one to read the same payload. | Modules that serialize Nepali date types over JSON / Protobuf / CBOR (Ktor, Room `TypeConverter`, DataStore, etc.). |
+| `io.github.shivathapaa:nepali-date-picker-serialization` _(3.2.0+, optional)_ | `kotlinx-serialization` `KSerializer`s for `SimpleDate`, `SimpleTime`, `CustomCalendar`, `NepaliMonthCalendar`, `MonthCalendar`, `CalendarSystem`, `NepaliCalendarEvent`, `NepaliEventKind` and `NepaliDayStatus`, in string and struct flavors, registered together by `NepaliDatePickerSerializersModule`. Ships the full `-core` target matrix. Maven only: a `KSerializer` does not cross to Objective-C or JavaScript, and neither platform needs one to read the same payload. | Modules that serialize Nepali date types over JSON / Protobuf / CBOR (Ktor, Room `TypeConverter`, DataStore, etc.). |
 
 ### Supported KMP targets
 
-`-core` targets a strict superset of `-ui` because `-core` carries no Compose dependency.
+`-core` targets a strict superset of `-ui`. On the targets marked for both it depends on the Compose
+runtime, for its stability annotations only; the `-core`-only targets get no Compose dependency at
+all.
 
 | Target | `-core` | `-ui` |
 | --- | :---: | :---: |
@@ -252,7 +258,7 @@ kotlin {
                 // Or, if you only need the date converter / calendar utilities (no UI):
                 // implementation("io.github.shivathapaa:nepali-date-picker-core:<latest-version>")
 
-                // Optional kotlinx-serialization support for the Nepali date types (3.1.0+):
+                // Optional kotlinx-serialization support for the Nepali date types (3.2.0+):
                 // implementation("io.github.shivathapaa:nepali-date-picker-serialization:<latest-version>")
             }
         }

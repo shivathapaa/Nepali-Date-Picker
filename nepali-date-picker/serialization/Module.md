@@ -2,8 +2,9 @@
 
 Optional `kotlinx-serialization` support for the `:core` calendar models. Adds `KSerializer`
 instances so `CustomCalendar`, `SimpleDate`, `SimpleTime`, and the other model types cross process
-and storage boundaries without a hand-written mapping layer. Pure Kotlin, no Compose, shipped on the
-same expanded target matrix as `:core`.
+and storage boundaries without a hand-written mapping layer. Pure Kotlin, adding no Compose
+dependency beyond the runtime `:core` carries for its stability annotations, and shipped on the same
+expanded target matrix as `:core`.
 
 # Package dev.shivathapaa.nepalidatepickerkmp.serialization
 
