@@ -25,7 +25,7 @@ import {
   NepaliDateRangePicker,
   NepaliWheelDatePicker,
 } from '../src/index.js';
-import { tokens } from '../src/internal/styles.js';
+import { calendarStyles, tokens } from '../src/internal/styles.js';
 
 interface ManifestAttribute {
   name: string;
@@ -133,5 +133,18 @@ describe('theming', () => {
       .map((style) => style.cssText)
       .join('\n');
     expect(own.match(/--ndp-[a-z-]+\s*:/g) ?? []).toEqual([]);
+  });
+
+  // The hover wash outranks `.day.selected`, so a cell it reaches loses its accent and its
+  // on-accent number drops to about 1.2:1 against the wash.
+  it('leaves a selected day and both range ends out of the hover wash', () => {
+    const css = calendarStyles.cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+    const hoverSelectors = [...css.matchAll(/([^{}]*\.day:hover[^{}]*)\{/g)].map((match) => match[1].trim());
+    expect(hoverSelectors.length).toBeGreaterThan(0);
+    for (const selector of hoverSelectors) {
+      for (const state of ['selected', 'range-start', 'range-end']) {
+        expect(selector, `${selector} reaches .${state}`).toMatch(new RegExp(`:not\\([^)]*\\.${state}\\b`));
+      }
+    }
   });
 });

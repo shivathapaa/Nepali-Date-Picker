@@ -170,7 +170,9 @@ export const calendarStyles = css`
     border-radius: 999px;
     position: relative;
   }
-  .day:hover:not([aria-disabled='true']) {
+  /* A selected day and both ends of a range keep their accent under the pointer, so the on-accent
+     number stays readable. */
+  .day:hover:not([aria-disabled='true']):not(.selected, .range-start, .range-end) {
     background: var(--_ndp-hover);
   }
   .day:focus-visible {
