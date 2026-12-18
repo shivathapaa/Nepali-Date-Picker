@@ -95,6 +95,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -1627,13 +1628,7 @@ internal fun NepaliMonth(
                         }
 
                         NepaliDay(
-                            // A neighbouring month's day is faded so it reads as context around the
-                            // displayed month rather than part of it.
-                            modifier = if (cell.monthOffset != 0) {
-                                Modifier.alpha(AdjacentMonthDayAlpha)
-                            } else {
-                                Modifier
-                            },
+                            modifier = Modifier,
                             selected = startDateSelected || endDateSelected,
                             onClick = {
                                 canonicalDate?.let(onDateSelectionChange)
@@ -1649,7 +1644,8 @@ internal fun NepaliMonth(
                             dateContentDescription = cellContentDescription,
                             shape = dayShape,
                             decoration = decoration,
-                            isDualDateCell = secondaryDay != null
+                            isDualDateCell = secondaryDay != null,
+                            isAdjacentMonth = cell.monthOffset != 0
                         ) {
                             NepaliDayNumbers(
                                 dayNumber = dayNumber,
@@ -1733,13 +1729,15 @@ internal fun NepaliDay(
     shape: Shape = CircleShape,
     decoration: NepaliDayDecoration? = null,
     isDualDateCell: Boolean = false,
+    isAdjacentMonth: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    val themeContainerColor = colors.dayContainerColor(
+        selected = selected, enabled = enabled, animate = animateChecked
+    ).value
     val visuals = resolveDayVisuals(
         decoration = decoration,
-        themeContainerColor = colors.dayContainerColor(
-            selected = selected, enabled = enabled, animate = animateChecked
-        ).value,
+        themeContainerColor = themeContainerColor,
         themeContentColor = colors.dayContentColor(
             isToday = today,
             selected = selected,
@@ -1751,7 +1749,13 @@ internal fun NepaliDay(
         isSelected = selected,
         isInRange = inRange,
         isEnabled = enabled,
-        maxIndicators = if (isDualDateCell) MaxDualDateDayIndicators else MaxDayIndicators
+        maxIndicators = if (isDualDateCell) MaxDualDateDayIndicators else MaxDayIndicators,
+        isAdjacentMonth = isAdjacentMonth,
+        // The number is read against the cell over the grid's own container, and against the
+        // theme's surface wherever that container lets it through.
+        backgroundColor = themeContainerColor.compositeOver(
+            colors.containerColor.compositeOver(MaterialTheme.colorScheme.surface)
+        )
     )
 
     Surface(
@@ -1983,7 +1987,10 @@ internal const val NepaliDaysInWeek: Int = 7
 
 internal const val NepaliMaxCalendarRows = 6
 
-/** How far a neighbouring month's day is faded against the days of the displayed month. */
+/**
+ * The faintest a neighbouring month's day number is drawn: its opacity when that still keeps text
+ * contrast, and the floor the contrast-keeping fade in `adjacentMonthContentColor` never goes below.
+ */
 internal const val AdjacentMonthDayAlpha = 0.38f
 
 internal const val NepaliYearsInRow: Int = 3

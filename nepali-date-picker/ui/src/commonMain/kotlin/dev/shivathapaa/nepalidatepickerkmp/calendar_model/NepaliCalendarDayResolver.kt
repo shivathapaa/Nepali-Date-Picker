@@ -21,8 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import dev.shivathapaa.nepalidatepickerkmp.AdjacentMonthDayAlpha
 import dev.shivathapaa.nepalidatepickerkmp.DualDateDayCornerRadius
 import dev.shivathapaa.nepalidatepickerkmp.NepaliDay
 import dev.shivathapaa.nepalidatepickerkmp.NepaliDayNumbers
@@ -119,9 +117,7 @@ internal fun CalendarDayCell(
     }
 
     NepaliDay(
-        // A neighbouring month's day is faded so it reads as context around the displayed month
-        // rather than part of it.
-        modifier = if (isAdjacentMonth) Modifier.alpha(AdjacentMonthDayAlpha) else Modifier,
+        modifier = Modifier,
         selected = isSelected,
         onClick = {
             canonicalDate?.let { date ->
@@ -143,7 +139,8 @@ internal fun CalendarDayCell(
             CircleShape
         },
         decoration = decoration,
-        isDualDateCell = secondaryDayNumber != null
+        isDualDateCell = secondaryDayNumber != null,
+        isAdjacentMonth = isAdjacentMonth
     ) {
         NepaliDayNumbers(
             dayNumber = day.displayed.dayOfMonth,
