@@ -412,8 +412,8 @@ object NepaliDateConverter {
      *     weekDayName = NameFormat.FULL,
      *     monthName = NameFormat.FULL
      * )
-     * val formattedDate = formatNepaliDate(year = 2080, month = 3, dayOfMonth = 15, dayOfWeek = 2, locale)
-     * // formattedDate: "Tuesday, Asar 15, 2080"
+     * val formattedDate = formatNepaliDate(year = 2080, month = 3, dayOfMonth = 15, dayOfWeek = 6, locale)
+     * // formattedDate: "Friday, Asar 15, 2080"
      * ```
      */
     fun formatNepaliDate(
@@ -450,7 +450,7 @@ object NepaliDateConverter {
      *
      * Example usage:
      * ```
-     * val customCalendar = CustomCalendar(year = 2080, month = 3, dayOfMonth = 15, dayOfWeek = 2, ....)
+     * val customCalendar = NepaliDateConverter.getNepaliCalendar(2080, 3, 15)
      * val locale = NepaliDateLocale(
      *     language = NepaliDatePickerLang.ENGLISH,
      *     dateFormat = NepaliDateFormatStyle.FULL,
@@ -458,7 +458,7 @@ object NepaliDateConverter {
      *     monthName = NameFormat.FULL
      * )
      * val formattedDate = formatNepaliDate(customCalendar, locale)
-     * // formattedDate: "Tuesday, Asar 15, 2080"
+     * // formattedDate: "Friday, Asar 15, 2080"
      * ```
      */
     fun formatNepaliDate(customCalendar: CustomCalendar, locale: NepaliDateLocale): String {
@@ -649,13 +649,13 @@ object NepaliDateConverter {
      *
      * Example usage:
      * ```
-     * val calendar = CustomCalendar(year = 2025, month = 5, dayOfMonth = 14, dayOfWeek = 3,...)
+     * val calendar = NepaliDateConverter.getEnglishCalendar(2025, 5, 14)
      * val formattedDateTime = formatEnglishDateByUnicodePattern(
      *     "yyyy-MM-dd EEEE",
      *     calendar,
      *     NepaliDatePickerLang.ENGLISH
      * )
-     * // formattedDateTime: "2025-05-14 Tuesday"
+     * // formattedDateTime: "2025-05-14 Wednesday"
      * ```
      */
     fun formatEnglishDateByUnicodePattern(
@@ -699,13 +699,13 @@ object NepaliDateConverter {
      *
      * Example usage:
      * ```
-     * val calendar = CustomCalendar(year = 2025, month = 5, dayOfMonth = 14, dayOfWeek = 3, ...)
+     * val calendar = NepaliDateConverter.getNepaliCalendar(2082, 1, 31)
      * val formattedDateTime = formatNepaliDateByUnicodePattern(
      *     "yyyy-MM-dd EEEE",
      *     calendar,
      *     NepaliDatePickerLang.ENGLISH
      * )
-     * // formattedDateTime: "2025-05-14 Tuesday"
+     * // formattedDateTime: "2082-01-31 Wednesday"
      * ```
      */
     fun formatNepaliDateByUnicodePattern(
@@ -768,14 +768,14 @@ object NepaliDateConverter {
      *
      * Example usage:
      * ```
-     * val calendar = CustomCalendar(year = 2025, month = 5, dayOfMonth = 14, dayOfWeek = 3,...)
+     * val calendar = NepaliDateConverter.getEnglishCalendar(2025, 5, 14)
      * val time = SimpleTime(hour = 15, minute = 30, second = 45, nanosecond = 123)
      * val formattedDateTime = formatEnglishDateTimeByUnicodePattern(
      *     "yyyy-MM-dd EEEE hh:mm:ss a",
      *     calendar,
      *     time
      * )
-     * // formattedDateTime: "2025-05-14 Tuesday 03:30:45 PM"
+     * // formattedDateTime: "2025-05-14 Wednesday 03:30:45 pm"
      * ```
      */
     fun formatEnglishDateTimeByUnicodePattern(
@@ -842,15 +842,15 @@ object NepaliDateConverter {
      *
      * Example usage:
      * ```
-     * val calendar = CustomCalendar(year = 2025, month = 5, dayOfMonth = 14, dayOfWeek = 3)
-     * val time = SimpleTime(hour = 15, minute = 30, second = 45, nanosecond = 123)
+     * val calendar = NepaliDateConverter.getNepaliCalendar(2082, 1, 31)
+     * val time = SimpleTime(hour = 15, minute = 30, second = 45, nanosecond = 123_000_000)
      * val formattedDateTime = formatNepaliDateTimeByUnicodePattern(
-     *     "yyyy-MM-dd EEEE hh:mm:ss.SSS a"
+     *     "yyyy-MM-dd EEEE hh:mm:ss.SSS a",
      *     calendar,
      *     time,
      *     NepaliDatePickerLang.ENGLISH
      * )
-     * // formattedDateTime: "2025-05-14 Tuesday 03:30:45.123 am"
+     * // formattedDateTime: "2082-01-31 Wednesday 03:30:45.123 pm"
      * ```
      */
     fun formatNepaliDateTimeByUnicodePattern(
