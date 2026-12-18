@@ -1065,7 +1065,7 @@ object NepaliDateConverter {
      *
      * Example:
      * ```
-     * val customNepaliDateTime = NepaliDateConverter.getNepaliDateTimeFromIsoFormat("2024-09-09T09:00:15Z)
+     * val customNepaliDateTime = NepaliDateConverter.getNepaliDateTimeFromIsoFormat("2024-09-09T09:00:15Z")
      * println(customNepaliDateTime)  // Outputs: CustomDateTime(customCalendar = CustomCalendar(..), simpleTime = SimpleTime(..))
      * ```
      */
@@ -1096,7 +1096,7 @@ object NepaliDateConverter {
      *
      * Example:
      * ```
-     * val customEnglishDateTime = NepaliDateConverter.getEnglishDateNepaliTimeFromIsoFormat("2024-09-09T09:00:15Z)
+     * val customEnglishDateTime = NepaliDateConverter.getEnglishDateNepaliTimeFromIsoFormat("2024-09-09T09:00:15Z")
      * println(customEnglishDateTime)  // Outputs: CustomDateTime(customCalendar = CustomCalendar(..), simpleTime = SimpleTime(..))
      * ```
      */
