@@ -29,7 +29,9 @@ Platform notes:
 
 - Android and iOS. Web and desktop consumers use `@nepali-date-picker/core` (npm) or the Maven
   artifacts directly.
-- Android needs `compileSdk` 37 and `minSdk` 23 or later.
+- Android needs `compileSdk` 37.1, `minSdk` 24 or later and the Kotlin Gradle plugin 2.4 or newer.
+  Set the platform in `android/app/build.gradle.kts` with
+  `compileSdk { version = release(37) { minorApiLevel = 1 } }`.
 - iOS needs iOS 15 and Swift Package Manager (the Flutter default since 3.44). There is no
   CocoaPods support.
 

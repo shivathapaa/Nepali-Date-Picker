@@ -17,7 +17,7 @@ src/main/
 | Setting | Value |
 | --- | --- |
 | `namespace` / `applicationId` | `dev.shivathapaa.nepalidatepicker` |
-| `minSdk` / `compileSdk` / `targetSdk` | from `gradle/libs.versions.toml` (23 / 37 / 37) |
+| `minSdk` / `compileSdk` / `targetSdk` | from `gradle/libs.versions.toml` (24 / 37.1 / 37) |
 | JVM target | 11 |
 
 ## Running

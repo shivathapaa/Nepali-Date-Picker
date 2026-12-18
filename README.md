@@ -205,11 +205,16 @@ Every Kotlin artifact is published to
 [Maven Central](https://central.sonatype.com/namespace/io.github.shivathapaa). The web packages are
 on npm, see [JavaScript and the web](#javascript-and-the-web-npm) below.
 
-> **Compose version.** `-ui` is built against Compose Multiplatform 1.12. If Gradle reports a
+> **Compose version.** `-ui` is built against Compose Multiplatform 1.13. If Gradle reports a
 > Compose runtime conflict, raise your own Compose version to match rather than pinning this
 > library back. The same applies to `-core` on the targets it shares with `-ui`, where it depends on
 > the Compose runtime (and nothing else from Compose) for its stability annotations; on the targets
 > only `-core` reaches, it has no Compose dependency, so it cannot conflict there.
+>
+> **Requirements.** Kotlin Multiplatform projects that build for iOS, macOS, JS, Wasm or another
+> native target need Kotlin 2.5 or newer; Android and JVM projects need Kotlin 2.4 or newer. On
+> Android every artifact needs `minSdk` 24, and `-ui` needs `compileSdk` 37.1, which AGP 9 sets
+> with `compileSdk { version = release(37) { minorApiLevel = 1 } }`.
 
 ### Artifacts
 
@@ -276,7 +281,7 @@ To add the nepali-date-picker library to your Android project, include the follo
 // Add the Compose compiler Gradle plugin to the Gradle version catalog
 [versions]
 # ...
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 nepaliDatePicker = "3.3.0" // Check for latest release
 
 [libraries]

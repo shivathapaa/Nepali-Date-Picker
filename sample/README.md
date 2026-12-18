@@ -62,9 +62,9 @@ dependencies and can take several minutes; later runs are fast.
 ### Prerequisites
 
 - **JDK 17 or newer** for every Gradle sample (CI builds on 21).
-- **Android Studio** or the Android SDK for `androidApp` (`minSdk` 23, `compileSdk` 37).
+- **Android Studio** or the Android SDK for `androidApp` (`minSdk` 24, `compileSdk` 37.1).
 - **Xcode** on macOS for `iosApp` and `iosSwiftApp`.
-- **Node.js 18 or newer** for `jsApp`.
+- **Node.js 20.19+ or 22.12+** for `jsApp`.
 - **Flutter 3.44 or newer** for `flutterApp` (Android and iOS only; the plugin bridges the compiled binaries, so web and desktop have no path to them).
 
 ## Which one should I run?

@@ -18,7 +18,9 @@ dependencies:
   nepali_date_picker_kmp: ^3.3.0
 ```
 
-Android needs `compileSdk 37` and `minSdk 23` or later. iOS needs iOS 15, Swift Package Manager
+Android needs `compileSdk 37.1`, `minSdk 24` or later and the Kotlin Gradle plugin 2.4 or newer.
+Set the platform in `android/app/build.gradle.kts` with
+`compileSdk { version = release(37) { minorApiLevel = 1 } }`. iOS needs iOS 15, Swift Package Manager
 enabled (the default since Flutter 3.44; there is no CocoaPods support) and two host-app settings
 the Compose runtime requires:
 
