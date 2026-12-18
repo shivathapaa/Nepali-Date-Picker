@@ -6,8 +6,12 @@ plugins {
 
 android {
     namespace = "dev.shivathapaa.nepalidatepicker.flutter"
-    // The nepali-date-picker library compiles against API 37.
-    compileSdk = maxOf(flutter.compileSdkVersion, 37)
+    // nepali-date-picker-ui requires compiling against API 37.1 or newer.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

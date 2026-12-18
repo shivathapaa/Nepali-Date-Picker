@@ -2,14 +2,14 @@ group = "dev.shivathapaa.nepali_date_picker_kmp"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-    val kotlinVersion = "2.4.0"
+    val kotlinVersion = "2.4.20"
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:9.1.0")
+        classpath("com.android.tools.build:gradle:9.4.1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
@@ -28,7 +28,11 @@ plugins {
 android {
     namespace = "dev.shivathapaa.nepali_date_picker_kmp"
 
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -45,7 +49,7 @@ android {
     }
 
     defaultConfig {
-        minSdk = 23
+        minSdk = 24
     }
 
     testOptions {
@@ -76,10 +80,10 @@ dependencies {
 
     // The pigeon-generated Flutter API and the async host methods are
     // suspend functions.
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     // The mapping and creation-parameter tests are plain JVM tests over the
     // engine's types, so they need no Android instrumentation.
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.4.0")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.4.20")
     testImplementation("junit:junit:4.13.2")
 }
