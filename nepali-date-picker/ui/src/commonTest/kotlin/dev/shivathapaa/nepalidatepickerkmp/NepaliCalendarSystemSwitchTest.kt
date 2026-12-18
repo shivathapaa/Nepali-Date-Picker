@@ -595,7 +595,10 @@ class NepaliCalendarSystemSwitchTest {
     fun theSwitchRidesInTheHeaderNotTheMonthNavigation() = runComposeUiTest {
         setContent {
             NepaliDatePicker(
-                state = rememberNepaliDatePickerState(locale = EnglishLocale),
+                state = rememberNepaliDatePickerState(
+                    initialDisplayedMonth = SimpleDate(2083, 6, 1),
+                    locale = EnglishLocale
+                ),
                 showCalendarSystemToggle = true
             )
         }
