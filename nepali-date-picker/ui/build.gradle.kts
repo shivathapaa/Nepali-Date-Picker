@@ -61,16 +61,7 @@ kotlin {
 
         commonTest.dependencies {
             implementation(libs.kotlin.test)
-            @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
-            implementation(compose.uiTest)
-        }
-
-        jvmTest.dependencies {
-            implementation(compose.desktop.currentOs)
-        }
-
-        jsMain.dependencies {
-            implementation(libs.html.core)
+            implementation(libs.compose.ui.test)
         }
     }
 }

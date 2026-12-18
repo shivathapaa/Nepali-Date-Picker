@@ -12,9 +12,13 @@ plugins {
 kotlin {
     // The Android target is what :sample:androidApp consumes. Without it Gradle falls back to the
     // jvm variant, which packages the desktop entry point and Skiko into the APK.
-    androidLibrary {
+    android {
         namespace = "dev.shivathapaa.nepalidatepicker.composeapp"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
 
@@ -50,9 +54,6 @@ kotlin {
             implementation(projects.nepaliDatePicker.serialization)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.material.icons.core)
-        }
-        jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
         }
     }
 }

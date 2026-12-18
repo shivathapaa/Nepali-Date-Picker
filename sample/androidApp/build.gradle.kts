@@ -14,7 +14,11 @@ kotlin {
 
 android {
     namespace = "dev.shivathapaa.nepalidatepicker"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.shivathapaa.nepalidatepicker"
