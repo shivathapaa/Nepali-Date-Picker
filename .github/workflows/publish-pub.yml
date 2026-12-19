@@ -7,8 +7,11 @@ on:
         description: 'Preview only (dart pub publish --dry-run), do not actually publish'
         type: boolean
         default: false
-  release:
-    types: [released, prereleased]
+  # pub.dev accepts automated publishing only from a pushed version tag, not from a release event.
+  # Creating the GitHub release pushes that tag, so this still runs alongside the other channels.
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
 
 concurrency:
   group: publish-pub-${{ github.ref }}
@@ -77,6 +80,16 @@ jobs:
         if: ${{ inputs.dry_run }}
         run: dart pub publish --dry-run
 
+      # Exchanges the job's GitHub identity token for a pub.dev token right before publishing, so the
+      # token is fresh even after the wait for the SPM release above.
       - name: Publish
         if: ${{ !inputs.dry_run }}
-        run: dart pub publish --force
+        run: |
+          set -euo pipefail
+          PUB_TOKEN=$(curl --fail --silent --show-error \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://pub.dev" | jq -r .value)
+          echo "::add-mask::$PUB_TOKEN"
+          export PUB_TOKEN
+          dart pub token add https://pub.dev --env-var PUB_TOKEN
+          dart pub publish --force
