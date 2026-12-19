@@ -54,6 +54,11 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      # Runs before setup-node: the .npmrc it writes for publishing reads ${NODE_AUTH_TOKEN}, which
+      # the yarn that resolves the Kotlin/JS test dependencies cannot expand and fails on.
+      - name: Compile the Kotlin/JS engine
+        run: ./gradlew :nepali-date-picker:core:packJsCore --stacktrace
+
       - name: Set up Node 24
         uses: actions/setup-node@v7
         with:
@@ -89,9 +94,6 @@ jobs:
             echo "flags=--access public" >> "$GITHUB_OUTPUT"
           fi
           echo "target=$target" >> "$GITHUB_OUTPUT"
-
-      - name: Compile the Kotlin/JS engine
-        run: ./gradlew :nepali-date-picker:core:packJsCore --stacktrace
 
       - name: Install and build the web component
         working-directory: js
