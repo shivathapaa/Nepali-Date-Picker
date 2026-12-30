@@ -33,6 +33,7 @@ export type {
   NepaliEventSelectDetail,
   NepaliEventSelectEvent,
   NepaliLanguage,
+  NepaliDateFieldFormat,
   NepaliDateFieldInvalidDetail,
   NepaliDateFieldInvalidEvent,
   NepaliDatePickerChangeDetail,

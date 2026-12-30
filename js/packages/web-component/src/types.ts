@@ -69,6 +69,12 @@ export type NepaliLanguage = 'en' | 'ne';
  */
 export type CalendarSystem = 'bs' | 'ad';
 
+/**
+ * How a text field writes a date and the order it reads one in: `yyyy-mm-dd`, `yyyy/mm/dd`,
+ * `dd/mm/yyyy` or `dd-mm-yyyy`.
+ */
+export type NepaliDateFieldFormat = 'yyyy-mm-dd' | 'yyyy/mm/dd' | 'dd/mm/yyyy' | 'dd-mm-yyyy';
+
 /** Answers a yes-or-no question about one day, given as a Bikram Sambat date. */
 export type NepaliDatePredicate = (date: CalendarDate) => boolean;
 

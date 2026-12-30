@@ -286,8 +286,9 @@ export const calendarStyles = css`
 
 /** Text fields and their labels / error messages. Shared by the field and input elements. */
 export const fieldStyles = css`
+  /* The element shrinks to its input until it is given a width, which the input then fills. */
   .field {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
     gap: 4px;
   }
@@ -296,11 +297,12 @@ export const fieldStyles = css`
     color: var(--_ndp-muted);
   }
   .row {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 6px;
   }
   input {
+    flex: 1 1 auto;
     font: inherit;
     color: var(--_ndp-text);
     background: var(--_ndp-bg);
@@ -317,10 +319,16 @@ export const fieldStyles = css`
   .invalid input {
     border-color: var(--_ndp-error);
   }
-  .error {
-    color: var(--_ndp-error);
+  .message {
     font-size: 0.75rem;
     min-height: 1em;
+  }
+  .supporting {
+    color: var(--_ndp-muted);
+  }
+  .error,
+  .invalid .supporting {
+    color: var(--_ndp-error);
   }
   .icon-button {
     width: 36px;
@@ -425,9 +433,17 @@ export const overlayStyles = css`
     color: var(--_ndp-muted);
     cursor: default;
   }
+  /* The label sits beside the input while there is room and above it when there is not. */
   .anchor {
     position: relative;
-    display: inline-block;
+    flex-flow: row wrap;
+    align-items: center;
+  }
+  .anchor .row {
+    flex: 1 1 auto;
+  }
+  .anchor .message {
+    flex-basis: 100%;
   }
   .popover {
     position: absolute;

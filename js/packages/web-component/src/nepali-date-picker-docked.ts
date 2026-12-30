@@ -7,26 +7,42 @@
 
 import { LitElement, css, html, nothing } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
-import { localizeDigits } from '@nepali-date-picker/core';
-import type { CalendarSystem, NepaliDatePickerChangeDetail, NepaliDatePredicate, NepaliLanguage } from './types.js';
-import { digitScript, parseEvents, parseIso, parseWeeklyOffDays, toIso } from './utils.js';
+import { classMap } from 'lit/directives/class-map.js';
+import { live } from 'lit/directives/live.js';
+import type {
+  CalendarDate,
+  CalendarSystem,
+  NepaliDateFieldFormat,
+  NepaliDateFieldInvalidDetail,
+  NepaliDatePickerChangeDetail,
+  NepaliDatePredicate,
+  NepaliLanguage,
+} from './types.js';
+import { parseEvents, parseIso, parseWeeklyOffDays, toIso } from './utils.js';
 import { buildChangeDetail } from './nepali-date-picker.js';
 import { CalendarController } from './internal/calendar-controller.js';
-import { fromCanonical, toCanonical } from './internal/calendar-model.js';
 import { renderCalendar } from './internal/calendar-view.js';
 import { calendarStyles, fieldStyles, overlayStyles, tokens } from './internal/styles.js';
+import { TypedDateText, formatHint } from './internal/typed-date.js';
 
 /**
  * A docked Bikram Sambat date picker: a text field the user can type into, plus a calendar button
  * that opens the month grid in an anchored popover.
  *
+ * To follow what is typed before it is committed, listen for the native `input` event, which reaches
+ * the element, and read `typedValue`.
+ *
  * @fires {CustomEvent<NepaliDatePickerChangeDetail>} change - Dispatched when a valid date is
  *   chosen by typing or clicking.
+ * @fires {CustomEvent} clear - Dispatched, with no detail, when the user empties a field that held a
+ *   date. `value` is empty by then.
+ * @fires {CustomEvent<NepaliDateFieldInvalidDetail>} invalid - Dispatched when the typed date is
+ *   rejected. React does not deliver this event to an `onInvalid` prop, so use `addEventListener`.
  *
  * @cssprop [--ndp-font] - Font family for the whole element.
  * @cssprop [--ndp-bg] - Field and popover background.
  * @cssprop [--ndp-text] - Primary text color.
- * @cssprop [--ndp-muted] - Label, weekday headers and out-of-month days.
+ * @cssprop [--ndp-muted] - Label, supporting text, weekday headers and out-of-month days.
  * @cssprop [--ndp-accent] - Selection background and the field focus outline.
  * @cssprop [--ndp-on-accent] - Text color on top of the accent.
  * @cssprop [--ndp-hover] - Hover wash over a selectable day.
@@ -43,6 +59,7 @@ export class NepaliDatePickerDocked extends LitElement {
     max: { type: String },
     isDateDisabled: { attribute: false },
     disabled: { type: Boolean, reflect: true },
+    readOnly: { type: Boolean, attribute: 'readonly' },
     showEnglish: { type: Boolean, attribute: 'show-english' },
     calendarSystem: { type: String, attribute: 'calendar-system' },
     showCalendarToggle: { type: Boolean, attribute: 'show-calendar-toggle' },
@@ -50,6 +67,10 @@ export class NepaliDatePickerDocked extends LitElement {
     showSecondaryDate: { type: Boolean, attribute: 'show-secondary-date' },
     hideTodayButton: { type: Boolean, attribute: 'hide-today-button' },
     label: { type: String },
+    placeholder: { type: String },
+    supportingText: { type: String, attribute: 'supporting-text' },
+    error: { type: Boolean },
+    format: { type: String },
     _open: { state: true },
     events: { type: String },
     weeklyOffDays: { type: String, attribute: 'weekly-off-days' },
@@ -66,6 +87,8 @@ export class NepaliDatePickerDocked extends LitElement {
    */
   declare isDateDisabled?: NepaliDatePredicate;
   declare disabled: boolean;
+  /** Lets the date be read, focused and copied but not changed, by typing or from the calendar. */
+  declare readOnly: boolean;
   declare showEnglish: boolean;
   /**
    * Calendar the grid displays, `bs` (Bikram Sambat) or `ad` (Gregorian). Only the display
@@ -88,6 +111,17 @@ export class NepaliDatePickerDocked extends LitElement {
   declare hideTodayButton: boolean;
   /** Optional field label. */
   declare label: string;
+  /** Text shown while the field is empty; defaults to the format in the element's language. */
+  declare placeholder: string;
+  /** A line under the field, which gives way to the message while a typed date is rejected. */
+  declare supportingText: string;
+  /** Draws the field as rejected whatever it holds, for a rule your app checks itself. */
+  declare error: boolean;
+  /**
+   * The order and separator the date is written in, such as `dd/mm/yyyy`, which is also the order it
+   * is read in. Either separator is accepted. Left empty, the field reads year, month, day.
+   */
+  declare format: NepaliDateFieldFormat | '';
   declare private _open: boolean;
   /**
    * The days to mark, as JSON: `[{"date":"2083-06-03","name":"Constitution Day",
@@ -103,6 +137,16 @@ export class NepaliDatePickerDocked extends LitElement {
   declare weeklyOffDays: string;
 
   private readonly cal = new CalendarController(this);
+  private readonly typed = new TypedDateText(this, () => ({
+    language: this.language,
+    system: this.calendarSystem === 'ad' ? 'ad' : 'bs',
+    format: this.format,
+    min: parseIso(this.min),
+    max: parseIso(this.max),
+    isDateDisabled: this.isDateDisabled,
+  }));
+  /** Text already reported as rejected, which leaving the field after Enter commits again. */
+  private rejected = '';
   private readonly onDocumentPointer = (event: Event): void => {
     if (!event.composedPath().includes(this)) this._open = false;
   };
@@ -134,6 +178,7 @@ export class NepaliDatePickerDocked extends LitElement {
     this.min = '';
     this.max = '';
     this.disabled = false;
+    this.readOnly = false;
     this.showEnglish = false;
     this.calendarSystem = 'bs';
     this.showCalendarToggle = false;
@@ -141,6 +186,10 @@ export class NepaliDatePickerDocked extends LitElement {
     this.showSecondaryDate = false;
     this.hideTodayButton = false;
     this.label = '';
+    this.placeholder = '';
+    this.supportingText = '';
+    this.error = false;
+    this.format = '';
     this._open = false;
     this.events = '';
     this.weeklyOffDays = '';
@@ -171,6 +220,9 @@ export class NepaliDatePickerDocked extends LitElement {
     if (changed.has('value')) {
       this.cal.setSelected(parseIso(this.value));
     }
+    // Text typed for one calendar or order does not carry over to another, and a value set from
+    // outside replaces what was being typed.
+    if (changed.has('value') || changed.has('calendarSystem') || changed.has('format')) this.typed.reset();
   }
 
   override updated(changed: PropertyValues): void {
@@ -180,39 +232,49 @@ export class NepaliDatePickerDocked extends LitElement {
     }
   }
 
-  private system(): CalendarSystem {
-    return this.calendarSystem === 'ad' ? 'ad' : 'bs';
-  }
-
-  /** The value written in the calendar on screen, which is also the calendar the field types in. */
-  private get displayValue(): string {
-    const parsed = parseIso(this.value);
-    if (!parsed) return '';
-    const displayed = fromCanonical(this.system(), parsed);
-    if (!displayed) return '';
-    return localizeDigits(toIso(displayed), digitScript(this.language));
-  }
-
   /**
-   * Commits text typed into the field, read in the displayed calendar and stored as Bikram Sambat.
-   *
-   * The controller takes a displayed date to judge selectability and a canonical one to select, so
-   * the two calls below are deliberately given different calendars.
+   * The date the text spells right now as a `YYYY-MM-DD` Bikram Sambat string, or empty when it is
+   * blank or not an accepted date. `value` only follows once the user commits what they typed.
    */
-  private commit(typed: string): void {
-    const displayed = parseIso(typed);
-    if (!displayed || !this.cal.isSelectable(displayed)) return;
-    const parsed = toCanonical(this.system(), displayed);
-    if (!parsed) return;
-    this.value = toIso(parsed);
-    this.cal.setSelected(parsed);
+  get typedValue(): string {
+    return this.typed.valueAsTyped(this.value);
+  }
+
+  private choose(date: CalendarDate): void {
+    this.value = toIso(date);
     this.dispatchEvent(
       new CustomEvent<NepaliDatePickerChangeDetail>('change', {
-        detail: buildChangeDetail(parsed, this.language),
+        detail: buildChangeDetail(date, this.language),
         bubbles: true,
         composed: true,
       }),
     );
+  }
+
+  /** Takes the typed text as finished. Enter commits it and so does leaving the field, once each. */
+  private commit(text: string): void {
+    const result = this.typed.commit(text);
+    if (result.kind === 'date') {
+      if (toIso(result.date) !== this.value) this.choose(result.date);
+    } else if (result.kind === 'refused') {
+      if (text === this.rejected) return;
+      this.rejected = text;
+      this.dispatchEvent(
+        new CustomEvent<NepaliDateFieldInvalidDetail>('invalid', {
+          detail: { message: result.message },
+          bubbles: true,
+          composed: true,
+        }),
+      );
+    } else if (this.value) {
+      this.value = '';
+      this.dispatchEvent(new CustomEvent('clear', { bubbles: true, composed: true }));
+    }
+  }
+
+  private onInput(event: Event): void {
+    this.rejected = '';
+    this.typed.type((event.target as HTMLInputElement).value);
   }
 
   private onInputChange(event: Event): void {
@@ -227,31 +289,31 @@ export class NepaliDatePickerDocked extends LitElement {
   private onCalendarPick(): void {
     const date = this.cal.selected;
     if (!date) return;
-    this.value = toIso(date);
     this._open = false;
-    this.dispatchEvent(
-      new CustomEvent<NepaliDatePickerChangeDetail>('change', {
-        detail: buildChangeDetail(date, this.language),
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    this.typed.reset();
+    this.choose(date);
   }
 
   override render(): TemplateResult {
-    const placeholder = this.language === 'ne' ? 'वर्ष/महिना/दिन' : 'YYYY/MM/DD';
     const toggleLabel = this.language === 'ne' ? 'पात्रो खोल्नुहोस्' : 'Open calendar';
+    const message = this.typed.error;
+    const invalid = this.error || message !== '';
+    const described = message !== '' || this.supportingText !== '';
     return html`
-      <div class="field anchor">
+      <div class=${classMap({ field: true, anchor: true, invalid })}>
         ${this.label ? html`<label id="ndp-docked-label">${this.label}</label>` : nothing}
         <div class="row">
           <input
             type="text"
             inputmode="numeric"
-            placeholder=${placeholder}
+            placeholder=${this.placeholder || formatHint(this.format, this.language)}
             aria-labelledby=${this.label ? 'ndp-docked-label' : nothing}
-            .value=${this.displayValue}
+            aria-describedby=${described ? 'ndp-docked-message' : nothing}
+            aria-invalid=${invalid ? 'true' : 'false'}
+            .value=${live(this.typed.display(this.value))}
             ?disabled=${this.disabled}
+            ?readonly=${this.readOnly}
+            @input=${this.onInput}
             @change=${this.onInputChange}
             @keydown=${this.onInputKeydown}
           />
@@ -260,7 +322,7 @@ export class NepaliDatePickerDocked extends LitElement {
             aria-label=${toggleLabel}
             aria-haspopup="dialog"
             aria-expanded=${this._open ? 'true' : 'false'}
-            ?disabled=${this.disabled}
+            ?disabled=${this.disabled || this.readOnly}
             @click=${() => {
               this._open = !this._open;
             }}
@@ -268,6 +330,13 @@ export class NepaliDatePickerDocked extends LitElement {
             📅
           </button>
         </div>
+        ${described
+          ? html`<span class="message" id="ndp-docked-message">
+              ${message
+                ? html`<span class="error" role="alert">${message}</span>`
+                : html`<span class="supporting">${this.supportingText}</span>`}
+            </span>`
+          : nothing}
         ${this._open
           ? html`
               <div class="popover" role="dialog" aria-label=${this.language === 'ne' ? 'नेपाली मिति' : 'Nepali date'}>

@@ -7,15 +7,10 @@
 
 import { LitElement, css, html, nothing } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
-import {
-  getTotalDaysInAdMonth,
-  getTotalDaysInBsMonth,
-  localizeDigits,
-  toLatinDigits,
-} from '@nepali-date-picker/core';
+import { live } from 'lit/directives/live.js';
 import type {
-  CalendarDate,
   CalendarSystem,
+  NepaliDateFieldFormat,
   NepaliDateFieldInvalidDetail,
   NepaliDatePickerChangeDetail,
   NepaliDatePredicate,
@@ -23,27 +18,27 @@ import type {
 } from './types.js';
 import { parseIso, toIso } from './utils.js';
 import { buildChangeDetail } from './nepali-date-picker.js';
-import { fromCanonical, isSelectable, toCanonical, yearRangeOf } from './internal/calendar-model.js';
-import { tokens } from './internal/styles.js';
-
-interface Validation {
-  date: CalendarDate | null;
-  error: string;
-}
+import { fieldStyles, tokens } from './internal/styles.js';
+import { TypedDateText, formatHint } from './internal/typed-date.js';
 
 /**
  * A text field for typing a Bikram Sambat date (`YYYY/MM/DD`) with inline validation and localized
  * error messages. Devanagari digits are accepted. No calendar UI, so it is ideal inside forms.
  *
+ * To follow what is typed before it is committed, listen for the native `input` event, which reaches
+ * the element, and read `typedValue`.
+ *
  * @fires {CustomEvent<NepaliDatePickerChangeDetail>} change - Dispatched when the typed date becomes
  *   valid.
+ * @fires {CustomEvent} clear - Dispatched, with no detail, when the user empties a field that held a
+ *   date. `value` is empty by then.
  * @fires {CustomEvent<NepaliDateFieldInvalidDetail>} invalid - Dispatched when the typed date is
  *   rejected. React does not deliver this event to an `onInvalid` prop, so use `addEventListener`.
  *
  * @cssprop [--ndp-font] - Font family for the label, input and message.
  * @cssprop [--ndp-bg] - Input background.
  * @cssprop [--ndp-text] - Typed text color.
- * @cssprop [--ndp-muted] - Label color.
+ * @cssprop [--ndp-muted] - Label and supporting text color.
  * @cssprop [--ndp-accent] - Focus outline color.
  * @cssprop [--ndp-border] - Input border color.
  * @cssprop [--ndp-error] - Border and message color when the typed date is rejected.
@@ -56,9 +51,13 @@ export class NepaliDateField extends LitElement {
     max: { type: String },
     isDateDisabled: { attribute: false },
     disabled: { type: Boolean, reflect: true },
+    readOnly: { type: Boolean, attribute: 'readonly' },
     label: { type: String },
+    placeholder: { type: String },
+    supportingText: { type: String, attribute: 'supporting-text' },
+    error: { type: Boolean },
+    format: { type: String },
     calendarSystem: { type: String, attribute: 'calendar-system' },
-    _error: { state: true },
   };
 
   declare value: string;
@@ -71,16 +70,39 @@ export class NepaliDateField extends LitElement {
    */
   declare isDateDisabled?: NepaliDatePredicate;
   declare disabled: boolean;
+  /** Lets the date be read, focused and copied but not changed. */
+  declare readOnly: boolean;
   declare label: string;
+  /** Text shown while the field is empty; defaults to the format in the element's language. */
+  declare placeholder: string;
+  /** A line under the field, which gives way to the message while a typed date is rejected. */
+  declare supportingText: string;
+  /** Draws the field as rejected whatever it holds, for a rule your app checks itself. */
+  declare error: boolean;
+  /**
+   * The order and separator the date is written in, such as `dd/mm/yyyy`, which is also the order it
+   * is read in. Either separator is accepted. Left empty, the field reads year, month, day.
+   */
+  declare format: NepaliDateFieldFormat | '';
   /**
    * Calendar the user types in, `bs` (Bikram Sambat) or `ad` (Gregorian). `value` and the
    * `change` event stay Bikram Sambat either way.
    */
   declare calendarSystem: CalendarSystem;
-  declare private _error: string;
+
+  private readonly typed = new TypedDateText(this, () => ({
+    language: this.language,
+    system: this.calendarSystem === 'ad' ? 'ad' : 'bs',
+    format: this.format,
+    min: parseIso(this.min),
+    max: parseIso(this.max),
+    isDateDisabled: this.isDateDisabled,
+  }));
+  private drawnInvalid = false;
 
   static override styles = [
     tokens,
+    fieldStyles,
     css`
       :host {
         display: inline-block;
@@ -89,36 +111,8 @@ export class NepaliDateField extends LitElement {
         opacity: 0.55;
         pointer-events: none;
       }
-      .field {
-        display: inline-flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      label {
-        font-size: 0.78rem;
-        color: var(--_ndp-muted);
-      }
-      input {
-        font: inherit;
-        color: var(--_ndp-text);
-        background: var(--_ndp-bg);
-        border: 1px solid var(--_ndp-border);
-        border-radius: 8px;
-        padding: 8px 10px;
-        min-width: 9.5rem;
-      }
-      input:focus-visible {
-        outline: 2px solid var(--_ndp-accent);
-        border-color: var(--_ndp-accent);
-      }
-      :host(.invalid) input,
-      .invalid input {
+      :host(.invalid) input {
         border-color: var(--_ndp-error);
-      }
-      .error {
-        color: var(--_ndp-error);
-        font-size: 0.75rem;
-        min-height: 1em;
       }
     `,
   ];
@@ -130,70 +124,30 @@ export class NepaliDateField extends LitElement {
     this.min = '';
     this.max = '';
     this.disabled = false;
+    this.readOnly = false;
     this.label = '';
+    this.placeholder = '';
+    this.supportingText = '';
+    this.error = false;
+    this.format = '';
     this.calendarSystem = 'bs';
-    this._error = '';
-  }
-
-  private t(key: 'format' | 'monthDay' | 'day' | 'range' | 'notAllowed'): string {
-    const en = {
-      format: 'Enter a date as YYYY/MM/DD',
-      monthDay: 'Month or day is incorrect',
-      day: 'Day is invalid for this month',
-      range: 'Date is out of the supported year range',
-      notAllowed: 'Date is not allowed',
-    };
-    const ne = {
-      format: 'मिति वर्ष/महिना/दिन ढाँचामा लेख्नुहोस्',
-      monthDay: 'महिना वा दिन गलत छ',
-      day: 'दिन मिलेन, महिनाको कुल दिन जाँच्नुहोस्',
-      range: 'मिति अपेक्षित वर्षहरूको सीमा बाहिर छ',
-      notAllowed: 'यो मिति छान्न दिइएको छैन',
-    };
-    return (this.language === 'ne' ? ne : en)[key];
-  }
-
-  private system(): CalendarSystem {
-    return this.calendarSystem === 'ad' ? 'ad' : 'bs';
   }
 
   /**
-   * Parse and check what the user typed, in whichever calendar the field types in.
-   *
-   * The returned date is always Bikram Sambat: the year range and month length are checked in
-   * the typed calendar, then the date is converted before the min / max rules apply.
+   * The date the text spells right now as a `YYYY-MM-DD` Bikram Sambat string, or empty when it is
+   * blank or not an accepted date. `value` only follows once the user commits what they typed.
    */
-  private validate(raw: string): Validation {
-    const text = raw.trim();
-    if (!text) return { date: null, error: '' };
-    const match = /^(\d{1,4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(toLatinDigits(text));
-    if (!match) return { date: null, error: this.t('format') };
-    const system = this.system();
-    const yearRange = yearRangeOf(system);
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-    if (month < 1 || month > 12) return { date: null, error: this.t('monthDay') };
-    if (year < yearRange.first || year > yearRange.last) return { date: null, error: this.t('range') };
-    const daysInMonth = system === 'ad' ? getTotalDaysInAdMonth(year, month) : getTotalDaysInBsMonth(year, month);
-    if (day < 1 || day > daysInMonth) return { date: null, error: this.t('day') };
-    const canonical = toCanonical(system, { year, month, dayOfMonth: day });
-    if (!canonical) return { date: null, error: this.t('range') };
-    if (!isSelectable(canonical, parseIso(this.min), parseIso(this.max), this.isDateDisabled)) {
-      return { date: null, error: this.t('notAllowed') };
-    }
-    return { date: canonical, error: '' };
+  get typedValue(): string {
+    return this.typed.valueAsTyped(this.value);
   }
 
   private onInput(event: Event): void {
-    this._error = this.validate((event.target as HTMLInputElement).value).error;
+    this.typed.type((event.target as HTMLInputElement).value);
   }
 
   private onChange(event: Event): void {
-    const raw = (event.target as HTMLInputElement).value;
-    const result = this.validate(raw);
-    this._error = result.error;
-    if (result.date) {
+    const result = this.typed.commit((event.target as HTMLInputElement).value);
+    if (result.kind === 'date') {
       this.value = toIso(result.date);
       this.dispatchEvent(
         new CustomEvent<NepaliDatePickerChangeDetail>('change', {
@@ -202,52 +156,57 @@ export class NepaliDateField extends LitElement {
           composed: true,
         }),
       );
-    } else if (result.error) {
+    } else if (result.kind === 'refused') {
       this.dispatchEvent(
         new CustomEvent<NepaliDateFieldInvalidDetail>('invalid', {
-          detail: { message: result.error },
+          detail: { message: result.message },
           bubbles: true,
           composed: true,
         }),
       );
+    } else if (this.value) {
+      this.value = '';
+      this.dispatchEvent(new CustomEvent('clear', { bubbles: true, composed: true }));
     }
   }
 
-  private get displayValue(): string {
-    const parsed = parseIso(this.value);
-    if (!parsed) return '';
-    const displayed = fromCanonical(this.system(), parsed);
-    if (!displayed) return '';
-    return localizeDigits(toIso(displayed), this.language === 'ne' ? 'devanagari' : 'latin');
-  }
-
   override willUpdate(changed: PropertyValues<this>): void {
-    // The message names what was typed in the calendar that was on screen, so it cannot outlive a
-    // switch. The digits themselves are re-derived by `displayValue` on every render.
-    if (changed.has('calendarSystem')) this._error = '';
+    // Text typed for one calendar or order does not carry over to another, and a value set from
+    // outside replaces what was being typed.
+    if (changed.has('value') || changed.has('calendarSystem') || changed.has('format')) this.typed.reset();
   }
 
-  override updated(changed: PropertyValues): void {
-    if (changed.has('_error')) this.classList.toggle('invalid', Boolean(this._error));
+  override updated(): void {
+    const invalid = this.error || this.typed.error !== '';
+    if (invalid === this.drawnInvalid) return;
+    this.drawnInvalid = invalid;
+    this.classList.toggle('invalid', invalid);
   }
 
   override render(): TemplateResult {
-    const placeholder = this.language === 'ne' ? 'वर्ष/महिना/दिन' : 'YYYY/MM/DD';
+    const message = this.typed.error;
+    const invalid = this.error || message !== '';
+    const described = message !== '' || this.supportingText !== '';
     return html`
-      <div class=${this._error ? 'field invalid' : 'field'}>
+      <div class=${invalid ? 'field invalid' : 'field'}>
         ${this.label ? html`<label id="ndp-field-label">${this.label}</label>` : nothing}
         <input
           type="text"
           inputmode="numeric"
-          placeholder=${placeholder}
+          placeholder=${this.placeholder || formatHint(this.format, this.language)}
           aria-labelledby=${this.label ? 'ndp-field-label' : nothing}
-          aria-invalid=${this._error ? 'true' : 'false'}
-          .value=${this.displayValue}
+          aria-describedby=${described ? 'ndp-field-message' : nothing}
+          aria-invalid=${invalid ? 'true' : 'false'}
+          .value=${live(this.typed.display(this.value))}
           ?disabled=${this.disabled}
+          ?readonly=${this.readOnly}
           @input=${this.onInput}
           @change=${this.onChange}
         />
-        <span class="error" role="alert">${this._error}</span>
+        <span class="message" id="ndp-field-message">
+          <span class="error" role="alert">${message}</span>
+          ${message || !this.supportingText ? nothing : html`<span class="supporting">${this.supportingText}</span>`}
+        </span>
       </div>
     `;
   }

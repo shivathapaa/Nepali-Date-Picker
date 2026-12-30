@@ -39,9 +39,9 @@ export function AllElements() {
       />
       <nepali-calendar showTodayButton />
       <nepali-date-picker-dialog open heading="Pick a date" confirmLabel="Book" cancelLabel="Not now" fullscreen />
-      <nepali-date-picker-docked label="Joined on" />
-      <nepali-date-field label="Date of birth" />
-      <nepali-date-range-field startLabel="From" endLabel="To" />
+      <nepali-date-picker-docked label="Joined on" format="dd/mm/yyyy" supportingText="As on your letter" />
+      <nepali-date-field label="Date of birth" placeholder="YYYY/MM/DD" readOnly error />
+      <nepali-date-range-field startLabel="From" endLabel="To" endError />
       <nepali-wheel-date-picker value="2081-05-24" min="2081-01-01" max="2082-12-30" />
     </>
   );
@@ -54,6 +54,10 @@ export function TypeErrors() {
       <nepali-date-picker language="fr" />
       {/* @ts-expect-error `showEnglish` is a boolean property, not a string. */}
       <nepali-date-picker showEnglish="yes" />
+      {/* @ts-expect-error a field writes dates in one of four orders. */}
+      <nepali-date-field format="mm/dd/yyyy" />
+      {/* @ts-expect-error `typedValue` is read from the element, never set on it. */}
+      <nepali-date-field typedValue="2081-05-24" />
       {/* @ts-expect-error the wheel cannot refuse single dates. */}
       <nepali-wheel-date-picker isDateDisabled={() => true} />
       {/* @ts-expect-error `_error` is internal state, never part of the element contract. */}

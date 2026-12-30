@@ -145,6 +145,14 @@
         },
         {
           "kind": "js",
+          "name": "NepaliDateFieldFormat",
+          "declaration": {
+            "name": "NepaliDateFieldFormat",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "NepaliDateFieldInvalidDetail",
           "declaration": {
             "name": "NepaliDateFieldInvalidDetail",
@@ -524,7 +532,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A text field for typing a Bikram Sambat date (`YYYY/MM/DD`) with inline validation and localized\nerror messages. Devanagari digits are accepted. No calendar UI, so it is ideal inside forms.",
+          "description": "A text field for typing a Bikram Sambat date (`YYYY/MM/DD`) with inline validation and localized\nerror messages. Devanagari digits are accepted. No calendar UI, so it is ideal inside forms.\n\nTo follow what is typed before it is committed, listen for the native `input` event, which reaches\nthe element, and read `typedValue`.",
           "name": "NepaliDateField",
           "cssProperties": [
             {
@@ -540,7 +548,7 @@
               "name": "--ndp-text"
             },
             {
-              "description": "Label color.",
+              "description": "Label and supporting text color.",
               "name": "--ndp-muted"
             },
             {
@@ -619,6 +627,17 @@
             },
             {
               "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the date be read, focused and copied but not changed.",
+              "default": "false",
+              "attribute": "readonly"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -626,6 +645,50 @@
               },
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while the field is empty; defaults to the format in the element's language.",
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "supportingText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line under the field, which gives way to the message while a typed date is rejected.",
+              "default": "''",
+              "attribute": "supporting-text"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the field as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDateFieldFormat | ''"
+              },
+              "description": "The order and separator the date is written in, such as `dd/mm/yyyy`, which is also the order it\nis read in. Either separator is accepted. Left empty, the field reads year, month, day.",
+              "default": "''",
+              "attribute": "format"
             },
             {
               "kind": "field",
@@ -637,6 +700,15 @@
               "description": "Calendar the user types in, `bs` (Bikram Sambat) or `ad` (Gregorian). `value` and the\n`change` event stay Bikram Sambat either way.",
               "default": "'bs'",
               "attribute": "calendar-system"
+            },
+            {
+              "kind": "field",
+              "name": "typedValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The date the text spells right now as a `YYYY-MM-DD` Bikram Sambat string, or empty when it is\nblank or not an accepted date. `value` only follows once the user commits what they typed.",
+              "readonly": true
             }
           ],
           "events": [
@@ -653,6 +725,13 @@
                 "text": "CustomEvent<NepaliDateFieldInvalidDetail>"
               },
               "description": "Dispatched when the typed date is rejected. React does not deliver this event to an `onInvalid` prop, so use `addEventListener`."
+            },
+            {
+              "name": "clear",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Dispatched, with no detail, when the user empties a field that held a date. `value` is empty by then."
             }
           ],
           "attributes": [
@@ -697,12 +776,57 @@
               "fieldName": "disabled"
             },
             {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the date be read, focused and copied but not changed.",
+              "default": "false",
+              "fieldName": "readOnly"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
               },
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while the field is empty; defaults to the format in the element's language.",
+              "default": "''",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "supporting-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line under the field, which gives way to the message while a typed date is rejected.",
+              "default": "''",
+              "fieldName": "supportingText"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the field as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "fieldName": "error"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "NepaliDateFieldFormat | ''"
+              },
+              "description": "The order and separator the date is written in, such as `dd/mm/yyyy`, which is also the order it\nis read in. Either separator is accepted. Left empty, the field reads year, month, day.",
+              "default": "''",
+              "fieldName": "format"
             },
             {
               "name": "calendar-system",
@@ -1206,7 +1330,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A docked Bikram Sambat date picker: a text field the user can type into, plus a calendar button\nthat opens the month grid in an anchored popover.",
+          "description": "A docked Bikram Sambat date picker: a text field the user can type into, plus a calendar button\nthat opens the month grid in an anchored popover.\n\nTo follow what is typed before it is committed, listen for the native `input` event, which reaches\nthe element, and read `typedValue`.",
           "name": "NepaliDatePickerDocked",
           "cssProperties": [
             {
@@ -1222,7 +1346,7 @@
               "name": "--ndp-text"
             },
             {
-              "description": "Label, weekday headers and out-of-month days.",
+              "description": "Label, supporting text, weekday headers and out-of-month days.",
               "name": "--ndp-muted"
             },
             {
@@ -1317,6 +1441,17 @@
             },
             {
               "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the date be read, focused and copied but not changed, by typing or from the calendar.",
+              "default": "false",
+              "attribute": "readonly"
+            },
+            {
+              "kind": "field",
               "name": "showEnglish",
               "privacy": "public",
               "type": {
@@ -1393,6 +1528,50 @@
             },
             {
               "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while the field is empty; defaults to the format in the element's language.",
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "supportingText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line under the field, which gives way to the message while a typed date is rejected.",
+              "default": "''",
+              "attribute": "supporting-text"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the field as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDateFieldFormat | ''"
+              },
+              "description": "The order and separator the date is written in, such as `dd/mm/yyyy`, which is also the order it\nis read in. Either separator is accepted. Left empty, the field reads year, month, day.",
+              "default": "''",
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
               "name": "events",
               "privacy": "public",
               "type": {
@@ -1412,6 +1591,15 @@
               "description": "The weekdays the institution never opens, as a comma-separated list. Sunday is 1 and Saturday\nis 7, so Nepal's office week is `7` and a school closed Saturday and Sunday is `7,1`.",
               "default": "''",
               "attribute": "weekly-off-days"
+            },
+            {
+              "kind": "field",
+              "name": "typedValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The date the text spells right now as a `YYYY-MM-DD` Bikram Sambat string, or empty when it is\nblank or not an accepted date. `value` only follows once the user commits what they typed.",
+              "readonly": true
             }
           ],
           "events": [
@@ -1421,6 +1609,20 @@
                 "text": "CustomEvent<NepaliDatePickerChangeDetail>"
               },
               "description": "Dispatched when a valid date is chosen by typing or clicking."
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "CustomEvent<NepaliDateFieldInvalidDetail>"
+              },
+              "description": "Dispatched when the typed date is rejected. React does not deliver this event to an `onInvalid` prop, so use `addEventListener`."
+            },
+            {
+              "name": "clear",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Dispatched, with no detail, when the user empties a field that held a date. `value` is empty by then."
             }
           ],
           "attributes": [
@@ -1463,6 +1665,15 @@
               },
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the date be read, focused and copied but not changed, by typing or from the calendar.",
+              "default": "false",
+              "fieldName": "readOnly"
             },
             {
               "name": "show-english",
@@ -1525,6 +1736,42 @@
               "description": "Optional field label.",
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while the field is empty; defaults to the format in the element's language.",
+              "default": "''",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "supporting-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line under the field, which gives way to the message while a typed date is rejected.",
+              "default": "''",
+              "fieldName": "supportingText"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the field as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "fieldName": "error"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "NepaliDateFieldFormat | ''"
+              },
+              "description": "The order and separator the date is written in, such as `dd/mm/yyyy`, which is also the order it\nis read in. Either separator is accepted. Left empty, the field reads year, month, day.",
+              "default": "''",
+              "fieldName": "format"
             },
             {
               "name": "events",
@@ -1970,7 +2217,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A pair of Bikram Sambat date text fields for a start / end range, with the same typed validation as\n`<nepali-date-field>` plus a cross-field check that the end is not before the start.\n\nEvery custom property set here also reaches the two inner `<nepali-date-field>` elements, since\ncustom properties inherit through the shadow boundary.",
+          "description": "A pair of Bikram Sambat date text fields for a start / end range, with the same typed validation as\n`<nepali-date-field>` plus a cross-field check that the end is not before the start.\n\nEvery custom property set here also reaches the two inner `<nepali-date-field>` elements, since\ncustom properties inherit through the shadow boundary.\n\nTo follow what is typed before it is committed, listen for the native `input` event, which reaches\nthe element, and read `typedStart` and `typedEnd`.",
           "name": "NepaliDateRangeField",
           "cssProperties": [
             {
@@ -1986,7 +2233,7 @@
               "name": "--ndp-text"
             },
             {
-              "description": "Label color.",
+              "description": "Label and supporting text color.",
               "name": "--ndp-muted"
             },
             {
@@ -2075,6 +2322,17 @@
             },
             {
               "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets both dates be read, focused and copied but not changed.",
+              "default": "false",
+              "attribute": "readonly"
+            },
+            {
+              "kind": "field",
               "name": "startLabel",
               "privacy": "public",
               "type": {
@@ -2095,6 +2353,50 @@
             },
             {
               "kind": "field",
+              "name": "supportingText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line under the two fields, which gives way to the message when the end is before the start.",
+              "default": "''",
+              "attribute": "supporting-text"
+            },
+            {
+              "kind": "field",
+              "name": "startError",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the start as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "attribute": "start-error"
+            },
+            {
+              "kind": "field",
+              "name": "endError",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the end as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "attribute": "end-error"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDateFieldFormat | ''"
+              },
+              "description": "The order and separator both dates are written in, such as `dd/mm/yyyy`, which is also the order\nthey are read in. Either separator is accepted. Left empty, both read year, month, day.",
+              "default": "''",
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
               "name": "calendarSystem",
               "privacy": "public",
               "type": {
@@ -2103,6 +2405,24 @@
               "description": "Calendar both sides are typed in, `bs` (Bikram Sambat) or `ad` (Gregorian). `start`, `end`\nand the `change` event stay Bikram Sambat either way.",
               "default": "'bs'",
               "attribute": "calendar-system"
+            },
+            {
+              "kind": "field",
+              "name": "typedStart",
+              "type": {
+                "text": "string"
+              },
+              "description": "The start date its text spells right now as a `YYYY-MM-DD` Bikram Sambat string, or empty when it\nis blank or not an accepted date. `start` only follows once the user commits what they typed.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "typedEnd",
+              "type": {
+                "text": "string"
+              },
+              "description": "The end date its text spells right now, in the same way as [typedStart].",
+              "readonly": true
             }
           ],
           "events": [
@@ -2111,7 +2431,7 @@
               "type": {
                 "text": "CustomEvent<NepaliDateRangeChangeDetail>"
               },
-              "description": "Dispatched whenever a valid start or end changes."
+              "description": "Dispatched whenever a valid start or end changes, or either is emptied."
             },
             {
               "type": {
@@ -2171,6 +2491,15 @@
               "fieldName": "disabled"
             },
             {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets both dates be read, focused and copied but not changed.",
+              "default": "false",
+              "fieldName": "readOnly"
+            },
+            {
               "name": "start-label",
               "type": {
                 "text": "string"
@@ -2185,6 +2514,42 @@
               },
               "default": "''",
               "fieldName": "endLabel"
+            },
+            {
+              "name": "supporting-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line under the two fields, which gives way to the message when the end is before the start.",
+              "default": "''",
+              "fieldName": "supportingText"
+            },
+            {
+              "name": "start-error",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the start as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "fieldName": "startError"
+            },
+            {
+              "name": "end-error",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the end as rejected whatever it holds, for a rule your app checks itself.",
+              "default": "false",
+              "fieldName": "endError"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "NepaliDateFieldFormat | ''"
+              },
+              "description": "The order and separator both dates are written in, such as `dd/mm/yyyy`, which is also the order\nthey are read in. Either separator is accepted. Left empty, both read year, month, day.",
+              "default": "''",
+              "fieldName": "format"
             },
             {
               "name": "calendar-system",
