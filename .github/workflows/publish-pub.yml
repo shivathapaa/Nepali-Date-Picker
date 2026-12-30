@@ -71,6 +71,25 @@ jobs:
       - name: Pin the iOS binary target to the released framework
         run: tool/pin_ios_framework.sh '${{ github.event.release.tag_name || github.ref_name }}'
 
+      # The repository tracks no changelog, so the package carries the release notes of every version
+      # since 3.3.0, the plugin's first. pub.dev takes points off for a package without one.
+      - name: Write the changelog from the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.release.tag_name || github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '
+            .[]
+            | select(.draft | not)
+            | select(.tag_name | test("^[0-9]+[.][0-9]+[.][0-9]+$"))
+            | select((.tag_name | split(".") | map(tonumber)) >= [3, 3, 0])
+            | "# \(.tag_name)\n\n\(.body)\n"' | tr -d '\r' > CHANGELOG.md
+          if ! grep -qx "# ${VERSION}" CHANGELOG.md; then
+            echo "::error::There is no GitHub release for ${VERSION} yet. Create it, then rerun this job."
+            exit 1
+          fi
+
       - name: Resolve packages and analyze
         run: |
           flutter pub get
