@@ -55,9 +55,10 @@ class NepaliCalendarUiTest {
             nepaliMM = date.month,
             nepaliDD = date.dayOfMonth
         )
-        return NepaliDateConverter.formatEnglishDate(
-            customCalendar = english,
-            locale = CalendarTestLocale.copy(dateFormat = NepaliDateFormatStyle.LONG)
+        return NepaliDateConverter.formatEnglishDateByUnicodePattern(
+            unicodePattern = "d MMMM yyyy",
+            calendar = english,
+            language = CalendarTestLocale.language
         )
     }
 
@@ -227,7 +228,8 @@ class NepaliCalendarUiTest {
             )
         }
 
-        onNodeWithContentDescription(secondaryDescriptionOf(day), substring = true).assertExists()
+        onNodeWithContentDescription("2082 Asoj 5, ${secondaryDescriptionOf(day)}", substring = true)
+            .assertExists()
     }
 
     @Test

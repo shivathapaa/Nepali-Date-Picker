@@ -25,7 +25,6 @@ import dev.shivathapaa.nepalidatepickerkmp.DualDateDayCornerRadius
 import dev.shivathapaa.nepalidatepickerkmp.NepaliDay
 import dev.shivathapaa.nepalidatepickerkmp.NepaliDayNumbers
 import dev.shivathapaa.nepalidatepickerkmp.data.CustomCalendar
-import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
 import dev.shivathapaa.nepalidatepickerkmp.data.toSimpleDate
@@ -51,8 +50,6 @@ internal fun CalendarDayCell(
     colors: NepaliDatePickerColors,
     showsSecondaryDates: Boolean,
     secondaryDateLanguage: NepaliDatePickerLang?,
-    accessibilityLocale: NepaliDateLocale,
-    secondaryAccessibilityLocale: NepaliDateLocale?,
     monthIndex: Int,
     onDateSelectionChange: (CustomCalendar) -> Unit,
     onDayClick: ((CustomCalendar, NepaliDayStatus) -> Unit)?,
@@ -85,21 +82,10 @@ internal fun CalendarDayCell(
     }
 
     val contentDescription = remember(
-        day, isToday, cell, adapter, secondaryAccessibilityLocale, decoration
+        day, isToday, cell, adapter, secondaryDateLanguage, decoration
     ) {
         buildString {
-            append(adapter.format(day.displayed, accessibilityLocale))
-            val secondaryDate = day.secondary
-            if (secondaryAccessibilityLocale != null && secondaryDate != null) {
-                append(", ")
-                append(
-                    adapter.formatSecondary(
-                        secondaryDate = secondaryDate,
-                        calendarModel = calendarModel,
-                        locale = secondaryAccessibilityLocale
-                    )
-                )
-            }
+            append(adapter.describeDay(day, calendarModel, secondaryDateLanguage))
             if (isToday) {
                 append(", ")
                 append(calendarModel.locale.language.today)

@@ -13,11 +13,13 @@ package dev.shivathapaa.nepalidatepickerkmp
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliCalendarDefaults
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliCalendarModel
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.coerceIntoConversionTable
-import dev.shivathapaa.nepalidatepickerkmp.calendar_model.formatSecondary
+import dev.shivathapaa.nepalidatepickerkmp.calendar_model.describeDay
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.secondaryMonthLabel
 import dev.shivathapaa.nepalidatepickerkmp.data.CalendarSystem
+import dev.shivathapaa.nepalidatepickerkmp.data.DigitScript
 import dev.shivathapaa.nepalidatepickerkmp.data.NameFormat
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateFormatStyle
+import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
 import dev.shivathapaa.nepalidatepickerkmp.data.toSimpleDate
@@ -300,30 +302,65 @@ class CalendarViewAdapterTest {
     }
 
     @Test
-    fun theSecondaryHalfIsSpokenInTheCalendarThatIsNotOnScreen() {
-        val model = NepaliCalendarModel(TestLocale)
-        val locale = TestLocale.copy(dateFormat = NepaliDateFormatStyle.LONG)
-        val nepaliDay = bikramSambat.daysIn(bikramSambat.monthOf(2083, 6), withSecondary = true)
-            .first()
-        val englishDay = gregorian.daysIn(gregorian.monthOf(2026, 9), withSecondary = true).first()
-
-        // Each adapter's secondary half reads exactly as the other adapter writes its own dates,
-        // which is what keeps the two halves of a cell from being swapped.
+    fun aDayShowingOneDate_isReadInFull() {
+        val day = bikramSambat.daysIn(bikramSambat.monthOf(2083, 9))[9]
         assertEquals(
-            gregorian.format(assertNotNull(nepaliDay.secondary), locale),
-            bikramSambat.formatSecondary(
-                secondaryDate = assertNotNull(nepaliDay.secondary),
-                calendarModel = model,
-                locale = locale
-            )
+            "Friday, Poush 10, 2083",
+            bikramSambat.describeDay(day, NepaliCalendarModel(TestLocale), secondaryLanguage = null)
+        )
+    }
+
+    @Test
+    fun aDayShowingBothDates_isReadWithTheTwoMeetingAtTheDay() {
+        val model = NepaliCalendarModel(TestLocale)
+        val nepaliDay = bikramSambat.daysIn(bikramSambat.monthOf(2083, 9), withSecondary = true)[9]
+        val englishDay = gregorian.daysIn(gregorian.monthOf(2026, 12), withSecondary = true)[24]
+
+        assertEquals(
+            "Friday, 2083 Poush 10, 25 December 2026",
+            bikramSambat.describeDay(nepaliDay, model, NepaliDatePickerLang.ENGLISH)
         )
         assertEquals(
-            bikramSambat.format(assertNotNull(englishDay.secondary), locale),
-            gregorian.formatSecondary(
-                secondaryDate = assertNotNull(englishDay.secondary),
-                calendarModel = model,
-                locale = locale
+            "Friday, 2026 December 25, 10 Poush 2083",
+            gregorian.describeDay(englishDay, model, NepaliDatePickerLang.ENGLISH)
+        )
+    }
+
+    @Test
+    fun eachHalfOfADay_isReadInItsOwnLanguageAndDigits() {
+        val model = NepaliCalendarModel(NepaliDateLocale(language = NepaliDatePickerLang.NEPALI))
+        val day = bikramSambat.daysIn(bikramSambat.monthOf(2083, 9), withSecondary = true)[9]
+        assertEquals(
+            "शुक्रबार, २०८३ पौष १०, 25 December 2026",
+            bikramSambat.describeDay(day, model, NepaliDatePickerLang.ENGLISH)
+        )
+    }
+
+    @Test
+    fun aDay_isReadInTheDigitsItsCellDraws() {
+        // The grid draws its numbers in the language's digits whatever script the locale formats in.
+        val model = NepaliCalendarModel(
+            NepaliDateLocale(
+                language = NepaliDatePickerLang.NEPALI,
+                digitScript = DigitScript.LATIN
             )
+        )
+        val day = bikramSambat.daysIn(bikramSambat.monthOf(2083, 9), withSecondary = true)[9]
+        assertEquals("शुक्रबार, पौष १०, २०८३", bikramSambat.describeDay(day, model, null))
+        assertEquals(
+            "शुक्रबार, २०८३ पौष १०, २५ डिसेम्बर २०२६",
+            bikramSambat.describeDay(day, model, NepaliDatePickerLang.NEPALI)
+        )
+    }
+
+    @Test
+    fun aDayWithNoCounterpart_isReadAsItsOneDate() {
+        // Nothing before the conversion anchor of AD 1913-04-13 has a Bikram Sambat date.
+        val day = gregorian.daysIn(gregorian.monthOf(1913, 4), withSecondary = true).first()
+        assertNull(day.secondary)
+        assertEquals(
+            "Tuesday, April 1, 1913",
+            gregorian.describeDay(day, NepaliCalendarModel(TestLocale), NepaliDatePickerLang.ENGLISH)
         )
     }
 

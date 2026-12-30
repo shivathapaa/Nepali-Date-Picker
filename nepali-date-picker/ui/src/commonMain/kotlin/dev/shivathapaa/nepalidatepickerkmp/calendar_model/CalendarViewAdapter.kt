@@ -23,8 +23,10 @@ import dev.shivathapaa.nepalidatepickerkmp.data.CalendarSystem
 import dev.shivathapaa.nepalidatepickerkmp.data.CustomCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.MonthCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.NameFormat
+import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateFormatStyle
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
+import dev.shivathapaa.nepalidatepickerkmp.data.NepaliMonthName
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
 import dev.shivathapaa.nepalidatepickerkmp.data.toSimpleDate
 
@@ -177,43 +179,62 @@ internal fun CalendarViewAdapter.secondaryMonthLabel(
     val first = days.firstNotNullOfOrNull { it.secondary } ?: return null
     val last = days.lastOrNull { it.secondary != null }?.secondary ?: first
 
-    // The secondary calendar is whichever one is not on screen.
-    val names = when (calendarSystem) {
-        CalendarSystem.BIKRAM_SAMBAT -> language.englishMonths
-        CalendarSystem.GREGORIAN -> language.months
-    }
-    val firstName = names[first.month - 1].let { if (format == NameFormat.SHORT) it.short else it.full }
-    val lastName = names[last.month - 1].let { if (format == NameFormat.SHORT) it.short else it.full }
+    val firstName = secondaryMonthName(first.month, language, format)
+    val lastName = secondaryMonthName(last.month, language, format)
     val year = calendarModel.localizeNumber(last.year.toString(), language)
 
     return if (first.month == last.month) "$firstName $year" else "$firstName/$lastName $year"
 }
 
 /**
- * [CalendarDay.secondary] written out in full, for the screen reader description of a dual-date
- * cell. The cell draws two numbers, and without this only the displayed one would be spoken.
+ * The date a screen reader reads for [day]: "Friday, Poush 10, 2083", or both of its dates when the
+ * cell pairs them, with the other calendar's half in [secondaryLanguage].
+ *
+ * A dual-date cell shows two numbers, and voice control finds the cell by them, so its dates meet at
+ * the day: the "10 25" on the cell is in "Friday, 2083 Poush 10, 25 December 2026", with each number
+ * spoken once. A day with no counterpart reads its one date.
+ *
+ * Numbers are written in the digits the cell draws, which follow the language even where
+ * [NepaliDateLocale.digitScript] asks formatted text for others.
  */
-internal fun CalendarViewAdapter.formatSecondary(
-    secondaryDate: CustomCalendar,
+internal fun CalendarViewAdapter.describeDay(
+    day: CalendarDay,
     calendarModel: NepaliCalendarModel,
-    locale: NepaliDateLocale
-): String = when (calendarSystem) {
-    // The secondary calendar is whichever one is not on screen.
-    CalendarSystem.BIKRAM_SAMBAT -> calendarModel.formatEnglishDate(
-        year = secondaryDate.year,
-        month = secondaryDate.month,
-        dayOfMonth = secondaryDate.dayOfMonth,
-        dayOfWeek = secondaryDate.dayOfWeek,
-        locale = locale
-    )
+    secondaryLanguage: NepaliDatePickerLang?
+): String {
+    val locale = calendarModel.locale.copy(digitScript = null)
+    val secondary = day.secondary
+    if (secondaryLanguage == null || secondary == null) {
+        return format(day.displayed, locale.copy(dateFormat = NepaliDateFormatStyle.FULL))
+    }
 
-    CalendarSystem.GREGORIAN -> calendarModel.formatNepaliDate(
-        year = secondaryDate.year,
-        month = secondaryDate.month,
-        dayOfMonth = secondaryDate.dayOfMonth,
-        dayOfWeek = secondaryDate.dayOfWeek,
-        locale = locale
+    val weekday = NepaliDateConverter.getWeekdayName(
+        dayOfWeek = day.displayed.dayOfWeek,
+        format = locale.weekDayName,
+        language = locale.language
     )
+    val displayedDate = format(
+        day.displayed,
+        locale.copy(dateFormat = NepaliDateFormatStyle.MEDIUM)
+    )
+    val dayOfMonth = calendarModel.localizeNumber(secondary.dayOfMonth.toString(), secondaryLanguage)
+    val month = secondaryMonthName(secondary.month, secondaryLanguage, locale.monthName)
+    val year = calendarModel.localizeNumber(secondary.year.toString(), secondaryLanguage)
+
+    return "$weekday, $displayedDate, $dayOfMonth $month $year"
+}
+
+/** The name of [month] in the calendar that is not on screen. */
+private fun CalendarViewAdapter.secondaryMonthName(
+    month: Int,
+    language: NepaliDatePickerLang,
+    format: NameFormat
+): String {
+    val names: List<NepaliMonthName> = when (calendarSystem) {
+        CalendarSystem.BIKRAM_SAMBAT -> language.englishMonths
+        CalendarSystem.GREGORIAN -> language.months
+    }
+    return names[month - 1].let { if (format == NameFormat.SHORT) it.short else it.full }
 }
 
 /** [canonicalDate] pulled inside the supported Bikram Sambat conversion table. */

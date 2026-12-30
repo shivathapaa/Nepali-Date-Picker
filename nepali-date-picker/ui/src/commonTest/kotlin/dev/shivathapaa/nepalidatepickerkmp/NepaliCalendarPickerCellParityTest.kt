@@ -44,6 +44,10 @@ class NepaliCalendarPickerCellParityTest {
         return DpSize(bounds.right - bounds.left, bounds.bottom - bounds.top)
     }
 
+    /** How [TestDay] is described, which puts the year first when the cell pairs it with another date. */
+    private fun descriptionOfTestDay(dual: Boolean): String =
+        if (dual) "2082 Asoj 5" else "Asoj 5, 2082"
+
     private fun pickerDaySize(dual: Boolean): DpSize {
         var size = DpSize.Zero
         runComposeUiTest {
@@ -60,7 +64,7 @@ class NepaliCalendarPickerCellParityTest {
                     showModeToggle = false
                 )
             }
-            size = daySize("Asoj 5, 2082")
+            size = daySize(descriptionOfTestDay(dual))
         }
         return size
     }
@@ -78,7 +82,7 @@ class NepaliCalendarPickerCellParityTest {
                     secondaryDateLocale = if (dual) CalendarTestLocale else null
                 )
             }
-            size = daySize("Asoj 5, 2082")
+            size = daySize(descriptionOfTestDay(dual))
         }
         return size
     }

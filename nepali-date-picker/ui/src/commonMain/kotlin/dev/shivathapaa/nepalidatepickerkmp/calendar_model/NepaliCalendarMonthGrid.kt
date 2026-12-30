@@ -37,7 +37,6 @@ import dev.shivathapaa.nepalidatepickerkmp.RecommendedSizeForAccessibility
 import dev.shivathapaa.nepalidatepickerkmp.data.CustomCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.MonthCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.NameFormat
-import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateFormatStyle
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
@@ -136,17 +135,6 @@ internal fun NepaliCalendarMonth(
     }
     val monthIndex = remember(monthCalendar, adapter) { monthCalendar.indexIn(adapter.yearRange) }
 
-    // The full date a screen reader reads for a cell, and the other calendar's date after it. LONG
-    // for the second one, since the weekday it would add has already been said once.
-    val accessibilityLocale = remember(calendarModel) {
-        calendarModel.locale.copy(dateFormat = NepaliDateFormatStyle.FULL)
-    }
-    val secondaryAccessibilityLocale = remember(calendarModel, secondaryDateLocale) {
-        secondaryDateLocale?.let {
-            calendarModel.locale.copy(language = it.language, dateFormat = NepaliDateFormatStyle.LONG)
-        }
-    }
-
     Column(
         modifier = modifier.fillMaxWidth()
             .requiredHeight(RecommendedSizeForAccessibility * NepaliMaxCalendarRows)
@@ -178,8 +166,6 @@ internal fun NepaliCalendarMonth(
                                 colors = colors,
                                 showsSecondaryDates = secondaryDateLocale != null,
                                 secondaryDateLanguage = secondaryDateLocale?.language,
-                                accessibilityLocale = accessibilityLocale,
-                                secondaryAccessibilityLocale = secondaryAccessibilityLocale,
                                 monthIndex = monthIndex,
                                 onDateSelectionChange = onDateSelectionChange,
                                 onDayClick = onDayClick,

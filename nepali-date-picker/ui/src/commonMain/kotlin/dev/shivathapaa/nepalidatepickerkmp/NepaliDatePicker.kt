@@ -120,8 +120,8 @@ import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDayDecorator
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDayIndicators
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDayInfo
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.calendarViewAdapter
+import dev.shivathapaa.nepalidatepickerkmp.calendar_model.describeDay
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.resolveDayVisuals
-import dev.shivathapaa.nepalidatepickerkmp.calendar_model.formatSecondary
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.isInSelectedRange
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.monthGrid
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.rememberCalendarViewAdapter
@@ -130,7 +130,6 @@ import dev.shivathapaa.nepalidatepickerkmp.data.CalendarSystem
 import dev.shivathapaa.nepalidatepickerkmp.data.CustomCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.MonthCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.NameFormat
-import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateFormatStyle
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliMonthCalendar
@@ -1483,18 +1482,6 @@ internal fun NepaliMonth(
     }
     val monthIndex = remember(monthCalendar, adapter) { monthCalendar.indexIn(adapter.yearRange) }
 
-    // FULL-format locale used only to build each cell's screen-reader description.
-    val a11yLocale = remember(calendarModel) {
-        calendarModel.locale.copy(dateFormat = NepaliDateFormatStyle.FULL)
-    }
-    // The other half of a dual-date cell, spoken after the displayed date. LONG rather than FULL,
-    // since the weekday it would add has already been said once.
-    val secondaryA11yLocale = remember(calendarModel, secondaryDateLanguage) {
-        secondaryDateLanguage?.let {
-            calendarModel.locale.copy(language = it, dateFormat = NepaliDateFormatStyle.LONG)
-        }
-    }
-
     Column(
         modifier = Modifier.requiredHeight(RecommendedSizeForAccessibility * NepaliMaxCalendarRows)
             .then(rangeSelectionDrawModifier),
@@ -1547,23 +1534,12 @@ internal fun NepaliMonth(
 
                         // Full localized date (+ "today") read by screen readers for this cell.
                         val dayContentDescription = remember(
-                            day, isToday, cell, adapter, secondaryA11yLocale
+                            day, isToday, cell, adapter, secondaryDateLanguage
                         ) {
                             buildString {
-                                append(adapter.format(day.displayed, a11yLocale))
-                                // A dual-date cell draws two numbers, and the description is what a
-                                // screen reader reads instead of them, so it has to carry both.
-                                val secondaryDate = day.secondary
-                                if (secondaryA11yLocale != null && secondaryDate != null) {
-                                    append(", ")
-                                    append(
-                                        adapter.formatSecondary(
-                                            secondaryDate = secondaryDate,
-                                            calendarModel = calendarModel,
-                                            locale = secondaryA11yLocale
-                                        )
-                                    )
-                                }
+                                append(
+                                    adapter.describeDay(day, calendarModel, secondaryDateLanguage)
+                                )
                                 if (isToday) {
                                     append(", ")
                                     append(calendarModel.locale.language.today)

@@ -21,11 +21,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import dev.shivathapaa.nepalidatepickerkmp.annotations.ExperimentalNepaliDatePickerApi
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliCalendarModel
-import dev.shivathapaa.nepalidatepickerkmp.calendar_model.formatSecondary
+import dev.shivathapaa.nepalidatepickerkmp.calendar_model.describeDay
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.secondaryMonthLabel
 import dev.shivathapaa.nepalidatepickerkmp.data.CalendarSystem
 import dev.shivathapaa.nepalidatepickerkmp.data.NameFormat
-import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateFormatStyle
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
@@ -47,21 +46,11 @@ class NepaliDateRangePickerWithEnglishDateTest {
      * A dual-date cell draws two numbers, so matching on text alone can find the small Gregorian one
      * first. The full spoken date belongs to the cell and names exactly one day, in both calendars.
      */
-    private fun descriptionOf(year: Int, month: Int, dayOfMonth: Int): String {
-        val day = adapter.daysIn(adapter.monthOf(year, month), withSecondary = true)[dayOfMonth - 1]
-        val displayed = adapter.format(
-            day.displayed,
-            DualLocale.copy(dateFormat = NepaliDateFormatStyle.FULL)
-        )
-        val secondary = assertNotNull(day.secondary).let {
-            adapter.formatSecondary(
-                secondaryDate = it,
-                calendarModel = NepaliCalendarModel(DualLocale),
-                locale = DualLocale.copy(dateFormat = NepaliDateFormatStyle.LONG)
-            )
-        }
-        return "$displayed, $secondary"
-    }
+    private fun descriptionOf(year: Int, month: Int, dayOfMonth: Int): String = adapter.describeDay(
+        day = adapter.daysIn(adapter.monthOf(year, month), withSecondary = true)[dayOfMonth - 1],
+        calendarModel = NepaliCalendarModel(DualLocale),
+        secondaryLanguage = DualLocale.language
+    )
 
     @Test
     fun itRendersTheDaysOfTheDisplayedMonth() = runComposeUiTest {
