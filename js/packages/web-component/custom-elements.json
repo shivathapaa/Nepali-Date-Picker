@@ -2401,7 +2401,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A wheel (spinner) Bikram Sambat date picker: three scroll-snapping columns for year, month, and\nday. The day column adjusts to the selected month's length. Selection is driven by clicking an item\nor the Up / Down arrows, so it is accessible and works without pointer scrolling.",
+          "description": "A wheel (spinner) Bikram Sambat date picker: three scroll-snapping columns for year, month, and\nday. The day column adjusts to the selected month's length. A column picks the value it is spun to,\nand clicking an item or pressing Up / Down picks one without scrolling.",
           "name": "NepaliWheelDatePicker",
           "cssProperties": [
             {
@@ -2453,6 +2453,28 @@
               },
               "default": "'en'",
               "attribute": "language"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest Bikram Sambat date the wheels offer as `YYYY-MM-DD`, or empty for no lower bound.",
+              "default": "''",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest Bikram Sambat date the wheels offer as `YYYY-MM-DD`, or empty for no upper bound.",
+              "default": "''",
+              "attribute": "max"
             },
             {
               "kind": "field",
@@ -2513,6 +2535,24 @@
               },
               "default": "'en'",
               "fieldName": "language"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Earliest Bikram Sambat date the wheels offer as `YYYY-MM-DD`, or empty for no lower bound.",
+              "default": "''",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latest Bikram Sambat date the wheels offer as `YYYY-MM-DD`, or empty for no upper bound.",
+              "default": "''",
+              "fieldName": "max"
             },
             {
               "name": "disabled",

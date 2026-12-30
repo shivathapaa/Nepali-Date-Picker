@@ -39,7 +39,7 @@ export function AllElements() {
       <nepali-date-picker-docked label="Joined on" />
       <nepali-date-field label="Date of birth" />
       <nepali-date-range-field startLabel="From" endLabel="To" />
-      <nepali-wheel-date-picker value="2081-05-24" />
+      <nepali-wheel-date-picker value="2081-05-24" min="2081-01-01" max="2082-12-30" />
     </>
   );
 }
@@ -51,8 +51,6 @@ export function TypeErrors() {
       <nepali-date-picker language="fr" />
       {/* @ts-expect-error `showEnglish` is a boolean property, not a string. */}
       <nepali-date-picker showEnglish="yes" />
-      {/* @ts-expect-error the wheel picker has no `min` bound. */}
-      <nepali-wheel-date-picker min="2081-01-01" />
       {/* @ts-expect-error `_error` is internal state, never part of the element contract. */}
       <nepali-date-field _error="boom" />
       <nepali-date-picker

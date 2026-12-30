@@ -8,19 +8,17 @@
 import { LitElement, css, html, nothing } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import {
-  convertAdToBs,
   getAdMonthName,
   getBsMonthName,
   getTodayBs,
   getTotalDaysInAdMonth,
   getTotalDaysInBsMonth,
-  isAdDateConvertible,
   localizeDigits,
 } from '@nepali-date-picker/core';
 import type { CalendarDate, CalendarSystem, NepaliDatePickerChangeDetail, NepaliLanguage } from './types.js';
 import { parseIso, toIso } from './utils.js';
 import { buildChangeDetail } from './nepali-date-picker.js';
-import { fromCanonical, yearRangeOf } from './internal/calendar-model.js';
+import { YEAR_RANGE, compare, fromCanonical, toCanonical } from './internal/calendar-model.js';
 import { calendarStyles, tokens } from './internal/styles.js';
 
 type WheelPart = 'year' | 'month' | 'day';
@@ -30,10 +28,33 @@ interface WheelOption {
   label: string;
 }
 
+/** The first and last day the wheels offer, in the calendar they spin in. */
+interface WheelBounds {
+  first: CalendarDate;
+  last: CalendarDate;
+}
+
+const FIRST_DATE: CalendarDate = { year: YEAR_RANGE.first, month: 1, dayOfMonth: 1 };
+const LAST_DATE: CalendarDate = {
+  year: YEAR_RANGE.last,
+  month: 12,
+  dayOfMonth: getTotalDaysInBsMonth(YEAR_RANGE.last, 12),
+};
+
+/** How long a column has to hold still before the value in its centre counts as chosen. */
+const SETTLE_MS = 120;
+
+/** Which of two dates of the same calendar comes first: negative, zero or positive. */
+const order = (a: CalendarDate, b: CalendarDate): number =>
+  a.year - b.year || a.month - b.month || a.dayOfMonth - b.dayOfMonth;
+
+const numbers = (from: number, to: number): number[] =>
+  Array.from({ length: to - from + 1 }, (_, index) => from + index);
+
 /**
  * A wheel (spinner) Bikram Sambat date picker: three scroll-snapping columns for year, month, and
- * day. The day column adjusts to the selected month's length. Selection is driven by clicking an item
- * or the Up / Down arrows, so it is accessible and works without pointer scrolling.
+ * day. The day column adjusts to the selected month's length. A column picks the value it is spun to,
+ * and clicking an item or pressing Up / Down picks one without scrolling.
  *
  * @fires {CustomEvent<NepaliDatePickerChangeDetail>} change - Dispatched whenever the selected date
  *   changes.
@@ -50,6 +71,8 @@ export class NepaliWheelDatePicker extends LitElement {
   static override properties = {
     value: { type: String },
     language: { type: String },
+    min: { type: String },
+    max: { type: String },
     disabled: { type: Boolean, reflect: true },
     calendarSystem: { type: String, attribute: 'calendar-system' },
     showCalendarToggle: { type: Boolean, attribute: 'show-calendar-toggle' },
@@ -60,6 +83,10 @@ export class NepaliWheelDatePicker extends LitElement {
 
   declare value: string;
   declare language: NepaliLanguage;
+  /** Earliest Bikram Sambat date the wheels offer as `YYYY-MM-DD`, or empty for no lower bound. */
+  declare min: string;
+  /** Latest Bikram Sambat date the wheels offer as `YYYY-MM-DD`, or empty for no upper bound. */
+  declare max: string;
   declare disabled: boolean;
   /**
    * Calendar the wheels spin in, `bs` (Bikram Sambat) or `ad` (Gregorian). `value` and the
@@ -71,6 +98,20 @@ export class NepaliWheelDatePicker extends LitElement {
   declare private _year: number;
   declare private _month: number;
   declare private _day: number;
+
+  /** Columns on the move, with the timer that notices one has stopped. */
+  private readonly moving = new Map<WheelPart, ReturnType<typeof setTimeout>>();
+  /** Whether a finger rests on the wheels, which holds a column where it is without settling it. */
+  private touched = false;
+  private readonly onTouch = {
+    handleEvent: (event: TouchEvent): void => {
+      this.touched = event.touches.length > 0;
+    },
+    passive: true,
+  };
+  /** Centres the wheels once they have a size, such as when a hidden panel holding them opens. */
+  private readonly sizes =
+    typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => this.centreColumns());
 
   static override styles = [
     tokens,
@@ -164,6 +205,8 @@ export class NepaliWheelDatePicker extends LitElement {
     super();
     this.value = '';
     this.language = 'en';
+    this.min = '';
+    this.max = '';
     this.disabled = false;
     this.calendarSystem = 'bs';
     this.showCalendarToggle = false;
@@ -176,6 +219,15 @@ export class NepaliWheelDatePicker extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.syncWheelsToValue();
+    this.sizes?.observe(this);
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.sizes?.disconnect();
+    for (const timer of this.moving.values()) clearTimeout(timer);
+    this.moving.clear();
+    this.touched = false;
   }
 
   override willUpdate(changed: PropertyValues<this>): void {
@@ -183,26 +235,51 @@ export class NepaliWheelDatePicker extends LitElement {
     // value set still keeps the same day.
     if (changed.has('calendarSystem')) this.reanchor();
     if (changed.has('value')) this.syncWheelsToValue();
+    this.keepWithinBounds();
   }
 
   /** The wheels' current position read as a Bikram Sambat date, or `null` when it has none. */
   private canonicalPosition(): CalendarDate | null {
-    if (this.system() === 'bs') {
-      return { year: this._year, month: this._month, dayOfMonth: this._day };
-    }
-    if (!isAdDateConvertible(this._year, this._month, this._day)) return null;
-    const bs = convertAdToBs(this._year, this._month, this._day);
-    return { year: bs.year, month: bs.month, dayOfMonth: bs.dayOfMonth };
+    return toCanonical(this.system(), this.position());
+  }
+
+  private position(): CalendarDate {
+    return { year: this._year, month: this._month, dayOfMonth: this._day };
   }
 
   private system(): CalendarSystem {
     return this.calendarSystem === 'ad' ? 'ad' : 'bs';
   }
 
+  /**
+   * What the wheels offer once `min` and `max` have narrowed the supported dates. A `max` before
+   * `min` leaves the one day, `min`, since a wheel always holds a date.
+   */
+  private bounds(): WheelBounds {
+    const min = parseIso(this.min);
+    const max = parseIso(this.max);
+    const first = min && compare(min, FIRST_DATE) > 0 ? min : FIRST_DATE;
+    const last = max && compare(max, LAST_DATE) < 0 ? max : LAST_DATE;
+    const system = this.system();
+    const displayedFirst = fromCanonical(system, first) ?? first;
+    return {
+      first: displayedFirst,
+      last: compare(last, first) < 0 ? displayedFirst : (fromCanonical(system, last) ?? last),
+    };
+  }
+
   private daysInSelectedMonth(): number {
     return this.system() === 'ad'
       ? getTotalDaysInAdMonth(this._year, this._month)
       : getTotalDaysInBsMonth(this._year, this._month);
+  }
+
+  /** Moves a position the wheels do not offer to the nearest one they do. */
+  private keepWithinBounds(): void {
+    const { first, last } = this.bounds();
+    if (order(this.position(), first) < 0) this.moveWheelsTo(first);
+    else if (order(this.position(), last) > 0) this.moveWheelsTo(last);
+    else this._day = Math.min(this._day, this.daysInSelectedMonth());
   }
 
   private moveWheelsTo(date: CalendarDate | null): void {
@@ -214,26 +291,20 @@ export class NepaliWheelDatePicker extends LitElement {
 
   private syncWheelsToValue(): void {
     const parsed = parseIso(this.value);
-    if (!parsed) return;
-    const displayed = fromCanonical(this.system(), parsed);
-    if (!displayed) return;
-    this.moveWheelsTo(displayed);
-    this._day = Math.min(this._day, this.daysInSelectedMonth());
+    this.moveWheelsTo(parsed && fromCanonical(this.system(), parsed));
   }
 
   private reanchor(): void {
     const canonical = this.canonicalPosition();
-    this.moveWheelsTo(canonical ? fromCanonical(this.system(), canonical) : null);
+    this.moveWheelsTo(canonical && fromCanonical(this.system(), canonical));
   }
 
   private select(part: WheelPart, value: number): void {
     if (part === 'year') this._year = value;
     else if (part === 'month') this._month = value;
     else this._day = value;
-    const maxDay = this.daysInSelectedMonth();
-    if (this._day > maxDay) this._day = maxDay;
+    this.keepWithinBounds();
 
-    // A Gregorian day before the conversion anchor has no Bikram Sambat equivalent to report.
     const canonical = this.canonicalPosition();
     if (!canonical) return;
 
@@ -255,6 +326,7 @@ export class NepaliWheelDatePicker extends LitElement {
   }
 
   private onColumnKeydown(event: KeyboardEvent, part: WheelPart, options: WheelOption[], current: number): void {
+    if (this.disabled) return;
     const index = options.findIndex((o) => o.value === current);
     if (event.key === 'ArrowDown' && index < options.length - 1) {
       this.select(part, options[index + 1]!.value);
@@ -265,9 +337,44 @@ export class NepaliWheelDatePicker extends LitElement {
     }
   }
 
+  /** Follows a column the user is spinning until it holds still. */
+  private onColumnScroll(part: WheelPart, column: HTMLElement): void {
+    clearTimeout(this.moving.get(part));
+    this.moving.set(
+      part,
+      setTimeout(() => {
+        if (this.touched) this.onColumnScroll(part, column);
+        else this.settle(part, column);
+      }, SETTLE_MS),
+    );
+  }
+
+  /** Picks the value a column stopped on, which is the one nearest its centre. */
+  private settle(part: WheelPart, column: HTMLElement): void {
+    this.moving.delete(part);
+    // A column hidden while it was moving has no centre to read.
+    if (column.clientHeight === 0) return;
+    const centre = column.scrollTop + column.clientHeight / 2;
+    const distance = (option: HTMLElement): number =>
+      Math.abs(option.offsetTop + option.offsetHeight / 2 - centre);
+    const options = [...column.querySelectorAll<HTMLElement>('.option')];
+    const nearest = options.reduce((best, option) => (distance(option) < distance(best) ? option : best));
+    if (nearest.getAttribute('aria-selected') === 'true') return;
+    this.select(part, Number(nearest.dataset.value));
+  }
+
   override updated(): void {
-    for (const selected of this.renderRoot.querySelectorAll<HTMLElement>('.option[aria-selected="true"]')) {
-      if (typeof selected.scrollIntoView === 'function') selected.scrollIntoView({ block: 'center' });
+    this.centreColumns();
+  }
+
+  /** Brings each column's value to its centre without scrolling anything outside the wheels. */
+  private centreColumns(): void {
+    for (const column of this.renderRoot.querySelectorAll<HTMLElement>('.column')) {
+      // A column still moving is under the user's finger, and settles on its own value.
+      if (this.moving.has(column.dataset.part as WheelPart)) continue;
+      const selected = column.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!selected) continue;
+      column.scrollTop = selected.offsetTop - (column.clientHeight - selected.offsetHeight) / 2;
     }
   }
 
@@ -276,8 +383,14 @@ export class NepaliWheelDatePicker extends LitElement {
       <div
         class="column"
         role="listbox"
-        tabindex="0"
+        tabindex=${this.disabled ? -1 : 0}
+        data-part=${part}
         aria-label=${ariaLabel}
+        aria-disabled=${this.disabled ? 'true' : nothing}
+        @scroll=${(e: Event) => this.onColumnScroll(part, e.currentTarget as HTMLElement)}
+        @touchstart=${this.onTouch}
+        @touchend=${this.onTouch}
+        @touchcancel=${this.onTouch}
         @keydown=${(e: KeyboardEvent) => this.onColumnKeydown(e, part, options, current)}
       >
         <div class="pad"></div>
@@ -287,6 +400,7 @@ export class NepaliWheelDatePicker extends LitElement {
               class="option"
               role="option"
               tabindex="-1"
+              data-value=${o.value}
               data-label=${o.label}
               aria-selected=${o.value === current ? 'true' : 'false'}
               @click=${() => this.select(part, o.value)}
@@ -333,17 +447,23 @@ export class NepaliWheelDatePicker extends LitElement {
 
   override render(): TemplateResult {
     const script = this.language === 'ne' ? 'devanagari' : 'latin';
-    const system = this.system();
-    const yearRange = yearRangeOf(system);
-    const years: WheelOption[] = [];
-    for (let y = yearRange.first; y <= yearRange.last; y += 1) years.push({ value: y, label: localizeDigits(String(y), script) });
-    const months: WheelOption[] = [];
-    for (let m = 1; m <= 12; m += 1) {
-      const name = system === 'ad' ? getAdMonthName(m, 'full', this.language) : getBsMonthName(m, 'full', this.language);
-      months.push({ value: m, label: name });
-    }
-    const days: WheelOption[] = [];
-    for (let d = 1; d <= this.daysInSelectedMonth(); d += 1) days.push({ value: d, label: localizeDigits(String(d), script) });
+    const monthName = this.system() === 'ad' ? getAdMonthName : getBsMonthName;
+    const written = (value: number): WheelOption => ({ value, label: localizeDigits(String(value), script) });
+
+    // Only the bounds' own year, and in it only their own month, is cut short.
+    const { first, last } = this.bounds();
+    const inFirstYear = this._year === first.year;
+    const inLastYear = this._year === last.year;
+    const inFirstMonth = inFirstYear && this._month === first.month;
+    const inLastMonth = inLastYear && this._month === last.month;
+    const years = numbers(first.year, last.year).map(written);
+    const months = numbers(inFirstYear ? first.month : 1, inLastYear ? last.month : 12).map(
+      (value): WheelOption => ({ value, label: monthName(value, 'full', this.language) }),
+    );
+    const days = numbers(
+      inFirstMonth ? first.dayOfMonth : 1,
+      inLastMonth ? last.dayOfMonth : this.daysInSelectedMonth(),
+    ).map(written);
 
     return html`
       ${this.showCalendarToggle ? this.renderCalendarToggle() : nothing}
