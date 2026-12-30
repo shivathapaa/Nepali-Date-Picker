@@ -180,7 +180,7 @@ The month calendar, where events are the point rather than an accent:
 - `rememberNepaliCalendarState()` - What the calendar shows and what is picked, saved across configuration changes. Events are never stored in it; they arrive with the policy each surface is given. Has a plain factory twin for use outside composition. _(experimental, 3.3.0)_
 
 Alternative experiences:
-- `NepaliWheelDatePicker()` - Scroll/wheel picker with three snapping columns (Year, Month, Day). Great for birth dates and dates far from today. _(experimental)_
+- `NepaliWheelDatePicker()` - Scroll/wheel picker with three snapping columns (Year, Month, Day). Great for birth dates and dates far from today. Each column is an adjustable control for screen readers and follows the Up and Down keys. _(experimental)_
 - `NepaliDatePickerDocked()` - Compact read-only field with a dropdown calendar. The Material3 "docked" pattern for forms. _(experimental)_
 
 Dialogs / hosts:

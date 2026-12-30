@@ -18,7 +18,10 @@ package dev.shivathapaa.nepalidatepickerkmp
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -46,7 +49,20 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -64,8 +80,12 @@ import dev.shivathapaa.nepalidatepickerkmp.calendar_model.rememberCalendarViewAd
 import dev.shivathapaa.nepalidatepickerkmp.data.CalendarSystem
 import dev.shivathapaa.nepalidatepickerkmp.data.CustomCalendar
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
+import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
 import dev.shivathapaa.nepalidatepickerkmp.data.SimpleDate
 import dev.shivathapaa.nepalidatepickerkmp.data.toSimpleDate
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.math.sign
 
 /**
  * A wheel / scroll date picker for Bikram Sambat dates - three snapping columns (Year, Month, Day).
@@ -81,6 +101,10 @@ import dev.shivathapaa.nepalidatepickerkmp.data.toSimpleDate
  *
  * The wheels can spin in either calendar. [onDateChange] always reports a Bikram Sambat
  * [CustomCalendar], whichever calendar is on the wheels, so switching keeps the same day selected.
+ *
+ * To a screen reader each column is one adjustable control, called Year, Month or Day in the
+ * locale's language and read with its selected value, which it changes one value at a time. A column
+ * holding the keyboard focus is outlined and follows the Up and Down keys.
  *
  * @param modifier the [Modifier] applied to the picker surface.
  * @param initialDate the Bikram Sambat [SimpleDate] shown centered on first composition. Defaults to today.
@@ -245,6 +269,7 @@ fun NepaliWheelDatePicker(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     WheelColumn(
+                        name = WheelUnit.YEAR.nameIn(locale.language),
                         itemCount = yearList.size,
                         selectedIndex = yearList.indexOf(selectedYear).coerceAtLeast(0),
                         onSelectedIndexChange = { selectedYear = yearList[it] },
@@ -259,6 +284,7 @@ fun NepaliWheelDatePicker(
                         modifier = Modifier.weight(columnWeights.year)
                     )
                     WheelColumn(
+                        name = WheelUnit.MONTH.nameIn(locale.language),
                         itemCount = MonthsInYear,
                         selectedIndex = selectedMonth - 1,
                         onSelectedIndexChange = { selectedMonth = it + 1 },
@@ -273,6 +299,7 @@ fun NepaliWheelDatePicker(
                         modifier = Modifier.weight(columnWeights.month)
                     )
                     WheelColumn(
+                        name = WheelUnit.DAY.nameIn(locale.language),
                         itemCount = daysInMonth,
                         selectedIndex = clampedDay - 1,
                         onSelectedIndexChange = { selectedDay = it + 1 },
@@ -293,15 +320,30 @@ fun NepaliWheelDatePicker(
     }
 }
 
+/** What a wheel holds, and what a screen reader calls it. */
+private enum class WheelUnit(private val english: String, private val nepali: String) {
+    YEAR("Year", "वर्ष"),
+    MONTH("Month", "महिना"),
+    DAY("Day", "दिन");
+
+    fun nameIn(language: NepaliDatePickerLang): String = when (language) {
+        NepaliDatePickerLang.ENGLISH -> english
+        NepaliDatePickerLang.NEPALI -> nepali
+    }
+}
+
 /**
  * A single snapping wheel column. Reports the settled centered index and reflects external changes
  * (e.g. a day clamp) without fighting an in-progress drag.
  *
  * The centered item is derived from the scroll position rounded to the nearest item, which is
  * padding-independent and correct once [rememberSnapFlingBehavior] settles the fling.
+ *
+ * Assistive technology sees one control called [name] rather than a list of loose values.
  */
 @Composable
 private fun WheelColumn(
+    name: String,
     itemCount: Int,
     selectedIndex: Int,
     onSelectedIndexChange: (Int) -> Unit,
@@ -342,8 +384,54 @@ private fun WheelColumn(
         }
     }
 
+    val interactionSource = remember { MutableInteractionSource() }
+    val isFocused by interactionSource.collectIsFocusedAsState()
+    val isOutlined = isFocused && LocalInputModeManager.current.inputMode == InputMode.Keyboard
+
     LazyColumn(
-        modifier = modifier.height(itemHeight * visibleCount),
+        modifier = modifier
+            .height(itemHeight * visibleCount)
+            .then(
+                if (isOutlined) {
+                    Modifier.border(
+                        width = WheelFocusBorderWidth,
+                        color = colors.selectedDayContainerColor,
+                        shape = RoundedCornerShape(WheelBandCornerRadius)
+                    )
+                } else {
+                    Modifier
+                }
+            )
+            .onKeyEvent { event ->
+                val index = when (event.key) {
+                    Key.DirectionDown -> selectedIndex + 1
+                    Key.DirectionUp -> selectedIndex - 1
+                    else -> selectedIndex
+                }
+                // At either end the key passes through, so it can move the focus on.
+                val moves = event.type == KeyEventType.KeyDown &&
+                    index != selectedIndex && index in 0..lastIndex
+                if (moves) onSelectedIndexChange(index)
+                moves
+            }
+            .focusable(interactionSource = interactionSource)
+            .clearAndSetSemantics {
+                contentDescription = name
+                stateDescription = itemLabel(selectedIndex)
+                progressBarRangeInfo = ProgressBarRangeInfo(
+                    current = selectedIndex.toFloat(),
+                    range = 0f..lastIndex.toFloat(),
+                    steps = lastIndex
+                )
+                if (lastIndex > 0) {
+                    setProgress { target ->
+                        val index = wheelIndexFor(target, selectedIndex, lastIndex)
+                        val moves = index != selectedIndex
+                        if (moves) onSelectedIndexChange(index)
+                        moves
+                    }
+                }
+            },
         state = listState,
         flingBehavior = flingBehavior,
         contentPadding = PaddingValues(vertical = itemHeight * (visibleCount / 2)),
@@ -369,6 +457,19 @@ private fun WheelColumn(
             }
         }
     }
+}
+
+/**
+ * The index an assistive technology's request for [target] lands on.
+ *
+ * Platforms work out one swipe from the wheel's range on their own terms: with as many steps as the
+ * wheel has moves, iOS asks for exactly the next value and Android and the web for a little less. A
+ * request that falls short of the next value still moves to it, so every swipe is one value.
+ */
+private fun wheelIndexFor(target: Float, selectedIndex: Int, lastIndex: Int): Int {
+    val distance = target - selectedIndex
+    val moved = if (abs(distance) < 1f) sign(distance) else distance
+    return (selectedIndex + moved).roundToInt().coerceIn(0, lastIndex)
 }
 
 /** The relative widths of the year, month, and day wheels. */
@@ -456,3 +557,4 @@ private const val WheelUnselectedAlpha: Float = 0.38f
 private val WheelCornerRadius: Dp = 20.dp
 private val WheelBandCornerRadius: Dp = 12.dp
 private val WheelBandHorizontalPadding: Dp = 16.dp
+private val WheelFocusBorderWidth: Dp = 2.dp
