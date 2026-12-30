@@ -126,12 +126,14 @@ class _FieldStatesScreenState extends State<FieldStatesScreen> {
         DemoSection(
           title: 'Read only',
           subtitle: 'Focusable and copyable, never editable.',
-          child: NepaliDateField(
-            readOnly: true,
-            initialValue: today,
-            label: 'Booked for',
-            onValueChanged: (_) {},
-          ),
+          child: today == null
+              ? const SizedBox.shrink()
+              : NepaliDateField(
+                  readOnly: true,
+                  initialValue: today,
+                  label: 'Booked for',
+                  onValueChanged: (_) {},
+                ),
         ),
         DemoSection(
           title: 'The filled style and its own words',
