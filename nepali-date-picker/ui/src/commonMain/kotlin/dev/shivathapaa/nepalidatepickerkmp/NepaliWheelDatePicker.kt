@@ -50,6 +50,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -77,6 +78,7 @@ import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDateConverter
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDatePickerColors
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDatePickerDefaults
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.calendarViewAdapter
+import dev.shivathapaa.nepalidatepickerkmp.calendar_model.legiblyFadedColor
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.rememberCalendarViewAdapter
 import dev.shivathapaa.nepalidatepickerkmp.data.CalendarSystem
 import dev.shivathapaa.nepalidatepickerkmp.data.CustomCalendar
@@ -391,6 +393,11 @@ private fun WheelColumn(
         }
     }
 
+    val background = colors.containerColor.compositeOver(MaterialTheme.colorScheme.surface)
+    val unselectedColor = remember(colors.dayContentColor, background) {
+        legiblyFadedColor(content = colors.dayContentColor, background = background)
+    }
+
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
     val isOutlined = isFocused && LocalInputModeManager.current.inputMode == InputMode.Keyboard
@@ -454,11 +461,7 @@ private fun WheelColumn(
                     text = itemLabel(index),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
-                    color = if (selected) {
-                        colors.dayContentColor
-                    } else {
-                        colors.dayContentColor.copy(alpha = WheelUnselectedAlpha)
-                    },
+                    color = if (selected) colors.dayContentColor else unselectedColor,
                     style = if (selected) selectedTextStyle else unselectedTextStyle
                 )
             }
@@ -560,7 +563,6 @@ private const val MonthsInYear: Int = 12
 private const val YearDigitCount: Int = 4
 private const val DayDigitCount: Int = 2
 private const val WheelVisibleCount: Int = 5
-private const val WheelUnselectedAlpha: Float = 0.38f
 private val WheelCornerRadius: Dp = 20.dp
 private val WheelBandCornerRadius: Dp = 12.dp
 private val WheelBandHorizontalPadding: Dp = 16.dp

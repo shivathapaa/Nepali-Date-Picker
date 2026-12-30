@@ -83,7 +83,7 @@ internal data class NepaliDayVisuals(
  *
  * A neighbouring month's day ([isAdjacentMonth]) that is enabled, unselected and outside a range
  * reads as context around the displayed month: it keeps the theme's container, draws its number in
- * [adjacentMonthContentColor] of the theme's content color against [backgroundColor], and keeps the
+ * [legiblyFadedColor] of the theme's content color against [backgroundColor], and keeps the
  * decoration's dots but not its colors. Without a [backgroundColor] the theme's container stands in.
  *
  * At most [maxIndicators] dots survive, so a day carrying more events than the cell can show reads
@@ -110,7 +110,7 @@ internal fun resolveDayVisuals(
         val behindNumber = if (backgroundColor.isSpecified) backgroundColor else themeContainerColor
         return NepaliDayVisuals(
             containerColor = themeContainerColor,
-            contentColor = adjacentMonthContentColor(themeContentColor, behindNumber),
+            contentColor = legiblyFadedColor(themeContentColor, behindNumber),
             indicators = shown
         )
     }
@@ -143,13 +143,14 @@ internal fun resolveDayVisuals(
 }
 
 /**
- * [content] faded toward [background] only as far as text contrast allows: the color a neighbouring
- * month's day number is drawn in. It is faded to [AdjacentMonthDayAlpha] when that still keeps
+ * [content] faded toward [background] only as far as text contrast allows: the color of text that is
+ * context for something else, such as a neighbouring month's day number or the values around a wheel's
+ * selected one. It is faded to [AdjacentMonthDayAlpha] when that still keeps
  * [MinimumTextContrast] against [background], and otherwise only as far as keeps it. A [content]
  * that falls short of [MinimumTextContrast] even unfaded comes back at full strength. The result is
  * opaque.
  */
-internal fun adjacentMonthContentColor(content: Color, background: Color): Color {
+internal fun legiblyFadedColor(content: Color, background: Color): Color {
     val opaqueBackground = background.copy(alpha = 1f)
     fun faded(opacity: Float): Color =
         content.copy(alpha = content.alpha * opacity).compositeOver(opaqueBackground)

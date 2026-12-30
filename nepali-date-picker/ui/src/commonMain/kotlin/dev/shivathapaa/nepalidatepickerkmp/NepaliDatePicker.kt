@@ -1966,8 +1966,8 @@ internal const val NepaliDaysInWeek: Int = 7
 internal const val NepaliMaxCalendarRows = 6
 
 /**
- * The faintest a neighbouring month's day number is drawn: its opacity when that still keeps text
- * contrast, and the floor the contrast-keeping fade in `adjacentMonthContentColor` never goes below.
+ * The faintest a neighbouring month's day number or a wheel's unselected value is drawn: its opacity
+ * when that still keeps text contrast, and the floor the fade in `legiblyFadedColor` never goes below.
  */
 internal const val AdjacentMonthDayAlpha = 0.38f
 

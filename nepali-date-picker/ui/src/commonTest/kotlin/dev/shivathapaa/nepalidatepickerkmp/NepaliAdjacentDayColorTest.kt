@@ -18,7 +18,7 @@ import androidx.compose.ui.graphics.toArgb
 import dev.shivathapaa.nepalidatepickerkmp.annotations.ExperimentalNepaliDatePickerApi
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.MinimumTextContrast
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.NepaliDayDecoration
-import dev.shivathapaa.nepalidatepickerkmp.calendar_model.adjacentMonthContentColor
+import dev.shivathapaa.nepalidatepickerkmp.calendar_model.legiblyFadedColor
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.contrastRatio
 import dev.shivathapaa.nepalidatepickerkmp.calendar_model.resolveDayVisuals
 import kotlin.test.Test
@@ -47,7 +47,7 @@ class NepaliAdjacentDayColorTest {
 
     @Test
     fun lightTheme_fadesTheNumberButKeepsTextContrast() {
-        val muted = adjacentMonthContentColor(lightContent, lightSurface)
+        val muted = legiblyFadedColor(lightContent, lightSurface)
 
         assertTrue(contrastRatio(muted, lightSurface) >= MinimumTextContrast)
         assertTrue(contrastRatio(muted, lightSurface) < justLegible)
@@ -57,7 +57,7 @@ class NepaliAdjacentDayColorTest {
 
     @Test
     fun darkTheme_fadesTheNumberButKeepsTextContrast() {
-        val muted = adjacentMonthContentColor(darkContent, darkSurface)
+        val muted = legiblyFadedColor(darkContent, darkSurface)
 
         assertTrue(contrastRatio(muted, darkSurface) >= MinimumTextContrast)
         assertTrue(contrastRatio(muted, darkSurface) < justLegible)
@@ -68,7 +68,7 @@ class NepaliAdjacentDayColorTest {
     fun aColorAlreadyShortOfContrast_staysAtFullStrength() {
         val faint = Color(0xFF9E9E9E)
 
-        assertEquals(faint.toArgb(), adjacentMonthContentColor(faint, Color.White).toArgb())
+        assertEquals(faint.toArgb(), legiblyFadedColor(faint, Color.White).toArgb())
     }
 
     @Test
