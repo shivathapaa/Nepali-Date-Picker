@@ -50,7 +50,7 @@ there is nothing left for the browser to resolve:
 <nepali-date-picker value="2081-05-24"></nepali-date-picker>
 ```
 
-282 kB minified, 80 kB gzipped, all eight elements. It is ES-module only: every browser that
+283 kB minified, 80 kB gzipped, all eight elements. It is ES-module only: every browser that
 implements custom elements also supports module scripts. This file is browser-only; on a server,
 import the package itself (see [Server rendering](#server-rendering)).
 

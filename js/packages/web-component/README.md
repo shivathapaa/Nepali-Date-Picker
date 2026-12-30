@@ -35,8 +35,8 @@ To register only one element, import its subpath:
 `import '@nepali-date-picker/web-component/nepali-date-field';`. The shared conversion engine is most
 of the payload, so this saves a few kB gzipped rather than a lot.
 
-Without a bundler, load the self-contained build from a CDN (313 kB minified, 82 kB gzipped, all
-seven elements, nothing left to resolve):
+Without a bundler, load the self-contained build from a CDN (283 kB minified, 80 kB gzipped, all
+eight elements, nothing left to resolve):
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@nepali-date-picker/web-component"></script>
