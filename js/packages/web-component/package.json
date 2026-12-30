@@ -30,14 +30,7 @@
   ],
   "sideEffects": [
     "./dist/index.js",
-    "./dist/nepali-date-picker.bundled.js",
-    "./dist/nepali-date-picker.js",
-    "./dist/nepali-date-range-picker.js",
-    "./dist/nepali-date-picker-dialog.js",
-    "./dist/nepali-date-picker-docked.js",
-    "./dist/nepali-date-field.js",
-    "./dist/nepali-date-range-field.js",
-    "./dist/nepali-wheel-date-picker.js"
+    "./dist/nepali-*.js"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",

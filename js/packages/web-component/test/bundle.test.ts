@@ -24,6 +24,7 @@ if (!built) {
 }
 
 const tags = [
+  'nepali-calendar',
   'nepali-date-picker',
   'nepali-date-range-picker',
   'nepali-date-picker-dialog',
