@@ -640,7 +640,9 @@ office.nextWorkingDay(2081, 6, 17);                 // steps over the whole span
             every element that takes a date takes them: a day outside the window is drawn disabled
             rather than hidden, and a typed one is rejected. <code>disabled</code> dims the whole
             element and stops it responding. A field that cannot parse what is in it fires
-            <code>invalid</code> instead of <code>change</code>, and carries the reason.
+            <code>invalid</code> instead of <code>change</code>, and carries the reason. Days in
+            between are refused by a function, <code>isDateDisabled</code>, and
+            <code>typedValue</code> follows a field on every keystroke.
           </p>
           <div class="demo-row">
             <div class="demo-item">
@@ -699,12 +701,43 @@ office.nextWorkingDay(2081, 6, 17);                 // steps over the whole span
               ></nepali-date-range-field>
             </div>
           </div>
+          <div class="demo-row">
+            <div class="demo-item">
+              <span class="caption">No Saturdays</span>
+              <nepali-date-picker class="sync" id="no-saturdays" value="2081-05-24"></nepali-date-picker>
+            </div>
+            <div class="demo-item">
+              <span class="caption">Day first, with a note</span>
+              <nepali-date-field
+                class="sync"
+                id="typed-field"
+                label="Joined on"
+                value="2081-05-24"
+                format="dd/mm/yyyy"
+                supporting-text="As on your letter"
+              ></nepali-date-field>
+              <span class="result" id="typed-field-status">-</span>
+            </div>
+            <div class="demo-item">
+              <span class="caption">Wheel held to 2080–2085</span>
+              <nepali-wheel-date-picker
+                class="sync"
+                value="2081-05-24"
+                min="2080-01-01"
+                max="2085-12-30"
+              ></nepali-wheel-date-picker>
+            </div>
+          </div>
           <details>
             <summary>HTML</summary>
             <pre><code>&lt;nepali-date-field label="Delivery date" min="2081-05-01" max="2081-07-30"&gt;&lt;/nepali-date-field&gt;
 &lt;script&gt;
   field.addEventListener('change', (e) =&gt; console.log('valid', e.detail.bsIso));
   field.addEventListener('invalid', (e) =&gt; console.log('rejected', e.detail.message));
+  field.addEventListener('input', () =&gt; console.log('spells', field.typedValue));
+
+  picker.isDateDisabled = ({ year, month, dayOfMonth }) =&gt;
+    getBsCalendar(year, month, dayOfMonth).dayOfWeek === 7;
 &lt;/script&gt;</code></pre>
           </details>
         </section>
@@ -931,7 +964,7 @@ import '@nepali-date-picker/web-component';
 &lt;nepali-date-picker value="2081-05-24" on:change={(e) =&gt; console.log(e.detail)} /&gt;</code></pre>
           </div>
           <div class="tabpanel" data-tab="cdn">
-            <pre><code>&lt;!-- no bundler: one self-contained file, 64 kB gzipped --&gt;
+            <pre><code>&lt;!-- no bundler: one self-contained file, 83 kB gzipped --&gt;
 &lt;script type="module" src="https://cdn.jsdelivr.net/npm/@nepali-date-picker/web-component"&gt;&lt;/script&gt;
 
 &lt;nepali-date-picker id="picker"&gt;&lt;/nepali-date-picker&gt;

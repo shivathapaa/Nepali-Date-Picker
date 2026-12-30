@@ -1,5 +1,5 @@
 import '@nepali-date-picker/web-component';
-import type { NepaliDatePickerDialog } from '@nepali-date-picker/web-component';
+import type { NepaliDateField, NepaliDatePicker, NepaliDatePickerDialog } from '@nepali-date-picker/web-component';
 import {
   addDaysToBsDate,
   adDateTimeFromIso,
@@ -109,6 +109,17 @@ $('#bounded-field').addEventListener('change', (e) => {
 });
 $('#bounded-field').addEventListener('invalid', (e) => {
   boundedStatus.textContent = `rejected: ${(e as CustomEvent).detail.message}`;
+});
+
+/* Saturdays are refused one by one, which a window of dates cannot express. */
+$<NepaliDatePicker>('#no-saturdays').isDateDisabled = ({ year, month, dayOfMonth }) =>
+  getBsCalendar(year, month, dayOfMonth).dayOfWeek === 7;
+
+/* What the text spells on every keystroke, before it is committed. */
+const typedField = $<NepaliDateField>('#typed-field');
+const typedStatus = $('#typed-field-status');
+typedField.addEventListener('input', () => {
+  typedStatus.textContent = typedField.typedValue ? `spells ${typedField.typedValue}` : 'not a date yet';
 });
 
 /* Framework code tabs. */
