@@ -72,6 +72,10 @@ jobs:
       - name: Unit tests
         run: flutter test
 
+      - name: Example test
+        working-directory: flutter/nepali_date_picker_kmp/example
+        run: flutter test
+
       - name: Generated bridge is current
         run: |
           dart run pigeon --input pigeons/messages.dart
