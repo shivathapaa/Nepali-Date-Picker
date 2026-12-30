@@ -260,6 +260,16 @@ describe('<nepali-wheel-date-picker>', () => {
     expect(detail!.bs.dayOfMonth).toBe(expectedDay);
   });
 
+  it('outlines the focused column and sets the selected value apart without any theming', async () => {
+    const el = await mount<NepaliWheelDatePicker>('nepali-wheel-date-picker', { value: '2081-05-15' });
+    const column = el.renderRoot.querySelector<HTMLElement>('.column')!;
+    const colorOf = (selector: string): string => getComputedStyle(column.querySelector(selector)!).color;
+
+    column.focus();
+    expect(getComputedStyle(column).outlineStyle).toBe('solid');
+    expect(colorOf('.option[aria-selected="true"]')).not.toBe(colorOf('.option[aria-selected="false"]'));
+  });
+
   it('renders a day column sized to the selected month', async () => {
     const el = await mount<NepaliWheelDatePicker>('nepali-wheel-date-picker', { value: '2081-05-15' });
     await el.updateComplete;

@@ -103,8 +103,8 @@ export class NepaliDatePicker extends LitElement {
     css`
       :host {
         display: inline-block;
-        background: var(--ndp-bg);
-        border-radius: var(--ndp-radius);
+        background: var(--_ndp-bg);
+        border-radius: var(--_ndp-radius);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
       }
       :host([disabled]) {

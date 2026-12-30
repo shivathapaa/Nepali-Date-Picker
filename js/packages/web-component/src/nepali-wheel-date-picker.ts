@@ -42,8 +42,8 @@ interface WheelOption {
  * @cssprop [--ndp-bg] - Wheel background.
  * @cssprop [--ndp-text] - Color of the centered, selected value.
  * @cssprop [--ndp-muted] - Color of the values above and below the selection.
- * @cssprop [--ndp-accent] - Selection band and focus outline color.
- * @cssprop [--ndp-hover] - Hover wash over a value.
+ * @cssprop [--ndp-accent] - Focus outline color of a column.
+ * @cssprop [--ndp-hover] - Band behind the selected values.
  * @cssprop [--ndp-radius] - Corner radius of the wheel and its selection band.
  */
 export class NepaliWheelDatePicker extends LitElement {
@@ -78,8 +78,8 @@ export class NepaliWheelDatePicker extends LitElement {
     css`
       :host {
         display: inline-block;
-        background: var(--ndp-bg);
-        border-radius: var(--ndp-radius);
+        background: var(--_ndp-bg);
+        border-radius: var(--_ndp-radius);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
         padding: 8px;
       }
@@ -100,11 +100,13 @@ export class NepaliWheelDatePicker extends LitElement {
         top: 50%;
         transform: translateY(-50%);
         height: 40px;
-        background: var(--ndp-hover);
+        background: var(--_ndp-hover);
         border-radius: 8px;
         pointer-events: none;
       }
+      /* Positioned, so the values paint over the band behind them whatever colour it takes. */
       .column {
+        position: relative;
         height: 200px;
         overflow-y: auto;
         scroll-snap-type: y mandatory;
@@ -118,7 +120,8 @@ export class NepaliWheelDatePicker extends LitElement {
         display: none;
       }
       .column:focus-visible {
-        box-shadow: inset 0 0 0 2px var(--ndp-accent);
+        outline: 2px solid var(--_ndp-accent);
+        outline-offset: -2px;
         border-radius: 8px;
       }
       .pad {
@@ -130,7 +133,7 @@ export class NepaliWheelDatePicker extends LitElement {
         place-items: center;
         scroll-snap-align: center;
         font: inherit;
-        color: var(--ndp-muted);
+        color: var(--_ndp-muted);
         background: transparent;
         border: 0;
         width: 100%;
@@ -151,7 +154,7 @@ export class NepaliWheelDatePicker extends LitElement {
         visibility: hidden;
       }
       .option[aria-selected='true'] {
-        color: var(--ndp-text);
+        color: var(--_ndp-text);
         font-weight: 700;
       }
     `,

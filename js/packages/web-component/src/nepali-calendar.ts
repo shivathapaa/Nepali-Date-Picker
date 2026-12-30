@@ -105,12 +105,12 @@ export class NepaliCalendar extends LitElement {
     css`
       :host {
         display: inline-block;
-        background: var(--ndp-bg);
-        border-radius: var(--ndp-radius);
+        background: var(--_ndp-bg);
+        border-radius: var(--_ndp-radius);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
       }
       .lists {
-        border-top: 1px solid var(--ndp-border);
+        border-top: 1px solid var(--_ndp-border);
         padding: 8px 12px 12px;
         display: flex;
         flex-direction: column;
@@ -142,17 +142,17 @@ export class NepaliCalendar extends LitElement {
         cursor: pointer;
       }
       button.line:hover {
-        background: var(--ndp-hover);
+        background: var(--_ndp-hover);
       }
       .line.picked {
-        background: var(--ndp-hover);
+        background: var(--_ndp-hover);
       }
       .line-day {
         min-width: 2.5rem;
         font-weight: 600;
       }
       .line-weekday {
-        color: var(--ndp-muted);
+        color: var(--_ndp-muted);
         font-size: 0.7rem;
       }
       .line-dot {
@@ -163,7 +163,7 @@ export class NepaliCalendar extends LitElement {
       }
       .empty {
         font-size: 0.8rem;
-        color: var(--ndp-muted);
+        color: var(--_ndp-muted);
       }
     `,
   ];

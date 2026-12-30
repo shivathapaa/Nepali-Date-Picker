@@ -133,6 +133,9 @@ describe('theming', () => {
       .map((style) => style.cssText)
       .join('\n');
     expect(own.match(/--ndp-[a-z-]+\s*:/g) ?? []).toEqual([]);
+    // Read straight from the public name, a property the page leaves unset has no value, and the
+    // declaration using it is dropped. The `--_ndp-*` aliases always carry the default.
+    expect(own.match(/var\(--ndp-[a-z-]+\s*\)/g) ?? []).toEqual([]);
   });
 
   // The hover wash outranks `.day.selected`, so a cell it reaches loses its accent and its

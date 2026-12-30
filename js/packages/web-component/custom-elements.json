@@ -2421,11 +2421,11 @@
               "name": "--ndp-muted"
             },
             {
-              "description": "Selection band and focus outline color.",
+              "description": "Focus outline color of a column.",
               "name": "--ndp-accent"
             },
             {
-              "description": "Hover wash over a value.",
+              "description": "Band behind the selected values.",
               "name": "--ndp-hover"
             },
             {
