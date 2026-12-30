@@ -270,6 +270,14 @@ describe('<nepali-wheel-date-picker>', () => {
     expect(colorOf('.option[aria-selected="true"]')).not.toBe(colorOf('.option[aria-selected="false"]'));
   });
 
+  it('takes one tab stop per column, so Tab moves from year to month to day', async () => {
+    const el = await mount<NepaliWheelDatePicker>('nepali-wheel-date-picker', { value: '2081-05-15' });
+    const columns = [...el.renderRoot.querySelectorAll<HTMLElement>('.column')];
+
+    expect(columns.map((column) => column.tabIndex)).toEqual([0, 0, 0]);
+    expect([...el.renderRoot.querySelectorAll<HTMLElement>('.option')].every((option) => option.tabIndex === -1)).toBe(true);
+  });
+
   it('renders a day column sized to the selected month', async () => {
     const el = await mount<NepaliWheelDatePicker>('nepali-wheel-date-picker', { value: '2081-05-15' });
     await el.updateComplete;

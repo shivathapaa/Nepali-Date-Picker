@@ -286,6 +286,7 @@ export class NepaliWheelDatePicker extends LitElement {
             <button
               class="option"
               role="option"
+              tabindex="-1"
               data-label=${o.label}
               aria-selected=${o.value === current ? 'true' : 'false'}
               @click=${() => this.select(part, o.value)}
