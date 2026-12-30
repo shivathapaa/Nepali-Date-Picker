@@ -233,6 +233,21 @@ class NepaliCalendarUiTest {
     }
 
     @Test
+    fun theWeekdayLetters_areReadAsFullNames() = runComposeUiTest {
+        setContent {
+            NepaliCalendar(
+                state = rememberNepaliCalendarState(
+                    initialDisplayedMonth = CalendarTestMonth,
+                    locale = CalendarTestLocale
+                ),
+                modifier = Modifier.width(CalendarTestWidth)
+            )
+        }
+
+        language.weekdays.forEach { onNodeWithText(it.full).assertExists() }
+    }
+
+    @Test
     fun withoutASecondaryLocale_aCellAnnouncesOneDateOnly() = runComposeUiTest {
         val day = SimpleDate(2082, 6, 5)
         setContent {

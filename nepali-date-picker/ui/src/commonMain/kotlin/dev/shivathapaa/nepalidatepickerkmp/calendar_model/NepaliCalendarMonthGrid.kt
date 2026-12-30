@@ -29,7 +29,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import dev.shivathapaa.nepalidatepickerkmp.NepaliDaysInWeek
 import dev.shivathapaa.nepalidatepickerkmp.NepaliMaxCalendarRows
@@ -76,7 +77,7 @@ internal fun NepaliCalendarWeekDays(
             Text(
                 text = display,
                 modifier = Modifier.weight(1f)
-                    .clearAndSetSemantics { contentDescription = fullName },
+                    .clearAndSetSemantics { text = AnnotatedString(fullName) },
                 color = colors.weekdayContentColor,
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center

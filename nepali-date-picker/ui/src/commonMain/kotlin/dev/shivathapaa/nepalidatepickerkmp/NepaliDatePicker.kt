@@ -100,6 +100,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -1329,7 +1331,7 @@ internal fun NepaliWeekDays(
                 modifier = Modifier.size(
                     width = RecommendedSizeForAccessibility,
                     height = RecommendedSizeForAccessibility
-                ).clearAndSetSemantics { contentDescription = fullName },
+                ).clearAndSetSemantics { text = AnnotatedString(fullName) },
                 contentAlignment = Alignment.Center
             ) {
                 Text(
