@@ -104,6 +104,41 @@ jobs:
           flutter test
           flutter build apk --debug
 
+  build-web-example:
+    name: Build the web example and use it in Chrome
+    needs: validate-wrapper
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build the example and the showcase
+        run: |
+          for app in flutter/nepali_date_picker_kmp/example sample/flutterApp; do
+            (cd "$app" && flutter pub get && flutter build web)
+          done
+
+      - name: Build the example for WebAssembly
+        working-directory: flutter/nepali_date_picker_kmp/example
+        run: flutter build web --wasm
+
+      # The same golden conversion dates the device tests check, then the pickers as a user uses them.
+      - name: Integration tests in Chrome
+        working-directory: flutter/nepali_date_picker_kmp/example
+        run: |
+          chromedriver --port=4444 &
+          for test in plugin_integration_test picker_view_test web_picker_test; do
+            flutter drive -d web-server --browser-name=chrome \
+              --driver=test_driver/integration_test.dart \
+              --target="integration_test/$test.dart"
+          done
+
   build-ios-example:
     name: Build the iOS example
     needs: validate-wrapper

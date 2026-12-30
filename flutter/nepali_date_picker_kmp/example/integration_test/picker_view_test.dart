@@ -9,6 +9,7 @@
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -107,5 +108,7 @@ void main() {
     expect(reported!.era, 2);
     final years = await NepaliDateConverter.bsYearRange();
     expect(years.contains(reported.year), isTrue);
-  });
+    // The browser hands a click to the page's own element, which a tap made up
+    // by the framework never reaches. `web_picker_test.dart` covers it there.
+  }, skip: kIsWeb);
 }
