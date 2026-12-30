@@ -427,7 +427,7 @@ picker.addEventListener('change', (event) => {
 `min` and `max` hold the ends. For days in between, set `isDateDisabled` to a function that returns
 `true` for the ones to refuse. It takes the same Bikram Sambat date whichever calendar is on screen,
 and works on every calendar and text field. It is a property only, since an attribute cannot hold a
-function. _(3.4.1)_
+function. _(3.5.0)_
 
 ```js
 import { getBsCalendar } from '@nepali-date-picker/core';
@@ -447,7 +447,7 @@ takes `min` and `max` only.
 `change` waits until the user leaves the field or presses `Enter`. To react to every keystroke, listen
 for the ordinary `input` event and read `typedValue`: the date the text spells at that moment, or an
 empty string while it is blank or not an accepted date. The range field has `typedStart` and `typedEnd`.
-_(3.4.1)_
+_(3.5.0)_
 
 ```js
 const field = document.querySelector('nepali-date-field');
@@ -959,7 +959,7 @@ formatTimeNepali(14, 5, 0, 0, true);   // localized Nepali time string
 formatTimeEnglish(14, 5, 0, 0, false); // "14:05"
 ```
 
-With a pattern, on its own or together with a date in either calendar: _(3.4.1)_
+With a pattern, on its own or together with a date in either calendar: _(3.5.0)_
 
 ```ts
 formatTimeByPattern('hh:mm a', 14, 5, 0, 0, 'en');                                 // "02:05 pm"

@@ -1,4 +1,4 @@
-/*! nepali_date_picker_kmp 3.4.1 | MPL-2.0 | https://github.com/shivathapaa/Nepali-Date-Picker
+/*! nepali_date_picker_kmp 3.5.0 | MPL-2.0 | https://github.com/shivathapaa/Nepali-Date-Picker
  * Generated from js/ by scripts/build-flutter-bundle.mjs. Do not edit by hand. */
 /**
  * @license

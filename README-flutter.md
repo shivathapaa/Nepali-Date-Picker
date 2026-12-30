@@ -7,7 +7,7 @@ binaries ship to every channel, so the Flutter, Android, iOS, JS and JVM answers
 
 ```yaml
 dependencies:
-  nepali_date_picker_kmp: ^3.4.1
+  nepali_date_picker_kmp: ^3.5.0
 ```
 
 ```dart
@@ -28,7 +28,7 @@ What it carries:
 
 Platform notes:
 
-- Android, iOS and the web _(3.4.1)_. Desktop consumers use the Maven artifacts directly.
+- Android, iOS and the web _(3.5.0)_. Desktop consumers use the Maven artifacts directly.
 - The web needs no setup, builds to JavaScript or WebAssembly, and loads everything it runs from the
   app itself. A few options have no counterpart there; the package README lists them.
 - Android needs `compileSdk` 37.1, `minSdk` 24 or later and the Kotlin Gradle plugin 2.4 or newer.
