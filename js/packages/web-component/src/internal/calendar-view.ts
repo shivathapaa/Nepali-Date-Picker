@@ -190,6 +190,7 @@ export function renderCalendar(c: CalendarController, opts: CalendarViewOptions)
         aria-current=${isToday ? 'date' : nothing}
         tabindex=${!adjacent && c.isFocused(date) ? 0 : -1}
         @click=${() => {
+          if (disabled) return;
           c.pick(date);
           // A day the picker will not select does not move the view either, so an unreachable cell
           // stays inert. Moving after picking keeps the focus the pick just set.
