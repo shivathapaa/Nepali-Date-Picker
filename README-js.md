@@ -459,7 +459,9 @@ document.querySelector('nepali-date-picker').events = JSON.stringify([
 ```
 
 Colours come from the `--ndp-holiday-*` and `--ndp-weekly-off` custom properties in
-[Theming](#theming), so a dark theme needs no per-event colours at all.
+[Theming](#theming). Their defaults suit a light background, so a dark theme sets its own, as the
+example there does, and needs no per-event colours. Between the ends of a range and under the pointer
+they lean towards `--ndp-text`, which keeps the numbers readable on the tinted background.
 
 ## Keyboard (calendar elements)
 
@@ -521,6 +523,11 @@ body.dark nepali-date-picker-dialog {
   --ndp-accent: #6ea0ff;
   --ndp-on-accent: #0f1115;
   --ndp-today-ring: #6ea0ff;
+  --ndp-weekly-off: #ffb4ab;
+  --ndp-holiday-public: #ffb4ab;
+  --ndp-holiday-religious: #6ea0ff;
+  --ndp-holiday-regional: #c4a7f5;
+  --ndp-holiday-observance: #9aa2b1;
 }
 ```
 
