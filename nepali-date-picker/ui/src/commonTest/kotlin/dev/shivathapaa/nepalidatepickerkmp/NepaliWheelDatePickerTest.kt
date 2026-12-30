@@ -12,6 +12,7 @@
 
 package dev.shivathapaa.nepalidatepickerkmp
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
@@ -24,9 +25,11 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import dev.shivathapaa.nepalidatepickerkmp.annotations.ExperimentalNepaliDatePickerApi
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDateLocale
 import dev.shivathapaa.nepalidatepickerkmp.data.NepaliDatePickerLang
@@ -40,6 +43,9 @@ private val English = NepaliDateLocale(language = NepaliDatePickerLang.ENGLISH)
 
 /** Asoj comes after Bhadra and Shrawan before it, and its fifteenth is well clear of either end. */
 private val InitialDate = SimpleDate(2081, 5, 15)
+
+/** The row height the wheels are drawn with in these tests. */
+private val RowHeight = 40.dp
 
 /** How far a screen reader's swipe asks a control to move, which each platform works out itself. */
 private enum class Swipe(val distanceOver: (ProgressBarRangeInfo) -> Float) {
@@ -153,5 +159,44 @@ class NepaliWheelDatePickerTest {
         month.assert(hasStateDescription("Bhadra"))
         onNodeWithContentDescription("Year").assert(hasStateDescription("2081"))
         runOnIdle { assertEquals(InitialDate, reported) }
+    }
+
+    @Test
+    fun aWheelScrolledAwayAndBack_reportsWhereItEndsUp() = runComposeUiTest {
+        val reported = mutableListOf<Int>()
+        setContent {
+            NepaliWheelDatePicker(
+                initialDate = InitialDate,
+                locale = English,
+                itemHeight = RowHeight,
+                onDateChange = { reported += it.year }
+            )
+        }
+
+        fun drag(rows: Int) {
+            onNodeWithContentDescription("Year").performTouchInput {
+                val direction = if (rows > 0) -1f else 1f
+                down(center)
+                moveBy(Offset(0f, viewConfiguration.touchSlop * direction))
+                repeat(DragSteps) {
+                    moveBy(Offset(0f, -RowHeight.toPx() * rows / DragSteps), delayMillis = 100)
+                }
+                // Held still before letting go, so the wheel settles where it is instead of flinging.
+                advanceEventTime(500)
+                up()
+            }
+            waitForIdle()
+        }
+
+        waitForIdle()
+        drag(rows = 2)
+        drag(rows = -2)
+
+        assertEquals(listOf(2081, 2083, 2081), reported)
+        onNodeWithContentDescription("Year").assert(hasStateDescription("2081"))
+    }
+
+    private companion object {
+        const val DragSteps = 10
     }
 }

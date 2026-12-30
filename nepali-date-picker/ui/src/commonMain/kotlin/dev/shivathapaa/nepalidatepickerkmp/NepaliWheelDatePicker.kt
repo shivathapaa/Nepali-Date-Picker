@@ -43,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -371,9 +372,15 @@ private fun WheelColumn(
     }
 
     // Report the selection once the wheel settles (not on every intermediate frame of a fling).
+    // The effect outlives many selections, so it compares against the latest one: a wheel scrolled
+    // back to where it started reports that value again.
+    val latestSelectedIndex by rememberUpdatedState(selectedIndex)
+    val latestOnSelectedIndexChange by rememberUpdatedState(onSelectedIndexChange)
     LaunchedEffect(listState, itemCount) {
         snapshotFlow { listState.isScrollInProgress }.collect { scrolling ->
-            if (!scrolling && centeredIndex != selectedIndex) onSelectedIndexChange(centeredIndex)
+            if (!scrolling && centeredIndex != latestSelectedIndex) {
+                latestOnSelectedIndexChange(centeredIndex)
+            }
         }
     }
 
