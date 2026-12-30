@@ -41,17 +41,20 @@ export const tokens = css`
 
 /** The month calendar (header, weekday row, day grid, footer). Shared by every calendar-based element. */
 export const calendarStyles = css`
-  /* A marked day takes one colour, and selection still overrides it: a selected cell keeps the
-     accent it has always had, and only the dots are repainted to stay legible on it. */
-  .day.marked.weekly-off { color: var(--_ndp-weekly-off); }
-  .day.marked.kind-governmentPublic { color: var(--_ndp-holiday-public); }
-  .day.marked.kind-religious { color: var(--_ndp-holiday-religious); }
-  .day.marked.kind-regional { color: var(--_ndp-holiday-regional); }
-  .day.marked.kind-observance { color: var(--_ndp-holiday-observance); }
+  /* A marked day takes one colour. A selected day and both ends of a range keep the on-accent number
+     instead, with their dots repainted to match. Between those ends, and under the pointer, the colour
+     leans towards the text, which keeps the number readable on the wash in light and dark themes. */
+  .day.weekly-off { --_ndp-mark: var(--_ndp-weekly-off); }
+  .day.kind-governmentPublic { --_ndp-mark: var(--_ndp-holiday-public); }
+  .day.kind-religious { --_ndp-mark: var(--_ndp-holiday-religious); }
+  .day.kind-regional { --_ndp-mark: var(--_ndp-holiday-regional); }
+  .day.kind-observance { --_ndp-mark: var(--_ndp-holiday-observance); }
+  .day.marked:not(.selected, .range-start, .range-end) { color: var(--_ndp-mark); }
+  .day.marked.in-range:not(.selected, .range-start, .range-end),
+  .day.marked:hover:not([aria-disabled='true']):not(.selected, .range-start, .range-end, .adjacent) {
+    color: color-mix(in srgb, var(--_ndp-mark) 80%, var(--_ndp-text));
+  }
   .day.marked.tinted { background: var(--_ndp-holiday-container); }
-  .day.selected,
-  .day.range-start,
-  .day.range-end { color: var(--_ndp-on-accent); }
 
   .day { position: relative; }
 
@@ -241,8 +244,10 @@ export const calendarStyles = css`
     font-weight: 600;
     font-size: 0.85rem;
   }
+  /* The hover wash takes contrast from accent text, so the text leans towards the text colour on it. */
   .link:hover {
     background: var(--_ndp-hover);
+    color: color-mix(in srgb, var(--_ndp-accent) 80%, var(--_ndp-text));
   }
   /* The track is the pill behind the two segments, so it has to hug them. Left as a block-level
      flex it stretches to the calendar's width and reads as a banner rather than a switch. */
@@ -260,7 +265,7 @@ export const calendarStyles = css`
     padding: 5px 10px;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--_ndp-muted);
+    color: var(--_ndp-text);
   }
   .segment:hover:not(:disabled):not(.active) {
     background: var(--_ndp-hover);
@@ -412,6 +417,7 @@ export const overlayStyles = css`
   }
   .actions button:hover:not(:disabled) {
     background: var(--_ndp-hover);
+    color: color-mix(in srgb, var(--_ndp-accent) 80%, var(--_ndp-text));
   }
   .actions button:disabled {
     color: var(--_ndp-muted);
