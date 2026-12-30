@@ -7,7 +7,7 @@ binaries ship to every channel, so the Flutter, Android, iOS, JS and JVM answers
 
 ```yaml
 dependencies:
-  nepali_date_picker_kmp: ^3.4.0
+  nepali_date_picker_kmp: ^3.4.1
 ```
 
 ```dart
