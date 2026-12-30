@@ -18,6 +18,14 @@ body[data-theme='dark'] {
   --border: #303138;
   --code-bg: #0c0d10;
   color-scheme: dark;
+
+  /* Light tints of the library's error and event colours, whose defaults suit a light surface. */
+  --ndp-error: #ffb4ab;
+  --ndp-weekly-off: #ffb4ab;
+  --ndp-holiday-public: #ffb4ab;
+  --ndp-holiday-religious: #6ea0ff;
+  --ndp-holiday-regional: #c4a7f5;
+  --ndp-holiday-observance: var(--ndp-muted);
 }
 
 /* The tinted states follow whichever accent the palette set, so a palette never restates them.
@@ -26,6 +34,10 @@ body {
   --ndp-hover: color-mix(in srgb, var(--ndp-accent) 14%, transparent);
   --ndp-in-range: color-mix(in srgb, var(--ndp-accent) 16%, transparent);
   --ndp-today-ring: var(--ndp-accent);
+
+  /* The light palettes' surfaces are not quite white, which takes a slightly deeper blue than the
+     default to read well on. */
+  --ndp-holiday-religious: #205fdc;
 }
 
 /* The palettes, in the Material roles and the same values the Compose and SwiftUI samples use:
@@ -452,12 +464,27 @@ footer {
   --ndp-radius: 20px;
 }
 
+/* A docked field draws its label on whatever is behind it, so the theme's surface goes there too. */
+nepali-date-picker-docked.themed-picker {
+  background: var(--ndp-bg);
+  border-radius: var(--ndp-radius);
+  padding: 12px 16px;
+}
+
 /* A brand palette for the marking, six custom properties and nothing else. */
 .brand-marks {
   --ndp-weekly-off: #8e24aa;
   --ndp-holiday-public: #d32f2f;
-  --ndp-holiday-religious: #1e88e5;
-  --ndp-holiday-regional: #00897b;
+  --ndp-holiday-religious: #1565c0;
+  --ndp-holiday-regional: #00695c;
   --ndp-holiday-observance: #6d4c41;
   --ndp-holiday-container: rgba(211, 47, 47, 0.12);
+}
+
+body[data-theme='dark'] .brand-marks {
+  --ndp-weekly-off: #ce93d8;
+  --ndp-holiday-public: #ef9a9a;
+  --ndp-holiday-religious: #90caf9;
+  --ndp-holiday-regional: #80cbc4;
+  --ndp-holiday-observance: #bcaaa4;
 }
