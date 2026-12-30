@@ -48,34 +48,34 @@ class NepaliDate {
 
   /// Keys match the Kotlin serialization wire form of `CustomCalendar`.
   Map<String, Object?> toJson() => <String, Object?>{
-        'year': year,
-        'month': month,
-        'dayOfMonth': dayOfMonth,
-        'era': era,
-        'firstDayOfMonth': firstDayOfMonth,
-        'lastDayOfMonth': lastDayOfMonth,
-        'totalDaysInMonth': totalDaysInMonth,
-        'dayOfWeekInMonth': dayOfWeekInMonth,
-        'dayOfWeek': dayOfWeek,
-        'dayOfYear': dayOfYear,
-        'weekOfMonth': weekOfMonth,
-        'weekOfYear': weekOfYear,
-      };
+    'year': year,
+    'month': month,
+    'dayOfMonth': dayOfMonth,
+    'era': era,
+    'firstDayOfMonth': firstDayOfMonth,
+    'lastDayOfMonth': lastDayOfMonth,
+    'totalDaysInMonth': totalDaysInMonth,
+    'dayOfWeekInMonth': dayOfWeekInMonth,
+    'dayOfWeek': dayOfWeek,
+    'dayOfYear': dayOfYear,
+    'weekOfMonth': weekOfMonth,
+    'weekOfYear': weekOfYear,
+  };
 
   factory NepaliDate.fromJson(Map<String, Object?> json) => NepaliDate(
-        year: json['year']! as int,
-        month: json['month']! as int,
-        dayOfMonth: json['dayOfMonth']! as int,
-        era: json['era']! as int,
-        firstDayOfMonth: json['firstDayOfMonth']! as int,
-        lastDayOfMonth: json['lastDayOfMonth']! as int,
-        totalDaysInMonth: json['totalDaysInMonth']! as int,
-        dayOfWeekInMonth: (json['dayOfWeekInMonth'] ?? -1) as int,
-        dayOfWeek: (json['dayOfWeek'] ?? -1) as int,
-        dayOfYear: (json['dayOfYear'] ?? -1) as int,
-        weekOfMonth: (json['weekOfMonth'] ?? -1) as int,
-        weekOfYear: (json['weekOfYear'] ?? -1) as int,
-      );
+    year: json['year']! as int,
+    month: json['month']! as int,
+    dayOfMonth: json['dayOfMonth']! as int,
+    era: json['era']! as int,
+    firstDayOfMonth: json['firstDayOfMonth']! as int,
+    lastDayOfMonth: json['lastDayOfMonth']! as int,
+    totalDaysInMonth: json['totalDaysInMonth']! as int,
+    dayOfWeekInMonth: (json['dayOfWeekInMonth'] ?? -1) as int,
+    dayOfWeek: (json['dayOfWeek'] ?? -1) as int,
+    dayOfYear: (json['dayOfYear'] ?? -1) as int,
+    weekOfMonth: (json['weekOfMonth'] ?? -1) as int,
+    weekOfYear: (json['weekOfYear'] ?? -1) as int,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -95,19 +95,19 @@ class NepaliDate {
 
   @override
   int get hashCode => Object.hash(
-        year,
-        month,
-        dayOfMonth,
-        era,
-        firstDayOfMonth,
-        lastDayOfMonth,
-        totalDaysInMonth,
-        dayOfWeekInMonth,
-        dayOfWeek,
-        dayOfYear,
-        weekOfMonth,
-        weekOfYear,
-      );
+    year,
+    month,
+    dayOfMonth,
+    era,
+    firstDayOfMonth,
+    lastDayOfMonth,
+    totalDaysInMonth,
+    dayOfWeekInMonth,
+    dayOfWeek,
+    dayOfYear,
+    weekOfMonth,
+    weekOfYear,
+  );
 
   @override
   String toString() =>
@@ -124,19 +124,22 @@ class NepaliDateTime {
   final SimpleTime time;
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'customCalendar': calendar.toJson(),
-        'simpleTime': time.toJson(),
-      };
+    'customCalendar': calendar.toJson(),
+    'simpleTime': time.toJson(),
+  };
 
   factory NepaliDateTime.fromJson(Map<String, Object?> json) => NepaliDateTime(
-        calendar:
-            NepaliDate.fromJson(json['customCalendar']! as Map<String, Object?>),
-        time: SimpleTime.fromJson(json['simpleTime']! as Map<String, Object?>),
-      );
+    calendar: NepaliDate.fromJson(
+      json['customCalendar']! as Map<String, Object?>,
+    ),
+    time: SimpleTime.fromJson(json['simpleTime']! as Map<String, Object?>),
+  );
 
   @override
   bool operator ==(Object other) =>
-      other is NepaliDateTime && other.calendar == calendar && other.time == time;
+      other is NepaliDateTime &&
+      other.calendar == calendar &&
+      other.time == time;
 
   @override
   int get hashCode => Object.hash(calendar, time);
@@ -181,13 +184,13 @@ class NepaliMonthInfo {
 
   @override
   int get hashCode => Object.hash(
-        year,
-        month,
-        totalDaysInMonth,
-        firstDayOfMonth,
-        lastDayOfMonth,
-        daysFromStartOfWeekToFirstOfMonth,
-      );
+    year,
+    month,
+    totalDaysInMonth,
+    firstDayOfMonth,
+    lastDayOfMonth,
+    daysFromStartOfWeekToFirstOfMonth,
+  );
 
   @override
   String toString() =>

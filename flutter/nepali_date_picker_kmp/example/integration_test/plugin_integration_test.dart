@@ -17,8 +17,14 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('year ranges match the published table bounds', (tester) async {
-    expect(await NepaliDateConverter.bsYearRange(), const YearRange(1970, 2100));
-    expect(await NepaliDateConverter.adYearRange(), const YearRange(1913, 2043));
+    expect(
+      await NepaliDateConverter.bsYearRange(),
+      const YearRange(1970, 2100),
+    );
+    expect(
+      await NepaliDateConverter.adYearRange(),
+      const YearRange(1913, 2043),
+    );
   });
 
   testWidgets('the anchor converts both ways', (tester) async {
@@ -44,11 +50,17 @@ void main() {
     ];
     for (final (bsY, bsM, bsD, adY, adM, adD) in vectors) {
       final ad = await NepaliDateConverter.convertBsToAd(bsY, bsM, bsD);
-      expect((ad.year, ad.month, ad.dayOfMonth), (adY, adM, adD),
-          reason: 'BS $bsY-$bsM-$bsD');
+      expect(
+        (ad.year, ad.month, ad.dayOfMonth),
+        (adY, adM, adD),
+        reason: 'BS $bsY-$bsM-$bsD',
+      );
       final bs = await NepaliDateConverter.convertAdToBs(adY, adM, adD);
-      expect((bs.year, bs.month, bs.dayOfMonth), (bsY, bsM, bsD),
-          reason: 'AD $adY-$adM-$adD');
+      expect(
+        (bs.year, bs.month, bs.dayOfMonth),
+        (bsY, bsM, bsD),
+        reason: 'AD $adY-$adM-$adD',
+      );
     }
   });
 
@@ -59,25 +71,36 @@ void main() {
     for (var day = 1; day <= info.totalDaysInMonth; day++) {
       final ad = adDays[day - 1];
       final back = await NepaliDateConverter.convertAdToBs(
-          ad.year, ad.month, ad.dayOfMonth);
+        ad.year,
+        ad.month,
+        ad.dayOfMonth,
+      );
       expect((back.year, back.month, back.dayOfMonth), (2082, 6, day));
     }
   });
 
-  testWidgets('the convertibility edge sits just before the anchor',
-      (tester) async {
+  testWidgets('the convertibility edge sits just before the anchor', (
+    tester,
+  ) async {
     expect(await NepaliDateConverter.isAdDateConvertible(1913, 4, 13), isTrue);
     expect(await NepaliDateConverter.isAdDateConvertible(1913, 4, 12), isFalse);
   });
 
-  testWidgets('out of range input fails as ArgumentError without crashing',
-      (tester) async {
-    expect(() => NepaliDateConverter.convertBsToAd(1969, 1, 1),
-        throwsArgumentError);
-    expect(() => NepaliDateConverter.convertBsToAd(2082, 13, 1),
-        throwsArgumentError);
-    expect(() => NepaliDateConverter.convertBsToAd(2082, 6, 40),
-        throwsArgumentError);
+  testWidgets('out of range input fails as ArgumentError without crashing', (
+    tester,
+  ) async {
+    expect(
+      () => NepaliDateConverter.convertBsToAd(1969, 1, 1),
+      throwsArgumentError,
+    );
+    expect(
+      () => NepaliDateConverter.convertBsToAd(2082, 13, 1),
+      throwsArgumentError,
+    );
+    expect(
+      () => NepaliDateConverter.convertBsToAd(2082, 6, 40),
+      throwsArgumentError,
+    );
   });
 
   testWidgets('formatting and digits work through the bridge', (tester) async {

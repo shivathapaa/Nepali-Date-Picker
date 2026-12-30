@@ -50,7 +50,8 @@ class PickerViewCallbacks {
 class PickerViewEventHub implements PickerViewFlutterApi {
   PickerViewEventHub._();
 
-  static final Map<int, PickerViewCallbacks> _views = <int, PickerViewCallbacks>{};
+  static final Map<int, PickerViewCallbacks> _views =
+      <int, PickerViewCallbacks>{};
   static bool _initialized = false;
 
   static void ensureInitialized() {
@@ -75,32 +76,32 @@ class PickerViewEventHub implements PickerViewFlutterApi {
 
   @override
   void onDateSelected(int viewId, CalendarDto? date) {
-    _views[viewId]
-        ?.onDateSelected
-        ?.call(date == null ? null : calendarFromDto(date));
+    _views[viewId]?.onDateSelected?.call(
+      date == null ? null : calendarFromDto(date),
+    );
   }
 
   @override
   void onRangeSelected(int viewId, CalendarDto? start, CalendarDto? end) {
     _views[viewId]?.onRangeSelected?.call(
-          start == null ? null : calendarFromDto(start),
-          end == null ? null : calendarFromDto(end),
-        );
+      start == null ? null : calendarFromDto(start),
+      end == null ? null : calendarFromDto(end),
+    );
   }
 
   @override
   void onValueChanged(int viewId, DateDto? value) {
-    _views[viewId]
-        ?.onValueChanged
-        ?.call(value == null ? null : dateFromDto(value));
+    _views[viewId]?.onValueChanged?.call(
+      value == null ? null : dateFromDto(value),
+    );
   }
 
   @override
   void onRangeValueChanged(int viewId, DateDto? start, DateDto? end) {
     _views[viewId]?.onRangeValueChanged?.call(
-          start == null ? null : dateFromDto(start),
-          end == null ? null : dateFromDto(end),
-        );
+      start == null ? null : dateFromDto(start),
+      end == null ? null : dateFromDto(end),
+    );
   }
 
   @override
@@ -123,12 +124,12 @@ List<int>? _dateEntry(SimpleDate? date) =>
     date == null ? null : <int>[date.year, date.month, date.dayOfMonth];
 
 List<int> localeCreationEntry(NepaliDateLocale locale) => <int>[
-      locale.language.index,
-      locale.dateFormat.index,
-      locale.weekDayName.index,
-      locale.monthName.index,
-      locale.digitScript?.index ?? -1,
-    ];
+  locale.language.index,
+  locale.dateFormat.index,
+  locale.weekDayName.index,
+  locale.monthName.index,
+  locale.digitScript?.index ?? -1,
+];
 
 Map<String, Object?>? _selectableEntry(NepaliSelectableDates? selectable) {
   if (selectable == null) return null;
@@ -141,14 +142,16 @@ Map<String, Object?>? _selectableEntry(NepaliSelectableDates? selectable) {
     'excludeWeekend': selectable.excludeWeekend?.toList(),
     'policyWeeklyOffDays': policy?.weeklyOffDays.toList(),
     'policyEvents': policy?.events
-        .map((event) => <Object?>[
-              event.year,
-              event.month,
-              event.dayOfMonth,
-              event.name,
-              event.kind.index,
-              event.closesOffices,
-            ])
+        .map(
+          (event) => <Object?>[
+            event.year,
+            event.month,
+            event.dayOfMonth,
+            event.name,
+            event.kind.index,
+            event.closesOffices,
+          ],
+        )
         .toList(),
   };
 }
@@ -158,18 +161,20 @@ Map<String, Object?>? _eventsEntry(NepaliPickerEventOptions? events) {
   return <String, Object?>{
     'weeklyOffDays': events.weeklyOffDays,
     'events': events.events
-        .map((event) => <Object?>[
-              event.year,
-              event.month,
-              event.dayOfMonth,
-              event.name,
-              event.kind.index,
-              event.closesOffices,
-              event.color?.toARGB32() ?? 0,
-              event.indicate,
-              event.id,
-              event.payload,
-            ])
+        .map(
+          (event) => <Object?>[
+            event.year,
+            event.month,
+            event.dayOfMonth,
+            event.name,
+            event.kind.index,
+            event.closesOffices,
+            event.color?.toARGB32() ?? 0,
+            event.indicate,
+            event.id,
+            event.payload,
+          ],
+        )
         .toList(),
     'markWeeklyOff': events.markWeeklyOff,
     'markEvents': events.markEvents,
@@ -197,18 +202,17 @@ Map<String, Object?> buildPickerCreationParams({
   NepaliSelectableDates? selectableDates,
   NepaliPickerEventOptions? events,
   Map<String, Object?> extras = const <String, Object?>{},
-}) =>
-    <String, Object?>{
-      'variant': variant,
-      'initialDate': _dateEntry(initialDate),
-      'initialEndDate': _dateEntry(initialEndDate),
-      'locale': localeCreationEntry(locale),
-      'yearRangeStart': yearRange?.first,
-      'yearRangeEnd': yearRange?.last,
-      'selectable': _selectableEntry(selectableDates),
-      'events': _eventsEntry(events),
-      ...extras,
-    };
+}) => <String, Object?>{
+  'variant': variant,
+  'initialDate': _dateEntry(initialDate),
+  'initialEndDate': _dateEntry(initialEndDate),
+  'locale': localeCreationEntry(locale),
+  'yearRangeStart': yearRange?.first,
+  'yearRangeEnd': yearRange?.last,
+  'selectable': _selectableEntry(selectableDates),
+  'events': _eventsEntry(events),
+  ...extras,
+};
 
 /// Hosts one native picker: the platform view is always measured at
 /// [measurementHeight] while the widget itself takes the height Compose
@@ -310,8 +314,11 @@ class _NepaliPlatformPickerViewState extends State<NepaliPlatformPickerView> {
           onPlatformViewCreated: _onViewCreated,
         );
       default:
-        view = ErrorWidget(UnsupportedError(
-            'nepali_date_picker_kmp embeds pickers on Android and iOS only'));
+        view = ErrorWidget(
+          UnsupportedError(
+            'nepali_date_picker_kmp embeds pickers on Android and iOS only',
+          ),
+        );
     }
 
     // The clip hides the measurement frame's unused tail; hit testing stops

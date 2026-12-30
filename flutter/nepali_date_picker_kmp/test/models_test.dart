@@ -50,7 +50,9 @@ void main() {
     const nepali = NepaliDateLocale(language: NepaliLanguage.nepali);
     const english = NepaliDateLocale();
     const pinned = NepaliDateLocale(
-        language: NepaliLanguage.nepali, digitScript: DigitScript.latin);
+      language: NepaliLanguage.nepali,
+      digitScript: DigitScript.latin,
+    );
     expect(nepali.resolvedDigitScript, DigitScript.devanagari);
     expect(english.resolvedDigitScript, DigitScript.latin);
     expect(pinned.resolvedDigitScript, DigitScript.latin);
@@ -58,14 +60,27 @@ void main() {
 
   test('an event defaults closesOffices from its kind', () {
     const holiday = NepaliEvent(
-        year: 2082, month: 6, dayOfMonth: 24, name: 'Dashami',
-        kind: NepaliEventKind.governmentPublic);
+      year: 2082,
+      month: 6,
+      dayOfMonth: 24,
+      name: 'Dashami',
+      kind: NepaliEventKind.governmentPublic,
+    );
     const meeting = NepaliEvent(
-        year: 2082, month: 6, dayOfMonth: 10, name: 'Review',
-        kind: NepaliEventKind.observance);
+      year: 2082,
+      month: 6,
+      dayOfMonth: 10,
+      name: 'Review',
+      kind: NepaliEventKind.observance,
+    );
     const openHoliday = NepaliEvent(
-        year: 2082, month: 6, dayOfMonth: 24, name: 'Regional day',
-        kind: NepaliEventKind.governmentPublic, closesOffices: false);
+      year: 2082,
+      month: 6,
+      dayOfMonth: 24,
+      name: 'Regional day',
+      kind: NepaliEventKind.governmentPublic,
+      closesOffices: false,
+    );
     expect(holiday.closesOffices, isTrue);
     expect(meeting.closesOffices, isFalse);
     expect(openHoliday.closesOffices, isFalse);

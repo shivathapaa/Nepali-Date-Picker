@@ -45,10 +45,10 @@ enum CalendarSystem {
 
   /// The system for a shared era number, or null when [era] is not 1 or 2.
   static CalendarSystem? fromEra(int era) => switch (era) {
-        1 => CalendarSystem.gregorian,
-        2 => CalendarSystem.bikramSambat,
-        _ => null,
-      };
+    1 => CalendarSystem.gregorian,
+    2 => CalendarSystem.bikramSambat,
+    _ => null,
+  };
 }
 
 /// How dates render: language, preset style, name lengths and digit script,

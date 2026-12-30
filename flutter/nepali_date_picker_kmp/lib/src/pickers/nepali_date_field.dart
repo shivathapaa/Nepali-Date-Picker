@@ -74,31 +74,31 @@ class NepaliDateField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NepaliPlatformPickerView(
-        creationParams: buildPickerCreationParams(
-          variant: 'dateField',
-          initialDate: initialValue,
-          locale: locale,
-          yearRange: yearRange,
-          selectableDates: selectableDates,
-          events: events,
-          extras: <String, Object?>{
-            'dateFormat': dateFormat.index,
-            'outlined': outlined,
-            'label': label,
-            'placeholder': placeholder,
-            'supportingText': supportingText,
-            'isError': isError,
-            'enabled': enabled,
-            'readOnly': readOnly,
-            'confirmButtonText': confirmButtonText,
-            'dismissButtonText': dismissButtonText,
-            'initialCalendarSystemEra': initialCalendarSystem.era,
-            'showCalendarSystemToggle': showCalendarSystemToggle,
-            'showAdjacentMonthDays': showAdjacentMonthDays,
-          },
-        ),
-        callbacks: PickerViewCallbacks(onValueChanged: onValueChanged),
-        fallbackHeight: _fallbackHeight,
-        measurementHeight: _measurementHeight,
-      );
+    creationParams: buildPickerCreationParams(
+      variant: 'dateField',
+      initialDate: initialValue,
+      locale: locale,
+      yearRange: yearRange,
+      selectableDates: selectableDates,
+      events: events,
+      extras: <String, Object?>{
+        'dateFormat': dateFormat.index,
+        'outlined': outlined,
+        'label': label,
+        'placeholder': placeholder,
+        'supportingText': supportingText,
+        'isError': isError,
+        'enabled': enabled,
+        'readOnly': readOnly,
+        'confirmButtonText': confirmButtonText,
+        'dismissButtonText': dismissButtonText,
+        'initialCalendarSystemEra': initialCalendarSystem.era,
+        'showCalendarSystemToggle': showCalendarSystemToggle,
+        'showAdjacentMonthDays': showAdjacentMonthDays,
+      },
+    ),
+    callbacks: PickerViewCallbacks(onValueChanged: onValueChanged),
+    fallbackHeight: _fallbackHeight,
+    measurementHeight: _measurementHeight,
+  );
 }

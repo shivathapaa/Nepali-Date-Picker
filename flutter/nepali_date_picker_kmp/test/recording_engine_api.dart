@@ -34,27 +34,34 @@ class RecordingEngineApi implements EngineApi {
     int month = 6,
     int dayOfMonth = 4,
     int era = 2,
-  }) =>
-      CalendarDto(
-        year: year,
-        month: month,
-        dayOfMonth: dayOfMonth,
-        era: era,
-        firstDayOfMonth: 3,
-        lastDayOfMonth: 4,
-        totalDaysInMonth: 30,
-        dayOfWeekInMonth: 1,
-        dayOfWeek: 6,
-        dayOfYear: 160,
-        weekOfMonth: 1,
-        weekOfYear: 24,
-      );
+  }) => CalendarDto(
+    year: year,
+    month: month,
+    dayOfMonth: dayOfMonth,
+    era: era,
+    firstDayOfMonth: 3,
+    lastDayOfMonth: 4,
+    totalDaysInMonth: 30,
+    dayOfWeekInMonth: 1,
+    dayOfWeek: 6,
+    dayOfYear: 160,
+    weekOfMonth: 1,
+    weekOfYear: 24,
+  );
 
   static final CalendarDto bsCalendar = calendarDto();
-  static final CalendarDto adCalendar =
-      calendarDto(year: 2025, month: 9, dayOfMonth: 20, era: 1);
-  static final TimeDto time =
-      TimeDto(hour: 16, minute: 30, second: 15, nanosecond: 0);
+  static final CalendarDto adCalendar = calendarDto(
+    year: 2025,
+    month: 9,
+    dayOfMonth: 20,
+    era: 1,
+  );
+  static final TimeDto time = TimeDto(
+    hour: 16,
+    minute: 30,
+    second: 15,
+    nanosecond: 0,
+  );
   static final EventDto event = EventDto(
     year: 2082,
     month: 6,
@@ -82,11 +89,14 @@ class RecordingEngineApi implements EngineApi {
 
   late final Map<String, Object?> _responses = <String, Object?>{
     'getBsYearRange': Future<YearRangeDto>.value(
-        YearRangeDto(first: 1970, last: 2100)),
+      YearRangeDto(first: 1970, last: 2100),
+    ),
     'getAdYearRange': Future<YearRangeDto>.value(
-        YearRangeDto(first: 1913, last: 2043)),
-    'getAdYearRangeForBsYears':
-        Future<YearRangeDto>.value(YearRangeDto(first: 2023, last: 2034)),
+      YearRangeDto(first: 1913, last: 2043),
+    ),
+    'getAdYearRangeForBsYears': Future<YearRangeDto>.value(
+      YearRangeDto(first: 2023, last: 2034),
+    ),
     'getTodayBs': Future<CalendarDto>.value(bsCalendar),
     'getTodayAd': Future<CalendarDto>.value(adCalendar),
     'getCurrentTime': Future<TimeDto>.value(time),
@@ -97,10 +107,13 @@ class RecordingEngineApi implements EngineApi {
     'isAdDateConvertible': Future<bool>.value(true),
     'getBsMonth': Future<MonthInfoDto>.value(month),
     'getAdMonth': Future<MonthInfoDto>.value(month),
-    'getBsCalendarsInAdMonth':
-        Future<List<CalendarDto?>>.value(<CalendarDto?>[null, bsCalendar]),
-    'getAdCalendarsInBsMonth':
-        Future<List<CalendarDto>>.value(<CalendarDto>[adCalendar]),
+    'getBsCalendarsInAdMonth': Future<List<CalendarDto?>>.value(<CalendarDto?>[
+      null,
+      bsCalendar,
+    ]),
+    'getAdCalendarsInBsMonth': Future<List<CalendarDto>>.value(<CalendarDto>[
+      adCalendar,
+    ]),
     'getTotalDaysInBsMonth': Future<int>.value(30),
     'getTotalDaysInAdMonth': Future<int>.value(31),
     'addDaysToBsDate': Future<CalendarDto>.value(bsCalendar),
@@ -116,21 +129,25 @@ class RecordingEngineApi implements EngineApi {
     'formatAdDateByPattern': Future<String>.value('2025 September 20'),
     'formatTimeByPattern': Future<String>.value('04:30 PM'),
     'formatBsDateTimeByPattern': Future<String>.value('२०८२ असोज ४, ०४:३० PM'),
-    'formatAdDateTimeByPattern':
-        Future<String>.value('2025 September 20, 04:30 PM'),
+    'formatAdDateTimeByPattern': Future<String>.value(
+      '2025 September 20, 04:30 PM',
+    ),
     'formatTimeEnglish': Future<String>.value('4:30 PM'),
     'formatTimeNepali': Future<String>.value('दिउँसो ४:३०'),
     'bsDateTimeToIso': Future<String>.value('2025-09-20T10:45:15Z'),
     'adDateTimeToIso': Future<String>.value('2025-09-20T10:45:15Z'),
     'bsDateTimeFromIso': Future<DateTimeDto>.value(
-        DateTimeDto(calendar: bsCalendar, time: time)),
+      DateTimeDto(calendar: bsCalendar, time: time),
+    ),
     'adDateTimeFromIso': Future<DateTimeDto>.value(
-        DateTimeDto(calendar: adCalendar, time: time)),
+      DateTimeDto(calendar: adCalendar, time: time),
+    ),
     'localizeDigits': Future<String>.value('२०८२'),
     'toLatinDigits': Future<String>.value('2082'),
     'wireFormatDate': Future<String>.value('2082-06-04'),
     'wireParseDate': Future<DateDto?>.value(
-        parsesText ? DateDto(year: 2082, month: 6, dayOfMonth: 4) : null),
+      parsesText ? DateDto(year: 2082, month: 6, dayOfMonth: 4) : null,
+    ),
     'wireFormatTime': Future<String>.value('16:30:15'),
     'wireParseTime': Future<TimeDto?>.value(parsesText ? time : null),
     'statusOf': Future<DayStatusDto>.value(status),
@@ -141,18 +158,20 @@ class RecordingEngineApi implements EngineApi {
     'workingDaysBetween': Future<int>.value(7),
     'nextWorkingDay': Future<CalendarDto>.value(bsCalendar),
     'addWorkingDays': Future<CalendarDto>.value(bsCalendar),
-    'eventSpanningDays':
-        Future<List<EventDto>>.value(<EventDto>[event, event]),
-    'eventSpanningThrough':
-        Future<List<EventDto>>.value(<EventDto>[event, event, event]),
+    'eventSpanningDays': Future<List<EventDto>>.value(<EventDto>[event, event]),
+    'eventSpanningThrough': Future<List<EventDto>>.value(<EventDto>[
+      event,
+      event,
+      event,
+    ]),
   };
 
   /// The policy each policy-taking call was given, latest last.
   List<PolicyDto> get sentPolicies => <PolicyDto>[
-        for (final entry in arguments)
-          if (entry.isNotEmpty && entry.first is PolicyDto)
-            entry.first! as PolicyDto
-      ];
+    for (final entry in arguments)
+      if (entry.isNotEmpty && entry.first is PolicyDto)
+        entry.first! as PolicyDto,
+  ];
 
   /// The arguments the named method was called with, or null when it was
   /// never called.

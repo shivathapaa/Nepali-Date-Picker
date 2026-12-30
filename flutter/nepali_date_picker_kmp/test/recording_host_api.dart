@@ -29,7 +29,8 @@ class RecordingHostApi implements PickerHostApi {
 
   @override
   Future<CalendarDto?> showFullScreenDatePickerDialog(
-      DialogConfigDto config) async {
+    DialogConfigDto config,
+  ) async {
     fullScreenDialogs.add(config);
     return confirmed;
   }

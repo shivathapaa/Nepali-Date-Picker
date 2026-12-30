@@ -63,30 +63,30 @@ class NepaliDateRangePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NepaliPlatformPickerView(
-        creationParams: buildPickerCreationParams(
-          variant: 'rangePicker',
-          initialDate: initialSelectedStartDate,
-          initialEndDate: initialSelectedEndDate,
-          locale: locale,
-          yearRange: yearRange,
-          selectableDates: selectableDates,
-          events: events,
-          extras: <String, Object?>{
-            'showModeToggle': showModeToggle,
-            'showTodayButton': showTodayButton,
-            'showMonthsVertically': showMonthsVertically,
-            'showYearPickerAndMonthNavigation': showYearPickerAndMonthNavigation,
-            'showEnglishDate': showEnglishDate,
-            'englishLocale': englishDateLocale == null
-                ? null
-                : localeCreationEntry(englishDateLocale!),
-            'initialCalendarSystemEra': initialCalendarSystem.era,
-            'showCalendarSystemToggle': showCalendarSystemToggle,
-            'showAdjacentMonthDays': showAdjacentMonthDays,
-          },
-        ),
-        callbacks: PickerViewCallbacks(onRangeSelected: onRangeSelected),
-        fallbackHeight: _fallbackHeight,
-        measurementHeight: _measurementHeight,
-      );
+    creationParams: buildPickerCreationParams(
+      variant: 'rangePicker',
+      initialDate: initialSelectedStartDate,
+      initialEndDate: initialSelectedEndDate,
+      locale: locale,
+      yearRange: yearRange,
+      selectableDates: selectableDates,
+      events: events,
+      extras: <String, Object?>{
+        'showModeToggle': showModeToggle,
+        'showTodayButton': showTodayButton,
+        'showMonthsVertically': showMonthsVertically,
+        'showYearPickerAndMonthNavigation': showYearPickerAndMonthNavigation,
+        'showEnglishDate': showEnglishDate,
+        'englishLocale': englishDateLocale == null
+            ? null
+            : localeCreationEntry(englishDateLocale!),
+        'initialCalendarSystemEra': initialCalendarSystem.era,
+        'showCalendarSystemToggle': showCalendarSystemToggle,
+        'showAdjacentMonthDays': showAdjacentMonthDays,
+      },
+    ),
+    callbacks: PickerViewCallbacks(onRangeSelected: onRangeSelected),
+    fallbackHeight: _fallbackHeight,
+    measurementHeight: _measurementHeight,
+  );
 }

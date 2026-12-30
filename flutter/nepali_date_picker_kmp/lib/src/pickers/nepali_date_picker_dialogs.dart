@@ -33,16 +33,18 @@ EventOptionsDto? _eventsToDto(NepaliPickerEventOptions? options) {
   return EventOptionsDto(
     weeklyOffDays: options.weeklyOffDays,
     events: options.events
-        .map((event) => EventMarkDto(
-              year: event.year,
-              month: event.month,
-              dayOfMonth: event.dayOfMonth,
-              name: event.name,
-              kind: eventKindToDto(event.kind),
-              closesOffices: event.closesOffices,
-              colorArgb: event.color?.toARGB32() ?? 0,
-              indicate: event.indicate,
-            ))
+        .map(
+          (event) => EventMarkDto(
+            year: event.year,
+            month: event.month,
+            dayOfMonth: event.dayOfMonth,
+            name: event.name,
+            kind: eventKindToDto(event.kind),
+            closesOffices: event.closesOffices,
+            colorArgb: event.color?.toARGB32() ?? 0,
+            indicate: event.indicate,
+          ),
+        )
         .toList(),
     markWeeklyOff: options.markWeeklyOff,
     markEvents: options.markEvents,
@@ -78,13 +80,16 @@ Future<DialogConfigDto> _dialogConfig({
   required double cornerRadius,
 }) async {
   if (initialSelectedDate != null) {
-    await NepaliDateValidation.requireBsSimpleDate(_engineApi, initialSelectedDate);
+    await NepaliDateValidation.requireBsSimpleDate(
+      _engineApi,
+      initialSelectedDate,
+    );
   }
-  final years =
-      yearRange ?? await NepaliDateValidation.bsYearRange(_engineApi);
+  final years = yearRange ?? await NepaliDateValidation.bsYearRange(_engineApi);
   return DialogConfigDto(
-    initialSelectedDate:
-        initialSelectedDate == null ? null : dateToDto(initialSelectedDate),
+    initialSelectedDate: initialSelectedDate == null
+        ? null
+        : dateToDto(initialSelectedDate),
     locale: localeToDto(locale),
     yearRangeStart: years.first,
     yearRangeEnd: years.last,
@@ -92,8 +97,9 @@ Future<DialogConfigDto> _dialogConfig({
     showModeToggle: showModeToggle,
     showTodayButton: showTodayButton,
     showEnglishDate: showEnglishDate,
-    englishDateLocale:
-        englishDateLocale == null ? null : localeToDto(englishDateLocale),
+    englishDateLocale: englishDateLocale == null
+        ? null
+        : localeToDto(englishDateLocale),
     initialCalendarSystemEra: initialCalendarSystem.era,
     showCalendarSystemToggle: showCalendarSystemToggle,
     showAdjacentMonthDays: showAdjacentMonthDays,

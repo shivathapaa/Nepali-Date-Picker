@@ -31,20 +31,20 @@ class NepaliCalendarSystemToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NepaliPlatformPickerView(
-        creationParams: buildPickerCreationParams(
-          variant: 'calendarSystemToggle',
-          extras: <String, Object?>{
-            'initialCalendarSystemEra': initialCalendarSystem.era,
-            'language': language.index,
-          },
-        ),
-        callbacks: PickerViewCallbacks(
-          onCalendarSystemChanged: (era) {
-            final system = CalendarSystem.fromEra(era);
-            if (system != null) onCalendarSystemChanged(system);
-          },
-        ),
-        fallbackHeight: _fallbackHeight,
-        measurementHeight: _measurementHeight,
-      );
+    creationParams: buildPickerCreationParams(
+      variant: 'calendarSystemToggle',
+      extras: <String, Object?>{
+        'initialCalendarSystemEra': initialCalendarSystem.era,
+        'language': language.index,
+      },
+    ),
+    callbacks: PickerViewCallbacks(
+      onCalendarSystemChanged: (era) {
+        final system = CalendarSystem.fromEra(era);
+        if (system != null) onCalendarSystemChanged(system);
+      },
+    ),
+    fallbackHeight: _fallbackHeight,
+    measurementHeight: _measurementHeight,
+  );
 }

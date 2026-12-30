@@ -17,8 +17,9 @@ import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('an embedded wheel composes and reports through the bridge',
-      (tester) async {
+  testWidgets('an embedded wheel composes and reports through the bridge', (
+    tester,
+  ) async {
     final firstChange = Completer<NepaliDate>();
 
     await tester.pumpWidget(
@@ -34,21 +35,30 @@ void main() {
     );
 
     NepaliDate? reported;
-    for (var attempt = 0; attempt < 100 && !firstChange.isCompleted; attempt++) {
+    for (
+      var attempt = 0;
+      attempt < 100 && !firstChange.isCompleted;
+      attempt++
+    ) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     if (firstChange.isCompleted) reported = await firstChange.future;
 
-    expect(reported, isNotNull,
-        reason: 'the native wheel never reported a selection, so the '
-            'Compose view did not reach composition');
+    expect(
+      reported,
+      isNotNull,
+      reason:
+          'the native wheel never reported a selection, so the '
+          'Compose view did not reach composition',
+    );
     expect(reported!.era, 2);
     final years = await NepaliDateConverter.bsYearRange();
     expect(years.contains(reported.year), isTrue);
   });
 
-  testWidgets('an embedded calendar reports the day it is given',
-      (tester) async {
+  testWidgets('an embedded calendar reports the day it is given', (
+    tester,
+  ) async {
     final firstDay = Completer<NepaliDate>();
 
     await tester.pumpWidget(
@@ -77,7 +87,9 @@ void main() {
     final bounds = tester.getRect(grid);
     // A day near the middle of the grid, below the navigation and weekday
     // rows, which every month has a cell at.
-    await tester.tapAt(Offset(bounds.center.dx, bounds.top + bounds.height * 0.4));
+    await tester.tapAt(
+      Offset(bounds.center.dx, bounds.top + bounds.height * 0.4),
+    );
 
     NepaliDate? reported;
     for (var attempt = 0; attempt < 50 && !firstDay.isCompleted; attempt++) {
@@ -85,9 +97,13 @@ void main() {
     }
     if (firstDay.isCompleted) reported = await firstDay.future;
 
-    expect(reported, isNotNull,
-        reason: 'the native calendar never reported a tapped day, so the '
-            'Compose grid did not reach composition');
+    expect(
+      reported,
+      isNotNull,
+      reason:
+          'the native calendar never reported a tapped day, so the '
+          'Compose grid did not reach composition',
+    );
     expect(reported!.era, 2);
     final years = await NepaliDateConverter.bsYearRange();
     expect(years.contains(reported.year), isTrue);

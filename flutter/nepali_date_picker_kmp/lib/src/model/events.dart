@@ -37,7 +37,10 @@ class NepaliEvent {
     bool? closesOffices,
     this.id,
     this.payload,
-  }) : closesOffices = closesOffices ?? (kind == NepaliEventKind.governmentPublic || kind == NepaliEventKind.religious);
+  }) : closesOffices =
+           closesOffices ??
+           (kind == NepaliEventKind.governmentPublic ||
+               kind == NepaliEventKind.religious);
 
   final int year;
   final int month;
@@ -66,7 +69,15 @@ class NepaliEvent {
 
   @override
   int get hashCode => Object.hash(
-      year, month, dayOfMonth, name, kind, closesOffices, id, payload);
+    year,
+    month,
+    dayOfMonth,
+    name,
+    kind,
+    closesOffices,
+    id,
+    payload,
+  );
 
   @override
   String toString() =>
@@ -120,13 +131,13 @@ class NepaliDayStatus {
 
   @override
   int get hashCode => Object.hash(
-        isWeeklyOff,
-        isNonWorking,
-        primaryKind,
-        Object.hashAll(names),
-        Object.hashAll(events),
-        Object.hashAll(closures),
-      );
+    isWeeklyOff,
+    isNonWorking,
+    primaryKind,
+    Object.hashAll(names),
+    Object.hashAll(events),
+    Object.hashAll(closures),
+  );
 
   @override
   String toString() =>

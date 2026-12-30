@@ -20,21 +20,20 @@ class FakeEngineApi implements EngineApi {
     int month = 6,
     int dayOfMonth = 4,
     int era = 2,
-  }) =>
-      CalendarDto(
-        year: year,
-        month: month,
-        dayOfMonth: dayOfMonth,
-        era: era,
-        firstDayOfMonth: 3,
-        lastDayOfMonth: 4,
-        totalDaysInMonth: 30,
-        dayOfWeekInMonth: 1,
-        dayOfWeek: 6,
-        dayOfYear: 160,
-        weekOfMonth: 1,
-        weekOfYear: 24,
-      );
+  }) => CalendarDto(
+    year: year,
+    month: month,
+    dayOfMonth: dayOfMonth,
+    era: era,
+    firstDayOfMonth: 3,
+    lastDayOfMonth: 4,
+    totalDaysInMonth: 30,
+    dayOfWeekInMonth: 1,
+    dayOfWeek: 6,
+    dayOfYear: 160,
+    weekOfMonth: 1,
+    weekOfYear: 24,
+  );
 
   @override
   Future<YearRangeDto> getBsYearRange() async =>
@@ -55,12 +54,18 @@ class FakeEngineApi implements EngineApi {
       year > 1913 || (month > 4 || (month == 4 && dayOfMonth >= 13));
 
   @override
-  Future<CalendarDto> convertBsToAd(int year, int month, int dayOfMonth) async =>
-      calendar(year: 2026, month: 9, dayOfMonth: 20, era: 1);
+  Future<CalendarDto> convertBsToAd(
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async => calendar(year: 2026, month: 9, dayOfMonth: 20, era: 1);
 
   @override
-  Future<CalendarDto> convertAdToBs(int year, int month, int dayOfMonth) async =>
-      calendar();
+  Future<CalendarDto> convertAdToBs(
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async => calendar();
 
   @override
   Future<CalendarDto> getTodayBs() async => calendar();
@@ -83,7 +88,11 @@ class FakeEngineApi implements EngineApi {
   }
 
   @override
-  Future<int> workingDaysBetween(PolicyDto policy, DateDto start, DateDto end) async {
+  Future<int> workingDaysBetween(
+    PolicyDto policy,
+    DateDto start,
+    DateDto end,
+  ) async {
     sentPolicies.add(policy);
     return 7;
   }

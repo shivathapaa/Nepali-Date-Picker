@@ -30,111 +30,110 @@ NepaliEventKind eventKindFromDto(EventKindDto kind) =>
     NepaliEventKind.values[kind.index];
 
 LocaleDto localeToDto(NepaliDateLocale locale) => LocaleDto(
-      language: langToDto(locale.language),
-      dateFormat: dateFormatStyleToDto(locale.dateFormat),
-      weekDayName: nameFormatToDto(locale.weekDayName),
-      monthName: nameFormatToDto(locale.monthName),
-      digitScript:
-          locale.digitScript == null ? null : digitScriptToDto(locale.digitScript!),
-    );
+  language: langToDto(locale.language),
+  dateFormat: dateFormatStyleToDto(locale.dateFormat),
+  weekDayName: nameFormatToDto(locale.weekDayName),
+  monthName: nameFormatToDto(locale.monthName),
+  digitScript: locale.digitScript == null
+      ? null
+      : digitScriptToDto(locale.digitScript!),
+);
 
-DateDto dateToDto(SimpleDate date) => DateDto(
-      year: date.year,
-      month: date.month,
-      dayOfMonth: date.dayOfMonth,
-    );
+DateDto dateToDto(SimpleDate date) =>
+    DateDto(year: date.year, month: date.month, dayOfMonth: date.dayOfMonth);
 
 SimpleDate dateFromDto(DateDto dto) =>
     SimpleDate(dto.year, dto.month, dto.dayOfMonth);
 
 TimeDto timeToDto(SimpleTime time) => TimeDto(
-      hour: time.hour,
-      minute: time.minute,
-      second: time.second,
-      nanosecond: time.nanosecond,
-    );
+  hour: time.hour,
+  minute: time.minute,
+  second: time.second,
+  nanosecond: time.nanosecond,
+);
 
 SimpleTime timeFromDto(TimeDto dto) => SimpleTime(
-      hour: dto.hour,
-      minute: dto.minute,
-      second: dto.second,
-      nanosecond: dto.nanosecond,
-    );
+  hour: dto.hour,
+  minute: dto.minute,
+  second: dto.second,
+  nanosecond: dto.nanosecond,
+);
 
 CalendarDto calendarToDto(NepaliDate date) => CalendarDto(
-      year: date.year,
-      month: date.month,
-      dayOfMonth: date.dayOfMonth,
-      era: date.era,
-      firstDayOfMonth: date.firstDayOfMonth,
-      lastDayOfMonth: date.lastDayOfMonth,
-      totalDaysInMonth: date.totalDaysInMonth,
-      dayOfWeekInMonth: date.dayOfWeekInMonth,
-      dayOfWeek: date.dayOfWeek,
-      dayOfYear: date.dayOfYear,
-      weekOfMonth: date.weekOfMonth,
-      weekOfYear: date.weekOfYear,
-    );
+  year: date.year,
+  month: date.month,
+  dayOfMonth: date.dayOfMonth,
+  era: date.era,
+  firstDayOfMonth: date.firstDayOfMonth,
+  lastDayOfMonth: date.lastDayOfMonth,
+  totalDaysInMonth: date.totalDaysInMonth,
+  dayOfWeekInMonth: date.dayOfWeekInMonth,
+  dayOfWeek: date.dayOfWeek,
+  dayOfYear: date.dayOfYear,
+  weekOfMonth: date.weekOfMonth,
+  weekOfYear: date.weekOfYear,
+);
 
 NepaliDate calendarFromDto(CalendarDto dto) => NepaliDate(
-      year: dto.year,
-      month: dto.month,
-      dayOfMonth: dto.dayOfMonth,
-      era: dto.era,
-      firstDayOfMonth: dto.firstDayOfMonth,
-      lastDayOfMonth: dto.lastDayOfMonth,
-      totalDaysInMonth: dto.totalDaysInMonth,
-      dayOfWeekInMonth: dto.dayOfWeekInMonth,
-      dayOfWeek: dto.dayOfWeek,
-      dayOfYear: dto.dayOfYear,
-      weekOfMonth: dto.weekOfMonth,
-      weekOfYear: dto.weekOfYear,
-    );
+  year: dto.year,
+  month: dto.month,
+  dayOfMonth: dto.dayOfMonth,
+  era: dto.era,
+  firstDayOfMonth: dto.firstDayOfMonth,
+  lastDayOfMonth: dto.lastDayOfMonth,
+  totalDaysInMonth: dto.totalDaysInMonth,
+  dayOfWeekInMonth: dto.dayOfWeekInMonth,
+  dayOfWeek: dto.dayOfWeek,
+  dayOfYear: dto.dayOfYear,
+  weekOfMonth: dto.weekOfMonth,
+  weekOfYear: dto.weekOfYear,
+);
 
 NepaliMonthInfo monthInfoFromDto(MonthInfoDto dto) => NepaliMonthInfo(
-      year: dto.year,
-      month: dto.month,
-      totalDaysInMonth: dto.totalDaysInMonth,
-      firstDayOfMonth: dto.firstDayOfMonth,
-      lastDayOfMonth: dto.lastDayOfMonth,
-      daysFromStartOfWeekToFirstOfMonth: dto.daysFromStartOfWeekToFirstOfMonth,
-    );
+  year: dto.year,
+  month: dto.month,
+  totalDaysInMonth: dto.totalDaysInMonth,
+  firstDayOfMonth: dto.firstDayOfMonth,
+  lastDayOfMonth: dto.lastDayOfMonth,
+  daysFromStartOfWeekToFirstOfMonth: dto.daysFromStartOfWeekToFirstOfMonth,
+);
 
 NepaliDateTime dateTimeFromDto(DateTimeDto dto) => NepaliDateTime(
-      calendar: calendarFromDto(dto.calendar),
-      time: timeFromDto(dto.time),
-    );
+  calendar: calendarFromDto(dto.calendar),
+  time: timeFromDto(dto.time),
+);
 
 YearRange yearRangeFromDto(YearRangeDto dto) => YearRange(dto.first, dto.last);
 
 EventDto eventToDto(NepaliEvent event) => EventDto(
-      year: event.year,
-      month: event.month,
-      dayOfMonth: event.dayOfMonth,
-      name: event.name,
-      kind: eventKindToDto(event.kind),
-      closesOffices: event.closesOffices,
-      id: event.id,
-      payload: event.payload,
-    );
+  year: event.year,
+  month: event.month,
+  dayOfMonth: event.dayOfMonth,
+  name: event.name,
+  kind: eventKindToDto(event.kind),
+  closesOffices: event.closesOffices,
+  id: event.id,
+  payload: event.payload,
+);
 
 NepaliEvent eventFromDto(EventDto dto) => NepaliEvent(
-      year: dto.year,
-      month: dto.month,
-      dayOfMonth: dto.dayOfMonth,
-      name: dto.name,
-      kind: eventKindFromDto(dto.kind),
-      closesOffices: dto.closesOffices,
-      id: dto.id,
-      payload: dto.payload,
-    );
+  year: dto.year,
+  month: dto.month,
+  dayOfMonth: dto.dayOfMonth,
+  name: dto.name,
+  kind: eventKindFromDto(dto.kind),
+  closesOffices: dto.closesOffices,
+  id: dto.id,
+  payload: dto.payload,
+);
 
 NepaliDayStatus dayStatusFromDto(DayStatusDto dto) => NepaliDayStatus(
-      isWeeklyOff: dto.isWeeklyOff,
-      isNonWorking: dto.isNonWorking,
-      primaryKind:
-          dto.primaryKind == null ? null : eventKindFromDto(dto.primaryKind!),
-      names: List.unmodifiable(dto.names),
-      events: List.unmodifiable(dto.events.map(eventFromDto)),
-      closures: List.unmodifiable(dto.closures.map(eventFromDto)),
-    );
+  isWeeklyOff: dto.isWeeklyOff,
+  isNonWorking: dto.isNonWorking,
+  primaryKind: dto.primaryKind == null
+      ? null
+      : eventKindFromDto(dto.primaryKind!),
+  names: List.unmodifiable(dto.names),
+  events: List.unmodifiable(dto.events.map(eventFromDto)),
+  closures: List.unmodifiable(dto.closures.map(eventFromDto)),
+);

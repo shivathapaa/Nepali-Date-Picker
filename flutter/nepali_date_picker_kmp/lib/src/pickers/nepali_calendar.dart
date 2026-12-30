@@ -96,32 +96,32 @@ class NepaliCalendar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NepaliPlatformPickerView(
-        creationParams: buildPickerCreationParams(
-          variant: 'calendar',
-          initialDate: initialSelectedDate,
-          locale: locale,
-          yearRange: yearRange,
-          events: events,
-          extras: <String, Object?>{
-            'showTodayButton': showTodayButton,
-            'showCalendarSystemToggle': showCalendarSystemToggle,
-            'showAdjacentMonthDays': showAdjacentMonthDays,
-            'showSecondaryDates': showSecondaryDates,
-            'englishLocale': secondaryDateLocale == null
-                ? null
-                : localeCreationEntry(secondaryDateLocale!),
-            'initialCalendarSystemEra': initialCalendarSystem.era,
-            'showDaySummary': showDaySummary,
-            'showMonthEvents': showMonthEvents,
-          },
-        ),
-        callbacks: PickerViewCallbacks(
-          onDateSelected: (date) {
-            if (date != null) onDaySelected?.call(date);
-          },
-          onEventTapped: onEventTapped,
-        ),
-        fallbackHeight: _fallbackHeight,
-        measurementHeight: _measurementHeight,
-      );
+    creationParams: buildPickerCreationParams(
+      variant: 'calendar',
+      initialDate: initialSelectedDate,
+      locale: locale,
+      yearRange: yearRange,
+      events: events,
+      extras: <String, Object?>{
+        'showTodayButton': showTodayButton,
+        'showCalendarSystemToggle': showCalendarSystemToggle,
+        'showAdjacentMonthDays': showAdjacentMonthDays,
+        'showSecondaryDates': showSecondaryDates,
+        'englishLocale': secondaryDateLocale == null
+            ? null
+            : localeCreationEntry(secondaryDateLocale!),
+        'initialCalendarSystemEra': initialCalendarSystem.era,
+        'showDaySummary': showDaySummary,
+        'showMonthEvents': showMonthEvents,
+      },
+    ),
+    callbacks: PickerViewCallbacks(
+      onDateSelected: (date) {
+        if (date != null) onDaySelected?.call(date);
+      },
+      onEventTapped: onEventTapped,
+    ),
+    fallbackHeight: _fallbackHeight,
+    measurementHeight: _measurementHeight,
+  );
 }

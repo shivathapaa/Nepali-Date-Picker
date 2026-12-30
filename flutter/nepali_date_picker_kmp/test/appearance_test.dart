@@ -31,21 +31,19 @@ void main() {
 
     final sent = host.appearances.single;
     expect(sent.brightness, BrightnessDto.system);
-    expect(
-        <int>[
-          sent.primaryArgb,
-          sent.onPrimaryArgb,
-          sent.primaryContainerArgb,
-          sent.onPrimaryContainerArgb,
-          sent.secondaryContainerArgb,
-          sent.onSecondaryContainerArgb,
-          sent.surfaceArgb,
-          sent.onSurfaceArgb,
-          sent.surfaceVariantArgb,
-          sent.onSurfaceVariantArgb,
-          sent.outlineArgb,
-        ],
-        everyElement(0));
+    expect(<int>[
+      sent.primaryArgb,
+      sent.onPrimaryArgb,
+      sent.primaryContainerArgb,
+      sent.onPrimaryContainerArgb,
+      sent.secondaryContainerArgb,
+      sent.onSecondaryContainerArgb,
+      sent.surfaceArgb,
+      sent.onSurfaceArgb,
+      sent.surfaceVariantArgb,
+      sent.onSurfaceVariantArgb,
+      sent.outlineArgb,
+    ], everyElement(0));
   });
 
   test('every slot lands in the wire field that names it', () async {
@@ -79,8 +77,7 @@ void main() {
     expect(sent.outlineArgb, 0xFF8E9285);
   });
 
-  test('a partly themed app leaves the untouched roles to Material',
-      () async {
+  test('a partly themed app leaves the untouched roles to Material', () async {
     NepaliPickerAppearance.brightness = NepaliPickerBrightness.light;
     NepaliPickerAppearance.primary = const Color(0xFF1E88E5);
 
@@ -111,7 +108,9 @@ void main() {
     NepaliPickerAppearance.primary = const Color(0xFFD32F2F);
     await NepaliPickerAppearance.apply();
 
-    expect(host.appearances.map((sent) => sent.primaryArgb),
-        <int>[0xFF1E88E5, 0xFFD32F2F]);
+    expect(host.appearances.map((sent) => sent.primaryArgb), <int>[
+      0xFF1E88E5,
+      0xFFD32F2F,
+    ]);
   });
 }

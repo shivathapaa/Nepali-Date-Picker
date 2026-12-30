@@ -106,7 +106,8 @@ class NepaliCalendarPolicy {
   Future<NepaliDate> addWorkingDays(SimpleDate from, int days) async {
     await NepaliDateValidation.requireBsSimpleDate(_api, from);
     return calendarFromDto(
-        await _api.addWorkingDays(_dto, dateToDto(from), days));
+      await _api.addWorkingDays(_dto, dateToDto(from), days),
+    );
   }
 
   @override
@@ -116,8 +117,10 @@ class NepaliCalendarPolicy {
       listEquals(other.events, events);
 
   @override
-  int get hashCode =>
-      Object.hash(Object.hashAllUnordered(weeklyOffDays), Object.hashAll(events));
+  int get hashCode => Object.hash(
+    Object.hashAllUnordered(weeklyOffDays),
+    Object.hashAll(events),
+  );
 }
 
 /// The policy as wire data, for bridge internals; unexported.
@@ -145,7 +148,10 @@ extension NepaliEventSpans on NepaliEvent {
     if (end.compareTo(start) < 0) {
       throw ArgumentError('end $end must not be before the event date $start');
     }
-    final events = await _api.eventSpanningThrough(eventToDto(this), dateToDto(end));
+    final events = await _api.eventSpanningThrough(
+      eventToDto(this),
+      dateToDto(end),
+    );
     return List.unmodifiable(events.map(eventFromDto));
   }
 }

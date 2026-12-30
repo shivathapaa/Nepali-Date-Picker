@@ -18,10 +18,10 @@ class NepaliDatePickerExampleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Nepali Date Picker KMP',
-        theme: ThemeData(colorSchemeSeed: const Color(0xFF006E1C)),
-        home: const _Home(),
-      );
+    title: 'Nepali Date Picker KMP',
+    theme: ThemeData(colorSchemeSeed: const Color(0xFF006E1C)),
+    home: const _Home(),
+  );
 }
 
 class _Home extends StatefulWidget {
@@ -53,51 +53,59 @@ class _HomeState extends State<_Home> {
       ),
     );
     final ad = await NepaliDateConverter.convertBsToAd(
-        today.year, today.month, today.dayOfMonth);
+      today.year,
+      today.month,
+      today.dayOfMonth,
+    );
     if (!mounted) return;
-    setState(() =>
-        _today = '$formatted  (AD ${ad.year}-${ad.month}-${ad.dayOfMonth})');
+    setState(
+      () => _today = '$formatted  (AD ${ad.year}-${ad.month}-${ad.dayOfMonth})',
+    );
   }
 
   Future<void> _openDialog() async {
     final picked = await showNepaliDatePickerDialog();
     if (!mounted) return;
-    setState(() => _dialog = picked == null
-        ? 'dismissed'
-        : '${picked.year}-${picked.month}-${picked.dayOfMonth}');
+    setState(
+      () => _dialog = picked == null
+          ? 'dismissed'
+          : '${picked.year}-${picked.month}-${picked.dayOfMonth}',
+    );
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Nepali Date Picker KMP')),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            ListTile(title: const Text('Today'), subtitle: Text(_today)),
-            const SizedBox(height: 8),
-            NepaliDatePicker(
-              onDateSelected: (date) => setState(() => _selected = date == null
-                  ? 'cleared'
-                  : '${date.year}-${date.month}-${date.dayOfMonth}'),
-            ),
-            Text('Selected: $_selected'),
-            const SizedBox(height: 16),
-            const Text('A browsable calendar, events and all'),
-            NepaliCalendar(
-              showDaySummary: true,
-              showMonthEvents: true,
-              onDaySelected: (date) => setState(
-                () => _day = '${date.year}-${date.month}-${date.dayOfMonth}',
-              ),
-            ),
-            Text('Day: $_day'),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: _openDialog,
-              child: const Text('Open the native dialog'),
-            ),
-            Text('Dialog: $_dialog'),
-          ],
+    appBar: AppBar(title: const Text('Nepali Date Picker KMP')),
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        ListTile(title: const Text('Today'), subtitle: Text(_today)),
+        const SizedBox(height: 8),
+        NepaliDatePicker(
+          onDateSelected: (date) => setState(
+            () => _selected = date == null
+                ? 'cleared'
+                : '${date.year}-${date.month}-${date.dayOfMonth}',
+          ),
         ),
-      );
+        Text('Selected: $_selected'),
+        const SizedBox(height: 16),
+        const Text('A browsable calendar, events and all'),
+        NepaliCalendar(
+          showDaySummary: true,
+          showMonthEvents: true,
+          onDaySelected: (date) => setState(
+            () => _day = '${date.year}-${date.month}-${date.dayOfMonth}',
+          ),
+        ),
+        Text('Day: $_day'),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: _openDialog,
+          child: const Text('Open the native dialog'),
+        ),
+        Text('Dialog: $_dialog'),
+      ],
+    ),
+  );
 }

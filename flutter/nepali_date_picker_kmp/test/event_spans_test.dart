@@ -56,8 +56,9 @@ void main() {
     await expectLater(event.spanningDays(0), throwsArgumentError);
     await expectLater(event.spanningDays(-1), throwsArgumentError);
     await expectLater(
-        event.spanningThrough(const SimpleDate(2082, 6, 20)),
-        throwsArgumentError);
+      event.spanningThrough(const SimpleDate(2082, 6, 20)),
+      throwsArgumentError,
+    );
     expect(engine.calls, isEmpty);
   });
 

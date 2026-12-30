@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
+  List<Object?>? replyList,
+  String channelName, {
+  required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -34,8 +34,11 @@ Object? _extractReplyValueOrThrow(
   return replyList.firstOrNull;
 }
 
-
-List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty = false}) {
+List<Object?> wrapResponse({
+  Object? result,
+  PlatformException? error,
+  bool empty = false,
+}) {
   if (empty) {
     return <Object?>[];
   }
@@ -44,6 +47,7 @@ List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty
   }
   return <Object?>[error.code, error.message, error.details];
 }
+
 bool _deepEquals(Object? a, Object? b) {
   if (identical(a, b)) {
     return true;
@@ -56,8 +60,9 @@ bool _deepEquals(Object? a, Object? b) {
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+        a.indexed.every(
+          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
+        );
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -106,17 +111,9 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
+enum LangDto { english, nepali }
 
-enum LangDto {
-  english,
-  nepali;
-}
-
-enum NameFormatDto {
-  full,
-  medium,
-  short;
-}
+enum NameFormatDto { full, medium, short }
 
 enum DateFormatStyleDto {
   full,
@@ -125,41 +122,25 @@ enum DateFormatStyleDto {
   shortMdy,
   shortYmd,
   compactMdy,
-  compactYmd;
+  compactYmd,
 }
 
-enum DigitScriptDto {
-  latin,
-  devanagari;
-}
+enum DigitScriptDto { latin, devanagari }
 
-enum EventKindDto {
-  governmentPublic,
-  religious,
-  regional,
-  observance;
-}
+enum EventKindDto { governmentPublic, religious, regional, observance }
 
 enum DatePatternDto {
   yyyySlashMmSlashDd,
   yyyyDashMmDashDd,
   ddSlashMmSlashYyyy,
-  ddDashMmDashYyyy;
+  ddDashMmDashYyyy,
 }
 
-enum BrightnessDto {
-  system,
-  light,
-  dark;
-}
+enum BrightnessDto { system, light, dark }
 
 /// A plain year, month and day in whichever calendar the call documents.
 class DateDto {
-  DateDto({
-    required this.year,
-    required this.month,
-    required this.dayOfMonth,
-  });
+  DateDto({required this.year, required this.month, required this.dayOfMonth});
 
   int year;
 
@@ -168,15 +149,12 @@ class DateDto {
   int dayOfMonth;
 
   List<Object?> _toList() {
-    return <Object?>[
-      year,
-      month,
-      dayOfMonth,
-    ];
+    return <Object?>[year, month, dayOfMonth];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DateDto decode(Object result) {
     result as List<Object?>;
@@ -196,7 +174,9 @@ class DateDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(year, other.year) && _deepEquals(month, other.month) && _deepEquals(dayOfMonth, other.dayOfMonth);
+    return _deepEquals(year, other.year) &&
+        _deepEquals(month, other.month) &&
+        _deepEquals(dayOfMonth, other.dayOfMonth);
   }
 
   @override
@@ -227,16 +207,12 @@ class TimeDto {
   int nanosecond;
 
   List<Object?> _toList() {
-    return <Object?>[
-      hour,
-      minute,
-      second,
-      nanosecond,
-    ];
+    return <Object?>[hour, minute, second, nanosecond];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static TimeDto decode(Object result) {
     result as List<Object?>;
@@ -257,7 +233,10 @@ class TimeDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(hour, other.hour) && _deepEquals(minute, other.minute) && _deepEquals(second, other.second) && _deepEquals(nanosecond, other.nanosecond);
+    return _deepEquals(hour, other.hour) &&
+        _deepEquals(minute, other.minute) &&
+        _deepEquals(second, other.second) &&
+        _deepEquals(nanosecond, other.nanosecond);
   }
 
   @override
@@ -330,7 +309,8 @@ class CalendarDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static CalendarDto decode(Object result) {
     result as List<Object?>;
@@ -359,7 +339,18 @@ class CalendarDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(year, other.year) && _deepEquals(month, other.month) && _deepEquals(dayOfMonth, other.dayOfMonth) && _deepEquals(era, other.era) && _deepEquals(firstDayOfMonth, other.firstDayOfMonth) && _deepEquals(lastDayOfMonth, other.lastDayOfMonth) && _deepEquals(totalDaysInMonth, other.totalDaysInMonth) && _deepEquals(dayOfWeekInMonth, other.dayOfWeekInMonth) && _deepEquals(dayOfWeek, other.dayOfWeek) && _deepEquals(dayOfYear, other.dayOfYear) && _deepEquals(weekOfMonth, other.weekOfMonth) && _deepEquals(weekOfYear, other.weekOfYear);
+    return _deepEquals(year, other.year) &&
+        _deepEquals(month, other.month) &&
+        _deepEquals(dayOfMonth, other.dayOfMonth) &&
+        _deepEquals(era, other.era) &&
+        _deepEquals(firstDayOfMonth, other.firstDayOfMonth) &&
+        _deepEquals(lastDayOfMonth, other.lastDayOfMonth) &&
+        _deepEquals(totalDaysInMonth, other.totalDaysInMonth) &&
+        _deepEquals(dayOfWeekInMonth, other.dayOfWeekInMonth) &&
+        _deepEquals(dayOfWeek, other.dayOfWeek) &&
+        _deepEquals(dayOfYear, other.dayOfYear) &&
+        _deepEquals(weekOfMonth, other.weekOfMonth) &&
+        _deepEquals(weekOfYear, other.weekOfYear);
   }
 
   @override
@@ -407,7 +398,8 @@ class MonthInfoDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static MonthInfoDto decode(Object result) {
     result as List<Object?>;
@@ -430,7 +422,15 @@ class MonthInfoDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(year, other.year) && _deepEquals(month, other.month) && _deepEquals(totalDaysInMonth, other.totalDaysInMonth) && _deepEquals(firstDayOfMonth, other.firstDayOfMonth) && _deepEquals(lastDayOfMonth, other.lastDayOfMonth) && _deepEquals(daysFromStartOfWeekToFirstOfMonth, other.daysFromStartOfWeekToFirstOfMonth);
+    return _deepEquals(year, other.year) &&
+        _deepEquals(month, other.month) &&
+        _deepEquals(totalDaysInMonth, other.totalDaysInMonth) &&
+        _deepEquals(firstDayOfMonth, other.firstDayOfMonth) &&
+        _deepEquals(lastDayOfMonth, other.lastDayOfMonth) &&
+        _deepEquals(
+          daysFromStartOfWeekToFirstOfMonth,
+          other.daysFromStartOfWeekToFirstOfMonth,
+        );
   }
 
   @override
@@ -445,24 +445,19 @@ class MonthInfoDto {
 
 /// A calendar paired with a time of day.
 class DateTimeDto {
-  DateTimeDto({
-    required this.calendar,
-    required this.time,
-  });
+  DateTimeDto({required this.calendar, required this.time});
 
   CalendarDto calendar;
 
   TimeDto time;
 
   List<Object?> _toList() {
-    return <Object?>[
-      calendar,
-      time,
-    ];
+    return <Object?>[calendar, time];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DateTimeDto decode(Object result) {
     result as List<Object?>;
@@ -481,7 +476,8 @@ class DateTimeDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(calendar, other.calendar) && _deepEquals(time, other.time);
+    return _deepEquals(calendar, other.calendar) &&
+        _deepEquals(time, other.time);
   }
 
   @override
@@ -496,31 +492,23 @@ class DateTimeDto {
 
 /// An inclusive year range.
 class YearRangeDto {
-  YearRangeDto({
-    required this.first,
-    required this.last,
-  });
+  YearRangeDto({required this.first, required this.last});
 
   int first;
 
   int last;
 
   List<Object?> _toList() {
-    return <Object?>[
-      first,
-      last,
-    ];
+    return <Object?>[first, last];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static YearRangeDto decode(Object result) {
     result as List<Object?>;
-    return YearRangeDto(
-      first: result[0]! as int,
-      last: result[1]! as int,
-    );
+    return YearRangeDto(first: result[0]! as int, last: result[1]! as int);
   }
 
   @override
@@ -567,17 +555,12 @@ class LocaleDto {
   DigitScriptDto? digitScript;
 
   List<Object?> _toList() {
-    return <Object?>[
-      language,
-      dateFormat,
-      weekDayName,
-      monthName,
-      digitScript,
-    ];
+    return <Object?>[language, dateFormat, weekDayName, monthName, digitScript];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static LocaleDto decode(Object result) {
     result as List<Object?>;
@@ -599,7 +582,11 @@ class LocaleDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(language, other.language) && _deepEquals(dateFormat, other.dateFormat) && _deepEquals(weekDayName, other.weekDayName) && _deepEquals(monthName, other.monthName) && _deepEquals(digitScript, other.digitScript);
+    return _deepEquals(language, other.language) &&
+        _deepEquals(dateFormat, other.dateFormat) &&
+        _deepEquals(weekDayName, other.weekDayName) &&
+        _deepEquals(monthName, other.monthName) &&
+        _deepEquals(digitScript, other.digitScript);
   }
 
   @override
@@ -655,7 +642,8 @@ class EventDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static EventDto decode(Object result) {
     result as List<Object?>;
@@ -680,7 +668,14 @@ class EventDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(year, other.year) && _deepEquals(month, other.month) && _deepEquals(dayOfMonth, other.dayOfMonth) && _deepEquals(name, other.name) && _deepEquals(kind, other.kind) && _deepEquals(closesOffices, other.closesOffices) && _deepEquals(id, other.id) && _deepEquals(payload, other.payload);
+    return _deepEquals(year, other.year) &&
+        _deepEquals(month, other.month) &&
+        _deepEquals(dayOfMonth, other.dayOfMonth) &&
+        _deepEquals(name, other.name) &&
+        _deepEquals(kind, other.kind) &&
+        _deepEquals(closesOffices, other.closesOffices) &&
+        _deepEquals(id, other.id) &&
+        _deepEquals(payload, other.payload);
   }
 
   @override
@@ -696,24 +691,19 @@ class EventDto {
 /// One institution's closed days: the weekdays it never opens plus the
 /// holidays it keeps, sent as data with every policy call.
 class PolicyDto {
-  PolicyDto({
-    required this.weeklyOffDays,
-    required this.events,
-  });
+  PolicyDto({required this.weeklyOffDays, required this.events});
 
   List<int> weeklyOffDays;
 
   List<EventDto> events;
 
   List<Object?> _toList() {
-    return <Object?>[
-      weeklyOffDays,
-      events,
-    ];
+    return <Object?>[weeklyOffDays, events];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PolicyDto decode(Object result) {
     result as List<Object?>;
@@ -732,7 +722,8 @@ class PolicyDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(weeklyOffDays, other.weeklyOffDays) && _deepEquals(events, other.events);
+    return _deepEquals(weeklyOffDays, other.weeklyOffDays) &&
+        _deepEquals(events, other.events);
   }
 
   @override
@@ -780,7 +771,8 @@ class DayStatusDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DayStatusDto decode(Object result) {
     result as List<Object?>;
@@ -803,7 +795,12 @@ class DayStatusDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(isWeeklyOff, other.isWeeklyOff) && _deepEquals(isNonWorking, other.isNonWorking) && _deepEquals(primaryKind, other.primaryKind) && _deepEquals(names, other.names) && _deepEquals(events, other.events) && _deepEquals(closures, other.closures);
+    return _deepEquals(isWeeklyOff, other.isWeeklyOff) &&
+        _deepEquals(isNonWorking, other.isNonWorking) &&
+        _deepEquals(primaryKind, other.primaryKind) &&
+        _deepEquals(names, other.names) &&
+        _deepEquals(events, other.events) &&
+        _deepEquals(closures, other.closures);
   }
 
   @override
@@ -856,7 +853,8 @@ class SelectableDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static SelectableDto decode(Object result) {
     result as List<Object?>;
@@ -879,7 +877,12 @@ class SelectableDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(minDate, other.minDate) && _deepEquals(maxDate, other.maxDate) && _deepEquals(includeMinDate, other.includeMinDate) && _deepEquals(includeMaxDate, other.includeMaxDate) && _deepEquals(excludeWeekend, other.excludeWeekend) && _deepEquals(excludeClosuresOf, other.excludeClosuresOf);
+    return _deepEquals(minDate, other.minDate) &&
+        _deepEquals(maxDate, other.maxDate) &&
+        _deepEquals(includeMinDate, other.includeMinDate) &&
+        _deepEquals(includeMaxDate, other.includeMaxDate) &&
+        _deepEquals(excludeWeekend, other.excludeWeekend) &&
+        _deepEquals(excludeClosuresOf, other.excludeClosuresOf);
   }
 
   @override
@@ -951,7 +954,8 @@ class AppearanceDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static AppearanceDto decode(Object result) {
     result as List<Object?>;
@@ -980,7 +984,18 @@ class AppearanceDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(brightness, other.brightness) && _deepEquals(primaryArgb, other.primaryArgb) && _deepEquals(onPrimaryArgb, other.onPrimaryArgb) && _deepEquals(primaryContainerArgb, other.primaryContainerArgb) && _deepEquals(onPrimaryContainerArgb, other.onPrimaryContainerArgb) && _deepEquals(secondaryContainerArgb, other.secondaryContainerArgb) && _deepEquals(onSecondaryContainerArgb, other.onSecondaryContainerArgb) && _deepEquals(surfaceArgb, other.surfaceArgb) && _deepEquals(onSurfaceArgb, other.onSurfaceArgb) && _deepEquals(surfaceVariantArgb, other.surfaceVariantArgb) && _deepEquals(onSurfaceVariantArgb, other.onSurfaceVariantArgb) && _deepEquals(outlineArgb, other.outlineArgb);
+    return _deepEquals(brightness, other.brightness) &&
+        _deepEquals(primaryArgb, other.primaryArgb) &&
+        _deepEquals(onPrimaryArgb, other.onPrimaryArgb) &&
+        _deepEquals(primaryContainerArgb, other.primaryContainerArgb) &&
+        _deepEquals(onPrimaryContainerArgb, other.onPrimaryContainerArgb) &&
+        _deepEquals(secondaryContainerArgb, other.secondaryContainerArgb) &&
+        _deepEquals(onSecondaryContainerArgb, other.onSecondaryContainerArgb) &&
+        _deepEquals(surfaceArgb, other.surfaceArgb) &&
+        _deepEquals(onSurfaceArgb, other.onSurfaceArgb) &&
+        _deepEquals(surfaceVariantArgb, other.surfaceVariantArgb) &&
+        _deepEquals(onSurfaceVariantArgb, other.onSurfaceVariantArgb) &&
+        _deepEquals(outlineArgb, other.outlineArgb);
   }
 
   @override
@@ -1077,7 +1092,8 @@ class DialogConfigDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DialogConfigDto decode(Object result) {
     result as List<Object?>;
@@ -1112,7 +1128,24 @@ class DialogConfigDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(initialSelectedDate, other.initialSelectedDate) && _deepEquals(locale, other.locale) && _deepEquals(yearRangeStart, other.yearRangeStart) && _deepEquals(yearRangeEnd, other.yearRangeEnd) && _deepEquals(selectable, other.selectable) && _deepEquals(showModeToggle, other.showModeToggle) && _deepEquals(showTodayButton, other.showTodayButton) && _deepEquals(showEnglishDate, other.showEnglishDate) && _deepEquals(englishDateLocale, other.englishDateLocale) && _deepEquals(initialCalendarSystemEra, other.initialCalendarSystemEra) && _deepEquals(showCalendarSystemToggle, other.showCalendarSystemToggle) && _deepEquals(showAdjacentMonthDays, other.showAdjacentMonthDays) && _deepEquals(eventOptions, other.eventOptions) && _deepEquals(title, other.title) && _deepEquals(confirmText, other.confirmText) && _deepEquals(dismissText, other.dismissText) && _deepEquals(tonalElevation, other.tonalElevation) && _deepEquals(cornerRadius, other.cornerRadius);
+    return _deepEquals(initialSelectedDate, other.initialSelectedDate) &&
+        _deepEquals(locale, other.locale) &&
+        _deepEquals(yearRangeStart, other.yearRangeStart) &&
+        _deepEquals(yearRangeEnd, other.yearRangeEnd) &&
+        _deepEquals(selectable, other.selectable) &&
+        _deepEquals(showModeToggle, other.showModeToggle) &&
+        _deepEquals(showTodayButton, other.showTodayButton) &&
+        _deepEquals(showEnglishDate, other.showEnglishDate) &&
+        _deepEquals(englishDateLocale, other.englishDateLocale) &&
+        _deepEquals(initialCalendarSystemEra, other.initialCalendarSystemEra) &&
+        _deepEquals(showCalendarSystemToggle, other.showCalendarSystemToggle) &&
+        _deepEquals(showAdjacentMonthDays, other.showAdjacentMonthDays) &&
+        _deepEquals(eventOptions, other.eventOptions) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(confirmText, other.confirmText) &&
+        _deepEquals(dismissText, other.dismissText) &&
+        _deepEquals(tonalElevation, other.tonalElevation) &&
+        _deepEquals(cornerRadius, other.cornerRadius);
   }
 
   @override
@@ -1168,7 +1201,8 @@ class EventMarkDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static EventMarkDto decode(Object result) {
     result as List<Object?>;
@@ -1193,7 +1227,14 @@ class EventMarkDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(year, other.year) && _deepEquals(month, other.month) && _deepEquals(dayOfMonth, other.dayOfMonth) && _deepEquals(name, other.name) && _deepEquals(kind, other.kind) && _deepEquals(closesOffices, other.closesOffices) && _deepEquals(colorArgb, other.colorArgb) && _deepEquals(indicate, other.indicate);
+    return _deepEquals(year, other.year) &&
+        _deepEquals(month, other.month) &&
+        _deepEquals(dayOfMonth, other.dayOfMonth) &&
+        _deepEquals(name, other.name) &&
+        _deepEquals(kind, other.kind) &&
+        _deepEquals(closesOffices, other.closesOffices) &&
+        _deepEquals(colorArgb, other.colorArgb) &&
+        _deepEquals(indicate, other.indicate);
   }
 
   @override
@@ -1269,7 +1310,8 @@ class EventOptionsDto {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static EventOptionsDto decode(Object result) {
     result as List<Object?>;
@@ -1299,7 +1341,19 @@ class EventOptionsDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(weeklyOffDays, other.weeklyOffDays) && _deepEquals(events, other.events) && _deepEquals(markWeeklyOff, other.markWeeklyOff) && _deepEquals(markEvents, other.markEvents) && _deepEquals(tintContainer, other.tintContainer) && _deepEquals(indicateWeeklyOff, other.indicateWeeklyOff) && _deepEquals(describeEvents, other.describeEvents) && _deepEquals(weeklyOffColorArgb, other.weeklyOffColorArgb) && _deepEquals(publicHolidayColorArgb, other.publicHolidayColorArgb) && _deepEquals(religiousColorArgb, other.religiousColorArgb) && _deepEquals(regionalColorArgb, other.regionalColorArgb) && _deepEquals(observanceColorArgb, other.observanceColorArgb) && _deepEquals(markedContainerColorArgb, other.markedContainerColorArgb);
+    return _deepEquals(weeklyOffDays, other.weeklyOffDays) &&
+        _deepEquals(events, other.events) &&
+        _deepEquals(markWeeklyOff, other.markWeeklyOff) &&
+        _deepEquals(markEvents, other.markEvents) &&
+        _deepEquals(tintContainer, other.tintContainer) &&
+        _deepEquals(indicateWeeklyOff, other.indicateWeeklyOff) &&
+        _deepEquals(describeEvents, other.describeEvents) &&
+        _deepEquals(weeklyOffColorArgb, other.weeklyOffColorArgb) &&
+        _deepEquals(publicHolidayColorArgb, other.publicHolidayColorArgb) &&
+        _deepEquals(religiousColorArgb, other.religiousColorArgb) &&
+        _deepEquals(regionalColorArgb, other.regionalColorArgb) &&
+        _deepEquals(observanceColorArgb, other.observanceColorArgb) &&
+        _deepEquals(markedContainerColorArgb, other.markedContainerColorArgb);
   }
 
   @override
@@ -1312,7 +1366,6 @@ class EventOptionsDto {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -1320,70 +1373,70 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is LangDto) {
+    } else if (value is LangDto) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    }    else if (value is NameFormatDto) {
+    } else if (value is NameFormatDto) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
-    }    else if (value is DateFormatStyleDto) {
+    } else if (value is DateFormatStyleDto) {
       buffer.putUint8(131);
       writeValue(buffer, value.index);
-    }    else if (value is DigitScriptDto) {
+    } else if (value is DigitScriptDto) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    }    else if (value is EventKindDto) {
+    } else if (value is EventKindDto) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    }    else if (value is DatePatternDto) {
+    } else if (value is DatePatternDto) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    }    else if (value is BrightnessDto) {
+    } else if (value is BrightnessDto) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    }    else if (value is DateDto) {
+    } else if (value is DateDto) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
-    }    else if (value is TimeDto) {
+    } else if (value is TimeDto) {
       buffer.putUint8(137);
       writeValue(buffer, value.encode());
-    }    else if (value is CalendarDto) {
+    } else if (value is CalendarDto) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    }    else if (value is MonthInfoDto) {
+    } else if (value is MonthInfoDto) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    }    else if (value is DateTimeDto) {
+    } else if (value is DateTimeDto) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    }    else if (value is YearRangeDto) {
+    } else if (value is YearRangeDto) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    }    else if (value is LocaleDto) {
+    } else if (value is LocaleDto) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    }    else if (value is EventDto) {
+    } else if (value is EventDto) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    }    else if (value is PolicyDto) {
+    } else if (value is PolicyDto) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    }    else if (value is DayStatusDto) {
+    } else if (value is DayStatusDto) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    }    else if (value is SelectableDto) {
+    } else if (value is SelectableDto) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    }    else if (value is AppearanceDto) {
+    } else if (value is AppearanceDto) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    }    else if (value is DialogConfigDto) {
+    } else if (value is DialogConfigDto) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    }    else if (value is EventMarkDto) {
+    } else if (value is EventMarkDto) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    }    else if (value is EventOptionsDto) {
+    } else if (value is EventOptionsDto) {
       buffer.putUint8(150);
       writeValue(buffer, value.encode());
     } else {
@@ -1459,20 +1512,21 @@ class EngineApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   EngineApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   Future<YearRangeDto> getBsYearRange() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsYearRange$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsYearRange$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1481,16 +1535,16 @@ class EngineApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as YearRangeDto;
   }
 
   Future<YearRangeDto> getAdYearRange() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdYearRange$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdYearRange$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1499,34 +1553,36 @@ class EngineApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as YearRangeDto;
   }
 
   Future<YearRangeDto> getAdYearRangeForBsYears(int first, int last) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdYearRangeForBsYears$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdYearRangeForBsYears$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[first, last]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[first, last],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as YearRangeDto;
   }
 
   Future<CalendarDto> getTodayBs() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTodayBs$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTodayBs$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1535,16 +1591,16 @@ class EngineApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<CalendarDto> getTodayAd() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTodayAd$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTodayAd$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1553,16 +1609,16 @@ class EngineApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<TimeDto> getCurrentTime() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getCurrentTime$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getCurrentTime$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -1571,857 +1627,1011 @@ class EngineApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as TimeDto;
   }
 
   Future<CalendarDto> convertAdToBs(int year, int month, int dayOfMonth) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.convertAdToBs$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.convertAdToBs$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month, dayOfMonth]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month, dayOfMonth],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<CalendarDto> convertBsToAd(int year, int month, int dayOfMonth) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.convertBsToAd$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.convertBsToAd$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month, dayOfMonth]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month, dayOfMonth],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<CalendarDto> getBsCalendar(int year, int month, int dayOfMonth) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsCalendar$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsCalendar$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month, dayOfMonth]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month, dayOfMonth],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<CalendarDto> getAdCalendar(int year, int month, int dayOfMonth) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdCalendar$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdCalendar$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month, dayOfMonth]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month, dayOfMonth],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<bool> isAdDateConvertible(int year, int month, int dayOfMonth) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.isAdDateConvertible$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.isAdDateConvertible$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month, dayOfMonth]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month, dayOfMonth],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   Future<MonthInfoDto> getBsMonth(int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsMonth$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsMonth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as MonthInfoDto;
   }
 
   Future<MonthInfoDto> getAdMonth(int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdMonth$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdMonth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as MonthInfoDto;
   }
 
-  Future<List<CalendarDto?>> getBsCalendarsInAdMonth(int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsCalendarsInAdMonth$pigeonVar_messageChannelSuffix';
+  Future<List<CalendarDto?>> getBsCalendarsInAdMonth(
+    int year,
+    int month,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsCalendarsInAdMonth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<CalendarDto?>();
   }
 
   Future<List<CalendarDto>> getAdCalendarsInBsMonth(int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdCalendarsInBsMonth$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdCalendarsInBsMonth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<CalendarDto>();
   }
 
   Future<int> getTotalDaysInBsMonth(int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTotalDaysInBsMonth$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTotalDaysInBsMonth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as int;
   }
 
   Future<int> getTotalDaysInAdMonth(int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTotalDaysInAdMonth$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getTotalDaysInAdMonth$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as int;
   }
 
-  Future<CalendarDto> addDaysToBsDate(int year, int month, int dayOfMonth, int days) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.addDaysToBsDate$pigeonVar_messageChannelSuffix';
+  Future<CalendarDto> addDaysToBsDate(
+    int year,
+    int month,
+    int dayOfMonth,
+    int days,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.addDaysToBsDate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[year, month, dayOfMonth, days]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[year, month, dayOfMonth, days],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<int> getBsDaysBetween(DateDto start, DateDto end) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsDaysBetween$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsDaysBetween$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[start, end]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[start, end],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as int;
   }
 
   Future<int> getAdDaysBetween(DateDto start, DateDto end) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdDaysBetween$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdDaysBetween$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[start, end]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[start, end],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as int;
   }
 
   Future<int> compareBsDates(DateDto from, DateDto to) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.compareBsDates$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.compareBsDates$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[from, to]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[from, to],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as int;
   }
 
-  Future<String> getWeekdayName(int dayOfWeek, NameFormatDto format, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getWeekdayName$pigeonVar_messageChannelSuffix';
+  Future<String> getWeekdayName(
+    int dayOfWeek,
+    NameFormatDto format,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getWeekdayName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[dayOfWeek, format, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[dayOfWeek, format, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> getBsMonthName(int month, NameFormatDto format, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsMonthName$pigeonVar_messageChannelSuffix';
+  Future<String> getBsMonthName(
+    int month,
+    NameFormatDto format,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getBsMonthName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[month, format, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[month, format, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> getAdMonthName(int month, NameFormatDto format, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdMonthName$pigeonVar_messageChannelSuffix';
+  Future<String> getAdMonthName(
+    int month,
+    NameFormatDto format,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.getAdMonthName$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[month, format, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[month, format, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<String> formatBsDate(CalendarDto calendar, LocaleDto locale) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatBsDate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatBsDate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[calendar, locale]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[calendar, locale],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<String> formatAdDate(CalendarDto calendar, LocaleDto locale) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatAdDate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatAdDate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[calendar, locale]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[calendar, locale],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> formatBsDateByPattern(String pattern, DateDto date, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatBsDateByPattern$pigeonVar_messageChannelSuffix';
+  Future<String> formatBsDateByPattern(
+    String pattern,
+    DateDto date,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatBsDateByPattern$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[pattern, date, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[pattern, date, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> formatAdDateByPattern(String pattern, DateDto date, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatAdDateByPattern$pigeonVar_messageChannelSuffix';
+  Future<String> formatAdDateByPattern(
+    String pattern,
+    DateDto date,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatAdDateByPattern$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[pattern, date, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[pattern, date, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> formatTimeByPattern(String pattern, TimeDto time, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatTimeByPattern$pigeonVar_messageChannelSuffix';
+  Future<String> formatTimeByPattern(
+    String pattern,
+    TimeDto time,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatTimeByPattern$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[pattern, time, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[pattern, time, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> formatBsDateTimeByPattern(String pattern, DateDto date, TimeDto? time, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatBsDateTimeByPattern$pigeonVar_messageChannelSuffix';
+  Future<String> formatBsDateTimeByPattern(
+    String pattern,
+    DateDto date,
+    TimeDto? time,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatBsDateTimeByPattern$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[pattern, date, time, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[pattern, date, time, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> formatAdDateTimeByPattern(String pattern, DateDto date, TimeDto? time, LangDto language) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatAdDateTimeByPattern$pigeonVar_messageChannelSuffix';
+  Future<String> formatAdDateTimeByPattern(
+    String pattern,
+    DateDto date,
+    TimeDto? time,
+    LangDto language,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatAdDateTimeByPattern$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[pattern, date, time, language]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[pattern, date, time, language],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<String> formatTimeEnglish(TimeDto time, bool use12HourFormat) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatTimeEnglish$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatTimeEnglish$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[time, use12HourFormat]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[time, use12HourFormat],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<String> formatTimeNepali(TimeDto time, bool use12HourFormat) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatTimeNepali$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.formatTimeNepali$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[time, use12HourFormat]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[time, use12HourFormat],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<String> bsDateTimeToIso(DateDto date, TimeDto time) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.bsDateTimeToIso$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.bsDateTimeToIso$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[date, time]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[date, time],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<String> adDateTimeToIso(DateDto date, TimeDto time) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.adDateTimeToIso$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.adDateTimeToIso$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[date, time]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[date, time],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<DateTimeDto> bsDateTimeFromIso(String isoDateTime) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.bsDateTimeFromIso$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.bsDateTimeFromIso$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[isoDateTime]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[isoDateTime],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as DateTimeDto;
   }
 
   Future<DateTimeDto> adDateTimeFromIso(String isoDateTime) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.adDateTimeFromIso$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.adDateTimeFromIso$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[isoDateTime]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[isoDateTime],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as DateTimeDto;
   }
 
   Future<String> localizeDigits(String text, DigitScriptDto script) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.localizeDigits$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.localizeDigits$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[text, script]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[text, script],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<String> toLatinDigits(String text) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.toLatinDigits$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.toLatinDigits$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[text]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[text],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
-  Future<String> wireFormatDate(DateDto date, DatePatternDto pattern, DigitScriptDto script) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireFormatDate$pigeonVar_messageChannelSuffix';
+  Future<String> wireFormatDate(
+    DateDto date,
+    DatePatternDto pattern,
+    DigitScriptDto script,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireFormatDate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[date, pattern, script]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[date, pattern, script],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<DateDto?> wireParseDate(String input, DatePatternDto pattern) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireParseDate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireParseDate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[input, pattern]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[input, pattern],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as DateDto?;
   }
 
   Future<String> wireFormatTime(TimeDto time) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireFormatTime$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireFormatTime$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[time]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[time],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   Future<TimeDto?> wireParseTime(String input) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireParseTime$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.wireParseTime$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[input]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[input],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as TimeDto?;
   }
 
   Future<DayStatusDto> statusOf(PolicyDto policy, DateDto date) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.statusOf$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.statusOf$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, date]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, date],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as DayStatusDto;
   }
 
-  Future<List<DayStatusDto>> monthStatus(PolicyDto policy, int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.monthStatus$pigeonVar_messageChannelSuffix';
+  Future<List<DayStatusDto>> monthStatus(
+    PolicyDto policy,
+    int year,
+    int month,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.monthStatus$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<DayStatusDto>();
   }
 
   Future<List<EventDto>> eventsOn(PolicyDto policy, DateDto date) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventsOn$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventsOn$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, date]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, date],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<EventDto>();
   }
 
   Future<List<EventDto>> eventsIn(PolicyDto policy, int year, int month) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventsIn$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventsIn$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, year, month]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, year, month],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<EventDto>();
   }
 
   Future<bool> isNonWorkingDay(PolicyDto policy, DateDto date) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.isNonWorkingDay$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.isNonWorkingDay$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, date]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, date],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
-  Future<int> workingDaysBetween(PolicyDto policy, DateDto start, DateDto end) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.workingDaysBetween$pigeonVar_messageChannelSuffix';
+  Future<int> workingDaysBetween(
+    PolicyDto policy,
+    DateDto start,
+    DateDto end,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.workingDaysBetween$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, start, end]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, start, end],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as int;
   }
 
   Future<CalendarDto> nextWorkingDay(PolicyDto policy, DateDto from) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.nextWorkingDay$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.nextWorkingDay$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, from]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, from],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
-  Future<CalendarDto> addWorkingDays(PolicyDto policy, DateDto from, int days) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.addWorkingDays$pigeonVar_messageChannelSuffix';
+  Future<CalendarDto> addWorkingDays(
+    PolicyDto policy,
+    DateDto from,
+    int days,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.addWorkingDays$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[policy, from, days]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[policy, from, days],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as CalendarDto;
   }
 
   Future<List<EventDto>> eventSpanningDays(EventDto event, int days) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventSpanningDays$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventSpanningDays$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[event, days]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[event, days],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<EventDto>();
   }
 
-  Future<List<EventDto>> eventSpanningThrough(EventDto event, DateDto end) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventSpanningThrough$pigeonVar_messageChannelSuffix';
+  Future<List<EventDto>> eventSpanningThrough(
+    EventDto event,
+    DateDto end,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.EngineApi.eventSpanningThrough$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[event, end]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[event, end],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<EventDto>();
   }
 }
@@ -2432,79 +2642,88 @@ class PickerHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   PickerHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   /// Presents the modal picker dialog and completes with the confirmed date,
   /// or null when it was dismissed.
   Future<CalendarDto?> showDatePickerDialog(DialogConfigDto config) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.showDatePickerDialog$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.showDatePickerDialog$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[config]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[config],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as CalendarDto?;
   }
 
   /// Presents the full-screen picker dialog and completes with the confirmed
   /// date, or null when it was dismissed.
-  Future<CalendarDto?> showFullScreenDatePickerDialog(DialogConfigDto config) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.showFullScreenDatePickerDialog$pigeonVar_messageChannelSuffix';
+  Future<CalendarDto?> showFullScreenDatePickerDialog(
+    DialogConfigDto config,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.showFullScreenDatePickerDialog$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[config]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[config],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as CalendarDto?;
   }
 
   /// Applies the palette to every hosted picker, current and future.
   Future<void> applyAppearance(AppearanceDto appearance) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.applyAppearance$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.applyAppearance$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[appearance]);
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[appearance],
+    );
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 
   /// Restores every appearance slot to Material's own value.
   Future<void> resetAppearance() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.resetAppearance$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerHostApi.resetAppearance$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -2513,11 +2732,10 @@ class PickerHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
   }
 }
 
@@ -2544,16 +2762,20 @@ abstract class PickerViewFlutterApi {
   /// The month an embedded calendar moved to, in the calendar it displays.
   void onDisplayedMonthChanged(int viewId, int year, int month, int era);
 
-  static void setUp(PickerViewFlutterApi? api, {
+  static void setUp(
+    PickerViewFlutterApi? api, {
     BinaryMessenger? binaryMessenger,
     String messageChannelSuffix = '',
-  }) 
-{
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  }) {
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty
+        ? '.$messageChannelSuffix'
+        : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onHeightChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onHeightChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2566,16 +2788,20 @@ abstract class PickerViewFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onDateSelected$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onDateSelected$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2588,16 +2814,20 @@ abstract class PickerViewFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onRangeSelected$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onRangeSelected$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2611,16 +2841,20 @@ abstract class PickerViewFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onValueChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onValueChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2633,16 +2867,20 @@ abstract class PickerViewFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onRangeValueChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onRangeValueChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2656,16 +2894,20 @@ abstract class PickerViewFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onCalendarSystemChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onCalendarSystemChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2678,16 +2920,20 @@ abstract class PickerViewFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onEventTapped$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onEventTapped$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2700,16 +2946,20 @@ abstract class PickerViewFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onDisplayedMonthChanged$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.nepali_date_picker_kmp.PickerViewFlutterApi.onDisplayedMonthChanged$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -2720,12 +2970,19 @@ abstract class PickerViewFlutterApi {
           final int arg_month = args[2]! as int;
           final int arg_era = args[3]! as int;
           try {
-            api.onDisplayedMonthChanged(arg_viewId, arg_year, arg_month, arg_era);
+            api.onDisplayedMonthChanged(
+              arg_viewId,
+              arg_year,
+              arg_month,
+              arg_era,
+            );
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }

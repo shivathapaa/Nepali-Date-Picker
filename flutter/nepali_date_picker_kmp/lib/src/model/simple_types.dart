@@ -28,16 +28,16 @@ class SimpleDate implements Comparable<SimpleDate> {
 
   /// Keys match the Kotlin serialization wire form of `SimpleDate`.
   Map<String, Object?> toJson() => <String, Object?>{
-        'year': year,
-        'month': month,
-        'dayOfMonth': dayOfMonth,
-      };
+    'year': year,
+    'month': month,
+    'dayOfMonth': dayOfMonth,
+  };
 
   factory SimpleDate.fromJson(Map<String, Object?> json) => SimpleDate(
-        json['year']! as int,
-        json['month']! as int,
-        (json['dayOfMonth'] ?? 1) as int,
-      );
+    json['year']! as int,
+    json['month']! as int,
+    (json['dayOfMonth'] ?? 1) as int,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -73,18 +73,18 @@ class SimpleTime {
 
   /// Keys match the Kotlin serialization wire form of `SimpleTime`.
   Map<String, Object?> toJson() => <String, Object?>{
-        'hour': hour,
-        'minute': minute,
-        'second': second,
-        'nanosecond': nanosecond,
-      };
+    'hour': hour,
+    'minute': minute,
+    'second': second,
+    'nanosecond': nanosecond,
+  };
 
   factory SimpleTime.fromJson(Map<String, Object?> json) => SimpleTime(
-        hour: json['hour']! as int,
-        minute: json['minute']! as int,
-        second: (json['second'] ?? 0) as int,
-        nanosecond: (json['nanosecond'] ?? 0) as int,
-      );
+    hour: json['hour']! as int,
+    minute: json['minute']! as int,
+    second: (json['second'] ?? 0) as int,
+    nanosecond: (json['nanosecond'] ?? 0) as int,
+  );
 
   @override
   bool operator ==(Object other) =>

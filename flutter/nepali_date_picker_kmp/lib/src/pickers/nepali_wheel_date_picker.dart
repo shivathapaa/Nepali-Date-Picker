@@ -51,25 +51,25 @@ class NepaliWheelDatePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NepaliPlatformPickerView(
-        creationParams: buildPickerCreationParams(
-          variant: 'wheel',
-          initialDate: initialDate,
-          locale: locale,
-          yearRange: yearRange,
-          selectableDates: selectableDates,
-          extras: <String, Object?>{
-            'itemHeight': itemHeight,
-            'visibleItemCount': visibleItemCount,
-            'initialCalendarSystemEra': initialCalendarSystem.era,
-            'showCalendarSystemToggle': showCalendarSystemToggle,
-          },
-        ),
-        callbacks: PickerViewCallbacks(
-          onDateSelected: (date) {
-            if (date != null) onDateChange(date);
-          },
-        ),
-        fallbackHeight: _fallbackHeight,
-        measurementHeight: itemHeight * visibleItemCount + _measurementHeadroom,
-      );
+    creationParams: buildPickerCreationParams(
+      variant: 'wheel',
+      initialDate: initialDate,
+      locale: locale,
+      yearRange: yearRange,
+      selectableDates: selectableDates,
+      extras: <String, Object?>{
+        'itemHeight': itemHeight,
+        'visibleItemCount': visibleItemCount,
+        'initialCalendarSystemEra': initialCalendarSystem.era,
+        'showCalendarSystemToggle': showCalendarSystemToggle,
+      },
+    ),
+    callbacks: PickerViewCallbacks(
+      onDateSelected: (date) {
+        if (date != null) onDateChange(date);
+      },
+    ),
+    fallbackHeight: _fallbackHeight,
+    measurementHeight: itemHeight * visibleItemCount + _measurementHeadroom,
+  );
 }

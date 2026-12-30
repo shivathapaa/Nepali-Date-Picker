@@ -59,7 +59,8 @@ void main() {
       showTodayButton: false,
       showEnglishDate: true,
       englishDateLocale: const NepaliDateLocale(
-          dateFormat: NepaliDateFormatStyle.shortYmd),
+        dateFormat: NepaliDateFormatStyle.shortYmd,
+      ),
       initialCalendarSystem: CalendarSystem.gregorian,
       showCalendarSystemToggle: true,
       showAdjacentMonthDays: true,
@@ -147,31 +148,37 @@ void main() {
     expect(mark.indicate, isTrue);
   });
 
-  test('the full-screen dialog drops the dialog chrome and takes a title',
-      () async {
-    await showNepaliDatePickerFullScreenDialog(title: 'Pick a date');
+  test(
+    'the full-screen dialog drops the dialog chrome and takes a title',
+    () async {
+      await showNepaliDatePickerFullScreenDialog(title: 'Pick a date');
 
-    expect(host.dialogs, isEmpty);
-    final config = host.fullScreenDialogs.single;
-    expect(config.title, 'Pick a date');
-    expect(config.tonalElevation, 0);
-    expect(config.cornerRadius, 0);
-  });
+      expect(host.dialogs, isEmpty);
+      final config = host.fullScreenDialogs.single;
+      expect(config.title, 'Pick a date');
+      expect(config.tonalElevation, 0);
+      expect(config.cornerRadius, 0);
+    },
+  );
 
-  test('a confirmation becomes a calendar and a dismissal becomes null',
-      () async {
-    expect((await showNepaliDatePickerDialog())?.year, 2082);
+  test(
+    'a confirmation becomes a calendar and a dismissal becomes null',
+    () async {
+      expect((await showNepaliDatePickerDialog())?.year, 2082);
 
-    bridge.pickerHostApi = RecordingHostApi();
-    expect(await showNepaliDatePickerDialog(), isNull);
-    expect(await showNepaliDatePickerFullScreenDialog(), isNull);
-  });
+      bridge.pickerHostApi = RecordingHostApi();
+      expect(await showNepaliDatePickerDialog(), isNull);
+      expect(await showNepaliDatePickerFullScreenDialog(), isNull);
+    },
+  );
 
   test('an initial date outside the table never opens a dialog', () async {
     await expectLater(
-        showNepaliDatePickerDialog(
-            initialSelectedDate: const SimpleDate(2101, 1, 1)),
-        throwsArgumentError);
+      showNepaliDatePickerDialog(
+        initialSelectedDate: const SimpleDate(2101, 1, 1),
+      ),
+      throwsArgumentError,
+    );
     expect(host.dialogs, isEmpty);
   });
 }

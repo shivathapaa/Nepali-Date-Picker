@@ -15,9 +15,11 @@
 /// accent.
 library;
 
-export 'src/appearance.dart' show NepaliPickerAppearance, NepaliPickerBrightness;
+export 'src/appearance.dart'
+    show NepaliPickerAppearance, NepaliPickerBrightness;
 export 'src/converter.dart' show NepaliDateConverter;
-export 'src/model/events.dart' show NepaliDayStatus, NepaliEvent, NepaliEventKind;
+export 'src/model/events.dart'
+    show NepaliDayStatus, NepaliEvent, NepaliEventKind;
 export 'src/model/locale.dart'
     show
         CalendarSystem,

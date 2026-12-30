@@ -68,21 +68,21 @@ class NepaliPickerAppearance {
 
   /// Pushes the current slots to the native proxies on this platform.
   static Future<void> apply() => _api.applyAppearance(
-        AppearanceDto(
-          brightness: BrightnessDto.values[brightness.index],
-          primaryArgb: primary?.toARGB32() ?? 0,
-          onPrimaryArgb: onPrimary?.toARGB32() ?? 0,
-          primaryContainerArgb: primaryContainer?.toARGB32() ?? 0,
-          onPrimaryContainerArgb: onPrimaryContainer?.toARGB32() ?? 0,
-          secondaryContainerArgb: secondaryContainer?.toARGB32() ?? 0,
-          onSecondaryContainerArgb: onSecondaryContainer?.toARGB32() ?? 0,
-          surfaceArgb: surface?.toARGB32() ?? 0,
-          onSurfaceArgb: onSurface?.toARGB32() ?? 0,
-          surfaceVariantArgb: surfaceVariant?.toARGB32() ?? 0,
-          onSurfaceVariantArgb: onSurfaceVariant?.toARGB32() ?? 0,
-          outlineArgb: outline?.toARGB32() ?? 0,
-        ),
-      );
+    AppearanceDto(
+      brightness: BrightnessDto.values[brightness.index],
+      primaryArgb: primary?.toARGB32() ?? 0,
+      onPrimaryArgb: onPrimary?.toARGB32() ?? 0,
+      primaryContainerArgb: primaryContainer?.toARGB32() ?? 0,
+      onPrimaryContainerArgb: onPrimaryContainer?.toARGB32() ?? 0,
+      secondaryContainerArgb: secondaryContainer?.toARGB32() ?? 0,
+      onSecondaryContainerArgb: onSecondaryContainer?.toARGB32() ?? 0,
+      surfaceArgb: surface?.toARGB32() ?? 0,
+      onSurfaceArgb: onSurface?.toARGB32() ?? 0,
+      surfaceVariantArgb: surfaceVariant?.toARGB32() ?? 0,
+      onSurfaceVariantArgb: onSurfaceVariant?.toARGB32() ?? 0,
+      outlineArgb: outline?.toARGB32() ?? 0,
+    ),
+  );
 
   /// Restores every role to Material's own value, here and in the native
   /// proxies.

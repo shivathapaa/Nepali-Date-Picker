@@ -37,12 +37,11 @@ class NepaliDateFormatter {
     SimpleDate date, {
     DatePattern pattern = DatePattern.yyyyDashMmDashDd,
     DigitScript script = DigitScript.latin,
-  }) =>
-      _api.wireFormatDate(
-        dateToDto(date),
-        DatePatternDto.values[pattern.index],
-        digitScriptToDto(script),
-      );
+  }) => _api.wireFormatDate(
+    dateToDto(date),
+    DatePatternDto.values[pattern.index],
+    digitScriptToDto(script),
+  );
 
   /// The date [input] spells in the given shape, or null when the text does
   /// not match it. Latin and Devanagari digits both parse; the month is
@@ -51,8 +50,10 @@ class NepaliDateFormatter {
     String input, {
     DatePattern pattern = DatePattern.yyyyDashMmDashDd,
   }) async {
-    final parsed =
-        await _api.wireParseDate(input, DatePatternDto.values[pattern.index]);
+    final parsed = await _api.wireParseDate(
+      input,
+      DatePatternDto.values[pattern.index],
+    );
     return parsed == null ? null : dateFromDto(parsed);
   }
 }

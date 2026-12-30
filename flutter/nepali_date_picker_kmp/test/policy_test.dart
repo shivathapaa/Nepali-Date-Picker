@@ -33,18 +33,22 @@ void main() {
     payload: '{"note":"tenth day"}',
   );
 
-  NepaliCalendarPolicy office() => NepaliCalendarPolicy(
-        weeklyOffDays: const {7, 1},
-        events: const [event],
-      );
+  NepaliCalendarPolicy office() =>
+      NepaliCalendarPolicy(weeklyOffDays: const {7, 1}, events: const [event]);
 
   test('the constructor rejects weekdays outside 1..7', () {
-    expect(() => NepaliCalendarPolicy(weeklyOffDays: const {0}),
-        throwsArgumentError);
-    expect(() => NepaliCalendarPolicy(weeklyOffDays: const {8}),
-        throwsArgumentError);
-    expect(NepaliCalendarPolicy(weeklyOffDays: const {7, 1}).isWeeklyOff(1),
-        isTrue);
+    expect(
+      () => NepaliCalendarPolicy(weeklyOffDays: const {0}),
+      throwsArgumentError,
+    );
+    expect(
+      () => NepaliCalendarPolicy(weeklyOffDays: const {8}),
+      throwsArgumentError,
+    );
+    expect(
+      NepaliCalendarPolicy(weeklyOffDays: const {7, 1}).isWeeklyOff(1),
+      isTrue,
+    );
     expect(NepaliCalendarPolicy().isWeeklyOff(1), isFalse);
   });
 
@@ -74,8 +78,12 @@ void main() {
     await policy.eventsOn(date);
 
     expect(engine.sentPolicies, hasLength(3));
-    expect(engine.sentPolicies.every((sent) => identical(sent, engine.sentPolicies.first)),
-        isTrue);
+    expect(
+      engine.sentPolicies.every(
+        (sent) => identical(sent, engine.sentPolicies.first),
+      ),
+      isTrue,
+    );
   });
 
   test('a month of statuses is validated and comes back read-only', () async {
@@ -98,45 +106,60 @@ void main() {
     expect(engine.argumentsOf('eventsIn')!.sublist(1), <Object?>[2082, 6]);
   });
 
-  test('a closed day is answered without a round trip through status',
-      () async {
-    expect(await office().isNonWorkingDay(date), isTrue);
-    expect(engine.calls, contains('isNonWorkingDay'));
-    expect(engine.calls, isNot(contains('statusOf')));
-  });
+  test(
+    'a closed day is answered without a round trip through status',
+    () async {
+      expect(await office().isNonWorkingDay(date), isTrue);
+      expect(engine.calls, contains('isNonWorkingDay'));
+      expect(engine.calls, isNot(contains('statusOf')));
+    },
+  );
 
   test('working day queries validate their range order', () async {
     final policy = NepaliCalendarPolicy();
     await expectLater(
       policy.workingDaysBetween(
-          const SimpleDate(2082, 7, 1), const SimpleDate(2082, 6, 1)),
+        const SimpleDate(2082, 7, 1),
+        const SimpleDate(2082, 6, 1),
+      ),
       throwsArgumentError,
     );
     expect(
       await policy.workingDaysBetween(
-          const SimpleDate(2082, 6, 1), const SimpleDate(2082, 7, 1)),
+        const SimpleDate(2082, 6, 1),
+        const SimpleDate(2082, 7, 1),
+      ),
       7,
     );
     expect(engine.calls, contains('workingDaysBetween'));
   });
 
-  test('the next working day and working-day arithmetic map back to dates',
-      () async {
-    final policy = office();
+  test(
+    'the next working day and working-day arithmetic map back to dates',
+    () async {
+      final policy = office();
 
-    expect((await policy.nextWorkingDay(date)).year, 2082);
-    expect((engine.argumentsOf('nextWorkingDay')![1] as DateDto).dayOfMonth, 24);
+      expect((await policy.nextWorkingDay(date)).year, 2082);
+      expect(
+        (engine.argumentsOf('nextWorkingDay')![1] as DateDto).dayOfMonth,
+        24,
+      );
 
-    expect((await policy.addWorkingDays(date, -5)).era, 2);
-    expect(engine.argumentsOf('addWorkingDays')!.last, -5);
-  });
+      expect((await policy.addWorkingDays(date, -5)).era, 2);
+      expect(engine.argumentsOf('addWorkingDays')!.last, -5);
+    },
+  );
 
   test('a date outside the table is refused before any query', () async {
     final policy = office();
     await expectLater(
-        policy.statusOf(const SimpleDate(2101, 1, 1)), throwsArgumentError);
-    await expectLater(policy.nextWorkingDay(const SimpleDate(2082, 6, 31)),
-        throwsArgumentError);
+      policy.statusOf(const SimpleDate(2101, 1, 1)),
+      throwsArgumentError,
+    );
+    await expectLater(
+      policy.nextWorkingDay(const SimpleDate(2082, 6, 31)),
+      throwsArgumentError,
+    );
     expect(engine.calls, isNot(contains('statusOf')));
     expect(engine.calls, isNot(contains('nextWorkingDay')));
   });

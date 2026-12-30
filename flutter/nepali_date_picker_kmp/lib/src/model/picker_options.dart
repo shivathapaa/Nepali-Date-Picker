@@ -45,14 +45,16 @@ class NepaliSelectableDates {
   final NepaliCalendarPolicy? excludeClosuresOf;
 
   /// Only dates at or after [date] (strictly after without [includeDate]).
-  factory NepaliSelectableDates.after(SimpleDate date,
-          {bool includeDate = false}) =>
-      NepaliSelectableDates(minDate: date, includeMinDate: includeDate);
+  factory NepaliSelectableDates.after(
+    SimpleDate date, {
+    bool includeDate = false,
+  }) => NepaliSelectableDates(minDate: date, includeMinDate: includeDate);
 
   /// Only dates at or before [date] (strictly before without [includeDate]).
-  factory NepaliSelectableDates.before(SimpleDate date,
-          {bool includeDate = false}) =>
-      NepaliSelectableDates(maxDate: date, includeMaxDate: includeDate);
+  factory NepaliSelectableDates.before(
+    SimpleDate date, {
+    bool includeDate = false,
+  }) => NepaliSelectableDates(maxDate: date, includeMaxDate: includeDate);
 
   /// Only dates between the two bounds.
   factory NepaliSelectableDates.range(
@@ -60,13 +62,12 @@ class NepaliSelectableDates {
     SimpleDate maxDate, {
     bool includeMinDate = false,
     bool includeMaxDate = false,
-  }) =>
-      NepaliSelectableDates(
-        minDate: minDate,
-        maxDate: maxDate,
-        includeMinDate: includeMinDate,
-        includeMaxDate: includeMaxDate,
-      );
+  }) => NepaliSelectableDates(
+    minDate: minDate,
+    maxDate: maxDate,
+    includeMinDate: includeMinDate,
+    includeMaxDate: includeMaxDate,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -80,13 +81,13 @@ class NepaliSelectableDates {
 
   @override
   int get hashCode => Object.hash(
-        minDate,
-        maxDate,
-        includeMinDate,
-        includeMaxDate,
-        excludeWeekend == null ? null : Object.hashAllUnordered(excludeWeekend!),
-        excludeClosuresOf,
-      );
+    minDate,
+    maxDate,
+    includeMinDate,
+    includeMaxDate,
+    excludeWeekend == null ? null : Object.hashAllUnordered(excludeWeekend!),
+    excludeClosuresOf,
+  );
 }
 
 /// One marked event for the native pickers: what it is plus how to draw it.
@@ -107,9 +108,10 @@ class NepaliPickerEvent {
     this.indicate = false,
     this.id,
     this.payload,
-  }) : closesOffices = closesOffices ??
-            (kind == NepaliEventKind.governmentPublic ||
-                kind == NepaliEventKind.religious);
+  }) : closesOffices =
+           closesOffices ??
+           (kind == NepaliEventKind.governmentPublic ||
+               kind == NepaliEventKind.religious);
 
   final int year;
   final int month;
@@ -144,8 +146,18 @@ class NepaliPickerEvent {
       other.payload == payload;
 
   @override
-  int get hashCode => Object.hash(year, month, dayOfMonth, name, kind,
-      closesOffices, color, indicate, id, payload);
+  int get hashCode => Object.hash(
+    year,
+    month,
+    dayOfMonth,
+    name,
+    kind,
+    closesOffices,
+    color,
+    indicate,
+    id,
+    payload,
+  );
 }
 
 /// What the native pickers should mark, mirroring the platform option bags:
@@ -202,18 +214,18 @@ class NepaliPickerEventOptions {
 
   @override
   int get hashCode => Object.hash(
-        Object.hashAll(weeklyOffDays),
-        Object.hashAll(events),
-        markWeeklyOff,
-        markEvents,
-        tintContainer,
-        indicateWeeklyOff,
-        describeEvents,
-        weeklyOffColor,
-        publicHolidayColor,
-        religiousColor,
-        regionalColor,
-        observanceColor,
-        markedContainerColor,
-      );
+    Object.hashAll(weeklyOffDays),
+    Object.hashAll(events),
+    markWeeklyOff,
+    markEvents,
+    tintContainer,
+    indicateWeeklyOff,
+    describeEvents,
+    weeklyOffColor,
+    publicHolidayColor,
+    religiousColor,
+    regionalColor,
+    observanceColor,
+    markedContainerColor,
+  );
 }

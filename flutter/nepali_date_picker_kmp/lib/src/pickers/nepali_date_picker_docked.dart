@@ -58,25 +58,25 @@ class NepaliDatePickerDocked extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NepaliPlatformPickerView(
-        creationParams: buildPickerCreationParams(
-          variant: 'docked',
-          initialDate: initialSelectedDate,
-          locale: locale,
-          yearRange: yearRange,
-          selectableDates: selectableDates,
-          events: events,
-          extras: <String, Object?>{
-            'dateFormatStyle': dateFormatStyle.index,
-            'showTodayButton': showTodayButton,
-            'label': label,
-            'placeholder': placeholder,
-            'initialCalendarSystemEra': initialCalendarSystem.era,
-            'showCalendarSystemToggle': showCalendarSystemToggle,
-            'showAdjacentMonthDays': showAdjacentMonthDays,
-          },
-        ),
-        callbacks: PickerViewCallbacks(onDateSelected: onDateSelected),
-        fallbackHeight: _fallbackHeight,
-        measurementHeight: _measurementHeight,
-      );
+    creationParams: buildPickerCreationParams(
+      variant: 'docked',
+      initialDate: initialSelectedDate,
+      locale: locale,
+      yearRange: yearRange,
+      selectableDates: selectableDates,
+      events: events,
+      extras: <String, Object?>{
+        'dateFormatStyle': dateFormatStyle.index,
+        'showTodayButton': showTodayButton,
+        'label': label,
+        'placeholder': placeholder,
+        'initialCalendarSystemEra': initialCalendarSystem.era,
+        'showCalendarSystemToggle': showCalendarSystemToggle,
+        'showAdjacentMonthDays': showAdjacentMonthDays,
+      },
+    ),
+    callbacks: PickerViewCallbacks(onDateSelected: onDateSelected),
+    fallbackHeight: _fallbackHeight,
+    measurementHeight: _measurementHeight,
+  );
 }

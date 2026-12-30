@@ -5,6 +5,7 @@
 // Pigeon schema for the bridge to the compiled Kotlin Multiplatform engine.
 // Regenerate the bound code after editing:
 //   dart run pigeon --input pigeons/messages.dart
+//   dart format lib/src/messages.g.dart
 
 import 'package:pigeon/pigeon.dart';
 
@@ -13,7 +14,9 @@ import 'package:pigeon/pigeon.dart';
     dartOut: 'lib/src/messages.g.dart',
     kotlinOut:
         'android/src/main/kotlin/dev/shivathapaa/nepali_date_picker_kmp/Messages.g.kt',
-    kotlinOptions: KotlinOptions(package: 'dev.shivathapaa.nepali_date_picker_kmp'),
+    kotlinOptions: KotlinOptions(
+      package: 'dev.shivathapaa.nepali_date_picker_kmp',
+    ),
     swiftOut:
         'ios/nepali_date_picker_kmp/Sources/nepali_date_picker_kmp/Messages.g.swift',
     dartPackageName: 'nepali_date_picker_kmp',
@@ -433,7 +436,11 @@ abstract class EngineApi {
   String localizeDigits(String text, DigitScriptDto script);
   String toLatinDigits(String text);
 
-  String wireFormatDate(DateDto date, DatePatternDto pattern, DigitScriptDto script);
+  String wireFormatDate(
+    DateDto date,
+    DatePatternDto pattern,
+    DigitScriptDto script,
+  );
   DateDto? wireParseDate(String input, DatePatternDto pattern);
   String wireFormatTime(TimeDto time);
   TimeDto? wireParseTime(String input);

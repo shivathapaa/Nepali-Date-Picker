@@ -21,8 +21,7 @@ void main() {
     NepaliDateValidation.debugResetCaches();
   });
 
-  test('every pattern prints the shape a caller can show as a placeholder',
-      () {
+  test('every pattern prints the shape a caller can show as a placeholder', () {
     expect(DatePattern.yyyySlashMmSlashDd.literal, 'YYYY/MM/DD');
     expect(DatePattern.yyyyDashMmDashDd.literal, 'YYYY-MM-DD');
     expect(DatePattern.ddSlashMmSlashYyyy.literal, 'DD/MM/YYYY');
@@ -32,10 +31,11 @@ void main() {
     }
   });
 
-  test('a date formats in the canonical shape unless told otherwise',
-      () async {
-    expect(await NepaliDateFormatter.format(const SimpleDate(2082, 6, 4)),
-        '2082-06-04');
+  test('a date formats in the canonical shape unless told otherwise', () async {
+    expect(
+      await NepaliDateFormatter.format(const SimpleDate(2082, 6, 4)),
+      '2082-06-04',
+    );
     expect(engine.lastArguments[1], DatePatternDto.yyyyDashMmDashDd);
     expect(engine.lastArguments[2], DigitScriptDto.latin);
     expect((engine.lastArguments.first as DateDto).dayOfMonth, 4);
@@ -52,14 +52,18 @@ void main() {
     expect(engine.lastArguments[2], DigitScriptDto.devanagari);
   });
 
-  test('parsed text becomes a date, in the pattern it was read with',
-      () async {
+  test('parsed text becomes a date, in the pattern it was read with', () async {
     expect(
-        await NepaliDateFormatter.parse('04/06/2082',
-            pattern: DatePattern.ddSlashMmSlashYyyy),
-        const SimpleDate(2082, 6, 4));
-    expect(engine.lastArguments,
-        <Object?>['04/06/2082', DatePatternDto.ddSlashMmSlashYyyy]);
+      await NepaliDateFormatter.parse(
+        '04/06/2082',
+        pattern: DatePattern.ddSlashMmSlashYyyy,
+      ),
+      const SimpleDate(2082, 6, 4),
+    );
+    expect(engine.lastArguments, <Object?>[
+      '04/06/2082',
+      DatePatternDto.ddSlashMmSlashYyyy,
+    ]);
   });
 
   test('text that does not match the shape parses as null', () async {
@@ -71,18 +75,23 @@ void main() {
 
   test('a time formats and parses in the wire shape', () async {
     expect(
-        await NepaliTimeFormatter.format(
-            const SimpleTime(hour: 16, minute: 30, second: 15)),
-        '16:30:15');
+      await NepaliTimeFormatter.format(
+        const SimpleTime(hour: 16, minute: 30, second: 15),
+      ),
+      '16:30:15',
+    );
     expect((engine.lastArguments.single as TimeDto).second, 15);
-    expect(await NepaliTimeFormatter.parse('16:30:15'),
-        const SimpleTime(hour: 16, minute: 30, second: 15));
+    expect(
+      await NepaliTimeFormatter.parse('16:30:15'),
+      const SimpleTime(hour: 16, minute: 30, second: 15),
+    );
   });
 
   test('an impossible time never reaches the engine', () async {
     await expectLater(
-        NepaliTimeFormatter.format(const SimpleTime(hour: 0, minute: 60)),
-        throwsArgumentError);
+      NepaliTimeFormatter.format(const SimpleTime(hour: 0, minute: 60)),
+      throwsArgumentError,
+    );
     expect(engine.calls, isEmpty);
   });
 }

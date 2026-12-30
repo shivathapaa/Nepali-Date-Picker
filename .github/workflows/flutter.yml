@@ -62,6 +62,10 @@ jobs:
       - name: Resolve packages
         run: flutter pub get
 
+      # pub.dev runs the same check over lib/ and takes points off for any file that fails it.
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib
+
       - name: Analyze
         run: flutter analyze
 
@@ -71,6 +75,7 @@ jobs:
       - name: Generated bridge is current
         run: |
           dart run pigeon --input pigeons/messages.dart
+          dart format lib/src/messages.g.dart
           git diff --exit-code -- lib/src/messages.g.dart \
             android/src/main/kotlin/dev/shivathapaa/nepali_date_picker_kmp/Messages.g.kt \
             ios/nepali_date_picker_kmp/Sources/nepali_date_picker_kmp/Messages.g.swift

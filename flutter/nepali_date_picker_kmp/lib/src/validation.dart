@@ -47,7 +47,10 @@ class NepaliDateValidation {
   static void requireWeekday(int dayOfWeek) {
     if (dayOfWeek < 1 || dayOfWeek > 7) {
       throw ArgumentError.value(
-          dayOfWeek, 'dayOfWeek', 'must be within 1..7, 1 is Sunday');
+        dayOfWeek,
+        'dayOfWeek',
+        'must be within 1..7, 1 is Sunday',
+      );
     }
   }
 
@@ -63,7 +66,10 @@ class NepaliDateValidation {
     }
     if (time.nanosecond < 0 || time.nanosecond > 999999999) {
       throw ArgumentError.value(
-          time.nanosecond, 'nanosecond', 'must be within 0..999999999');
+        time.nanosecond,
+        'nanosecond',
+        'must be within 0..999999999',
+      );
     }
   }
 
@@ -71,8 +77,11 @@ class NepaliDateValidation {
     requireMonth(month);
     final range = await bsYearRange(api);
     if (!range.contains(year)) {
-      throw ArgumentError.value(year, 'year',
-          'must be within the supported Bikram Sambat years $range');
+      throw ArgumentError.value(
+        year,
+        'year',
+        'must be within the supported Bikram Sambat years $range',
+      );
     }
   }
 
@@ -81,17 +90,27 @@ class NepaliDateValidation {
     final range = await adYearRange(api);
     if (!range.contains(year)) {
       throw ArgumentError.value(
-          year, 'year', 'must be within the supported Gregorian years $range');
+        year,
+        'year',
+        'must be within the supported Gregorian years $range',
+      );
     }
   }
 
   static Future<void> requireBsDate(
-      EngineApi api, int year, int month, int dayOfMonth) async {
+    EngineApi api,
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async {
     await requireBsMonth(api, year, month);
     final daysInMonth = await api.getTotalDaysInBsMonth(year, month);
     if (dayOfMonth < 1 || dayOfMonth > daysInMonth) {
-      throw ArgumentError.value(dayOfMonth, 'dayOfMonth',
-          'must be within 1..$daysInMonth for Bikram Sambat $year-$month');
+      throw ArgumentError.value(
+        dayOfMonth,
+        'dayOfMonth',
+        'must be within 1..$daysInMonth for Bikram Sambat $year-$month',
+      );
     }
   }
 
@@ -99,17 +118,25 @@ class NepaliDateValidation {
       requireBsDate(api, date.year, date.month, date.dayOfMonth);
 
   static Future<void> requireConvertibleAd(
-      EngineApi api, int year, int month, int dayOfMonth) async {
+    EngineApi api,
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async {
     await requireAdMonth(api, year, month);
     final daysInMonth = await api.getTotalDaysInAdMonth(year, month);
     if (dayOfMonth < 1 || dayOfMonth > daysInMonth) {
-      throw ArgumentError.value(dayOfMonth, 'dayOfMonth',
-          'must be within 1..$daysInMonth for $year-$month');
+      throw ArgumentError.value(
+        dayOfMonth,
+        'dayOfMonth',
+        'must be within 1..$daysInMonth for $year-$month',
+      );
     }
     if (!await api.isAdDateConvertible(year, month, dayOfMonth)) {
       throw ArgumentError(
-          '$year-$month-$dayOfMonth has no Bikram Sambat equivalent; the '
-          'conversion anchor is 1913-04-13');
+        '$year-$month-$dayOfMonth has no Bikram Sambat equivalent; the '
+        'conversion anchor is 1913-04-13',
+      );
     }
   }
 
@@ -120,7 +147,10 @@ class NepaliDateValidation {
     requireWeekday(calendar.dayOfWeek);
     if (calendar.dayOfMonth < 1 || calendar.dayOfMonth > 32) {
       throw ArgumentError.value(
-          calendar.dayOfMonth, 'dayOfMonth', 'must be within 1..32');
+        calendar.dayOfMonth,
+        'dayOfMonth',
+        'must be within 1..32',
+      );
     }
   }
 
@@ -129,10 +159,14 @@ class NepaliDateValidation {
   /// `2024-09-09T09:00:15Z` and the zone-less local form are accepted.
   static void requireIsoDateTime(String isoDateTime) {
     final shape = RegExp(
-        r'^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(:(\d{2})(\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})?$');
+      r'^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(:(\d{2})(\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})?$',
+    );
     final match = shape.firstMatch(isoDateTime);
     void reject() => throw ArgumentError.value(
-        isoDateTime, 'isoDateTime', 'is not an ISO 8601 date-time');
+      isoDateTime,
+      'isoDateTime',
+      'is not an ISO 8601 date-time',
+    );
     if (match == null) reject();
     final month = int.parse(match![2]!);
     final day = int.parse(match[3]!);
@@ -149,7 +183,10 @@ class NepaliDateValidation {
     for (final day in weeklyOffDays) {
       if (day < 1 || day > 7) {
         throw ArgumentError.value(
-            day, 'weeklyOffDays', 'every entry must be within 1..7');
+          day,
+          'weeklyOffDays',
+          'every entry must be within 1..7',
+        );
       }
     }
   }

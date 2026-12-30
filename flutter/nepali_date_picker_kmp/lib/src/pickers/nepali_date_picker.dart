@@ -61,27 +61,27 @@ class NepaliDatePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NepaliPlatformPickerView(
-        creationParams: buildPickerCreationParams(
-          variant: 'datePicker',
-          initialDate: initialSelectedDate,
-          locale: locale,
-          yearRange: yearRange,
-          selectableDates: selectableDates,
-          events: events,
-          extras: <String, Object?>{
-            'showModeToggle': showModeToggle,
-            'showTodayButton': showTodayButton,
-            'showEnglishDate': showEnglishDate,
-            'englishLocale': englishDateLocale == null
-                ? null
-                : localeCreationEntry(englishDateLocale!),
-            'initialCalendarSystemEra': initialCalendarSystem.era,
-            'showCalendarSystemToggle': showCalendarSystemToggle,
-            'showAdjacentMonthDays': showAdjacentMonthDays,
-          },
-        ),
-        callbacks: PickerViewCallbacks(onDateSelected: onDateSelected),
-        fallbackHeight: _fallbackHeight,
-        measurementHeight: _measurementHeight,
-      );
+    creationParams: buildPickerCreationParams(
+      variant: 'datePicker',
+      initialDate: initialSelectedDate,
+      locale: locale,
+      yearRange: yearRange,
+      selectableDates: selectableDates,
+      events: events,
+      extras: <String, Object?>{
+        'showModeToggle': showModeToggle,
+        'showTodayButton': showTodayButton,
+        'showEnglishDate': showEnglishDate,
+        'englishLocale': englishDateLocale == null
+            ? null
+            : localeCreationEntry(englishDateLocale!),
+        'initialCalendarSystemEra': initialCalendarSystem.era,
+        'showCalendarSystemToggle': showCalendarSystemToggle,
+        'showAdjacentMonthDays': showAdjacentMonthDays,
+      },
+    ),
+    callbacks: PickerViewCallbacks(onDateSelected: onDateSelected),
+    fallbackHeight: _fallbackHeight,
+    measurementHeight: _measurementHeight,
+  );
 }

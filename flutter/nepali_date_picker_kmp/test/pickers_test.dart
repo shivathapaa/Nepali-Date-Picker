@@ -16,10 +16,13 @@ import 'package:nepali_date_picker_kmp/src/pickers/platform_picker_view.dart';
 /// view; `platform_picker_view_test.dart` covers the hosting itself.
 void main() {
   Future<NepaliPlatformPickerView> host(
-      WidgetTester tester, Widget picker) async {
+    WidgetTester tester,
+    Widget picker,
+  ) async {
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: picker)));
     return tester.widget<NepaliPlatformPickerView>(
-        find.byType(NepaliPlatformPickerView));
+      find.byType(NepaliPlatformPickerView),
+    );
   }
 
   testWidgets('the calendar picker sends its chrome switches', (tester) async {
@@ -32,8 +35,9 @@ void main() {
         showTodayButton: false,
         showEnglishDate: true,
         englishDateLocale: const NepaliDateLocale(
-            language: NepaliLanguage.english,
-            dateFormat: NepaliDateFormatStyle.shortYmd),
+          language: NepaliLanguage.english,
+          dateFormat: NepaliDateFormatStyle.shortYmd,
+        ),
         initialCalendarSystem: CalendarSystem.gregorian,
         showCalendarSystemToggle: true,
         showAdjacentMonthDays: true,
@@ -80,25 +84,28 @@ void main() {
     expect(view.fallbackHeight, 64);
     expect(view.measurementHeight, 600);
 
-    view.callbacks.onDateSelected!(const NepaliDate(
-      year: 2082,
-      month: 6,
-      dayOfMonth: 4,
-      era: 2,
-      firstDayOfMonth: 3,
-      lastDayOfMonth: 4,
-      totalDaysInMonth: 30,
-      dayOfWeekInMonth: 1,
-      dayOfWeek: 6,
-      dayOfYear: 160,
-      weekOfMonth: 1,
-      weekOfYear: 24,
-    ));
+    view.callbacks.onDateSelected!(
+      const NepaliDate(
+        year: 2082,
+        month: 6,
+        dayOfMonth: 4,
+        era: 2,
+        firstDayOfMonth: 3,
+        lastDayOfMonth: 4,
+        totalDaysInMonth: 30,
+        dayOfWeekInMonth: 1,
+        dayOfWeek: 6,
+        dayOfYear: 160,
+        weekOfMonth: 1,
+        weekOfYear: 24,
+      ),
+    );
     expect(selected?.dayOfMonth, 4);
   });
 
-  testWidgets('the wheel measures the rows it was asked to show',
-      (tester) async {
+  testWidgets('the wheel measures the rows it was asked to show', (
+    tester,
+  ) async {
     NepaliDate? changed;
     final view = await host(
       tester,
@@ -216,7 +223,9 @@ void main() {
     expect(view.measurementHeight, 320);
 
     view.callbacks.onRangeValueChanged!(
-        const SimpleDate(2082, 6, 2), const SimpleDate(2082, 6, 21));
+      const SimpleDate(2082, 6, 2),
+      const SimpleDate(2082, 6, 21),
+    );
     expect(start, const SimpleDate(2082, 6, 2));
     expect(end, const SimpleDate(2082, 6, 21));
   });
@@ -240,8 +249,9 @@ void main() {
     expect(view.measurementHeight, 1400);
   });
 
-  testWidgets('the calendar sends the surfaces stacked under it',
-      (tester) async {
+  testWidgets('the calendar sends the surfaces stacked under it', (
+    tester,
+  ) async {
     NepaliDate? selected;
     NepaliEvent? tapped;
     final view = await host(
@@ -250,8 +260,9 @@ void main() {
         initialSelectedDate: const SimpleDate(2082, 6, 4),
         showSecondaryDates: false,
         secondaryDateLocale: const NepaliDateLocale(
-            language: NepaliLanguage.english,
-            dateFormat: NepaliDateFormatStyle.shortYmd),
+          language: NepaliLanguage.english,
+          dateFormat: NepaliDateFormatStyle.shortYmd,
+        ),
         showDaySummary: true,
         showMonthEvents: true,
         initialCalendarSystem: CalendarSystem.gregorian,
@@ -268,15 +279,17 @@ void main() {
     expect(params['showMonthEvents'], isTrue);
     expect(params['initialCalendarSystemEra'], 1);
 
-    view.callbacks.onEventTapped!(const NepaliEvent(
-      year: 2082,
-      month: 6,
-      dayOfMonth: 17,
-      name: 'Dashain',
-      kind: NepaliEventKind.religious,
-      closesOffices: true,
-      id: 'dashain-2082',
-    ));
+    view.callbacks.onEventTapped!(
+      const NepaliEvent(
+        year: 2082,
+        month: 6,
+        dayOfMonth: 17,
+        name: 'Dashain',
+        kind: NepaliEventKind.religious,
+        closesOffices: true,
+        id: 'dashain-2082',
+      ),
+    );
     expect(tapped?.id, 'dashain-2082');
 
     // A cleared selection never reaches a calendar's day callback: a calendar
@@ -285,8 +298,9 @@ void main() {
     expect(selected, isNull);
   });
 
-  testWidgets('the calendar toggle reports a system, not a raw era',
-      (tester) async {
+  testWidgets('the calendar toggle reports a system, not a raw era', (
+    tester,
+  ) async {
     CalendarSystem? system;
     final view = await host(
       tester,
@@ -308,7 +322,10 @@ void main() {
     expect(system, CalendarSystem.bikramSambat);
 
     view.callbacks.onCalendarSystemChanged!(9);
-    expect(system, CalendarSystem.bikramSambat,
-        reason: 'an era the shared convention does not name is ignored');
+    expect(
+      system,
+      CalendarSystem.bikramSambat,
+      reason: 'an era the shared convention does not name is ignored',
+    );
   });
 }

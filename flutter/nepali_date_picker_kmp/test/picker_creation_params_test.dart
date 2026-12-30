@@ -39,13 +39,15 @@ void main() {
   });
 
   test('the locale entry lists its axes in the order the host reads them', () {
-    final entry = localeCreationEntry(const NepaliDateLocale(
-      language: NepaliLanguage.nepali,
-      dateFormat: NepaliDateFormatStyle.shortMdy,
-      weekDayName: NameFormat.short,
-      monthName: NameFormat.full,
-      digitScript: DigitScript.devanagari,
-    ));
+    final entry = localeCreationEntry(
+      const NepaliDateLocale(
+        language: NepaliLanguage.nepali,
+        dateFormat: NepaliDateFormatStyle.shortMdy,
+        weekDayName: NameFormat.short,
+        monthName: NameFormat.full,
+        digitScript: DigitScript.devanagari,
+      ),
+    );
 
     expect(entry, <int>[1, 3, 2, 0, 1]);
   });
@@ -79,10 +81,9 @@ void main() {
     expect(selectable['includeMaxDate'], isFalse);
     expect(selectable['excludeWeekend'], <int>[7]);
     expect(selectable['policyWeeklyOffDays'], <int>[7]);
-    expect(selectable['policyEvents'],
-        <List<Object?>>[
-          <Object?>[2082, 6, 24, 'Vijaya Dashami', 0, true]
-        ]);
+    expect(selectable['policyEvents'], <List<Object?>>[
+      <Object?>[2082, 6, 24, 'Vijaya Dashami', 0, true],
+    ]);
   });
 
   test('events send their rows, marking switches and colors', () {
@@ -125,7 +126,7 @@ void main() {
         true,
         'meeting-42',
         '{"room":"3B"}',
-      ]
+      ],
     ]);
     expect(events['markWeeklyOff'], isFalse);
     expect(events['markEvents'], isTrue);
@@ -138,7 +139,10 @@ void main() {
   test('a variant adds its own keys without losing the shared ones', () {
     final params = buildPickerCreationParams(
       variant: 'wheelPicker',
-      extras: const <String, Object?>{'itemHeight': 32.0, 'visibleItemCount': 3},
+      extras: const <String, Object?>{
+        'itemHeight': 32.0,
+        'visibleItemCount': 3,
+      },
     );
 
     expect(params['variant'], 'wheelPicker');

@@ -55,29 +55,51 @@ class NepaliDateConverter {
 
   /// Converts a Gregorian (AD) date to its Bikram Sambat equivalent.
   static Future<NepaliDate> convertAdToBs(
-      int year, int month, int dayOfMonth) async {
-    await NepaliDateValidation.requireConvertibleAd(_api, year, month, dayOfMonth);
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async {
+    await NepaliDateValidation.requireConvertibleAd(
+      _api,
+      year,
+      month,
+      dayOfMonth,
+    );
     return calendarFromDto(await _api.convertAdToBs(year, month, dayOfMonth));
   }
 
   /// Converts a Bikram Sambat (BS) date to its Gregorian equivalent.
   static Future<NepaliDate> convertBsToAd(
-      int year, int month, int dayOfMonth) async {
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async {
     await NepaliDateValidation.requireBsDate(_api, year, month, dayOfMonth);
     return calendarFromDto(await _api.convertBsToAd(year, month, dayOfMonth));
   }
 
   /// The fully described Bikram Sambat calendar for a BS date.
   static Future<NepaliDate> bsCalendar(
-      int year, int month, int dayOfMonth) async {
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async {
     await NepaliDateValidation.requireBsDate(_api, year, month, dayOfMonth);
     return calendarFromDto(await _api.getBsCalendar(year, month, dayOfMonth));
   }
 
   /// The fully described Gregorian calendar for an AD date.
   static Future<NepaliDate> adCalendar(
-      int year, int month, int dayOfMonth) async {
-    await NepaliDateValidation.requireConvertibleAd(_api, year, month, dayOfMonth);
+    int year,
+    int month,
+    int dayOfMonth,
+  ) async {
+    await NepaliDateValidation.requireConvertibleAd(
+      _api,
+      year,
+      month,
+      dayOfMonth,
+    );
     return calendarFromDto(await _api.getAdCalendar(year, month, dayOfMonth));
   }
 
@@ -85,8 +107,10 @@ class NepaliDateConverter {
   /// alone is not a sufficient check: the calendars start mid-year relative
   /// to each other, so early 1913 sits inside the range yet cannot convert.
   static Future<bool> isAdDateConvertible(
-          int year, int month, int dayOfMonth) =>
-      _api.isAdDateConvertible(year, month, dayOfMonth);
+    int year,
+    int month,
+    int dayOfMonth,
+  ) => _api.isAdDateConvertible(year, month, dayOfMonth);
 
   /// Month-grid metadata for a Bikram Sambat month.
   static Future<NepaliMonthInfo> bsMonth(int year, int month) async {
@@ -104,17 +128,22 @@ class NepaliDateConverter {
   /// order and in one conversion pass. Days before the conversion anchor
   /// (AD 1913-04-13) come back as null.
   static Future<List<NepaliDate?>> bsCalendarsInAdMonth(
-      int year, int month) async {
+    int year,
+    int month,
+  ) async {
     await NepaliDateValidation.requireAdMonth(_api, year, month);
     final days = await _api.getBsCalendarsInAdMonth(year, month);
     return List.unmodifiable(
-        days.map((day) => day == null ? null : calendarFromDto(day)));
+      days.map((day) => day == null ? null : calendarFromDto(day)),
+    );
   }
 
   /// Every day of a Bikram Sambat month as its Gregorian equivalent, in day
   /// order and in one conversion pass.
   static Future<List<NepaliDate>> adCalendarsInBsMonth(
-      int year, int month) async {
+    int year,
+    int month,
+  ) async {
     await NepaliDateValidation.requireBsMonth(_api, year, month);
     final days = await _api.getAdCalendarsInBsMonth(year, month);
     return List.unmodifiable(days.map(calendarFromDto));
@@ -135,10 +164,15 @@ class NepaliDateConverter {
   /// The Bikram Sambat date [days] after (or before, when negative) the
   /// given date. Throws when the result leaves the supported range.
   static Future<NepaliDate> addDaysToBsDate(
-      int year, int month, int dayOfMonth, int days) async {
+    int year,
+    int month,
+    int dayOfMonth,
+    int days,
+  ) async {
     await NepaliDateValidation.requireBsDate(_api, year, month, dayOfMonth);
     return calendarFromDto(
-        await _api.addDaysToBsDate(year, month, dayOfMonth, days));
+      await _api.addDaysToBsDate(year, month, dayOfMonth, days),
+    );
   }
 
   /// Days between two Bikram Sambat dates, end exclusive. Add 1 to include
@@ -167,7 +201,10 @@ class NepaliDateConverter {
   }) async {
     NepaliDateValidation.requireWeekday(dayOfWeek);
     return _api.getWeekdayName(
-        dayOfWeek, nameFormatToDto(format), langToDto(language));
+      dayOfWeek,
+      nameFormatToDto(format),
+      langToDto(language),
+    );
   }
 
   /// The Bikram Sambat month name, 1 for Baisakh through 12 for Chaitra.
@@ -177,7 +214,11 @@ class NepaliDateConverter {
     NepaliLanguage language = NepaliLanguage.english,
   }) async {
     NepaliDateValidation.requireMonth(month);
-    return _api.getBsMonthName(month, nameFormatToDto(format), langToDto(language));
+    return _api.getBsMonthName(
+      month,
+      nameFormatToDto(format),
+      langToDto(language),
+    );
   }
 
   /// The Gregorian month name, 1 for January through 12 for December.
@@ -187,7 +228,11 @@ class NepaliDateConverter {
     NepaliLanguage language = NepaliLanguage.english,
   }) async {
     NepaliDateValidation.requireMonth(month);
-    return _api.getAdMonthName(month, nameFormatToDto(format), langToDto(language));
+    return _api.getAdMonthName(
+      month,
+      nameFormatToDto(format),
+      langToDto(language),
+    );
   }
 
   /// Formats a Bikram Sambat date with a locale preset. [calendar] must be a
@@ -219,7 +264,11 @@ class NepaliDateConverter {
     NepaliLanguage language = NepaliLanguage.nepali,
   }) async {
     await NepaliDateValidation.requireBsSimpleDate(_api, date);
-    return _api.formatBsDateByPattern(pattern, dateToDto(date), langToDto(language));
+    return _api.formatBsDateByPattern(
+      pattern,
+      dateToDto(date),
+      langToDto(language),
+    );
   }
 
   /// Formats a Gregorian date with a Unicode-style pattern.
@@ -229,8 +278,16 @@ class NepaliDateConverter {
     NepaliLanguage language = NepaliLanguage.english,
   }) async {
     await NepaliDateValidation.requireConvertibleAd(
-        _api, date.year, date.month, date.dayOfMonth);
-    return _api.formatAdDateByPattern(pattern, dateToDto(date), langToDto(language));
+      _api,
+      date.year,
+      date.month,
+      date.dayOfMonth,
+    );
+    return _api.formatAdDateByPattern(
+      pattern,
+      dateToDto(date),
+      langToDto(language),
+    );
   }
 
   /// Formats a time of day with a Unicode-style pattern such as `"hh:mm a"`.
@@ -240,7 +297,11 @@ class NepaliDateConverter {
     NepaliLanguage language = NepaliLanguage.english,
   }) async {
     NepaliDateValidation.requireTime(time);
-    return _api.formatTimeByPattern(pattern, timeToDto(time), langToDto(language));
+    return _api.formatTimeByPattern(
+      pattern,
+      timeToDto(time),
+      langToDto(language),
+    );
   }
 
   /// Formats a Bikram Sambat date, and optionally a time, with one pattern.
@@ -268,7 +329,11 @@ class NepaliDateConverter {
     NepaliLanguage language = NepaliLanguage.english,
   }) async {
     await NepaliDateValidation.requireConvertibleAd(
-        _api, date.year, date.month, date.dayOfMonth);
+      _api,
+      date.year,
+      date.month,
+      date.dayOfMonth,
+    );
     if (time != null) NepaliDateValidation.requireTime(time);
     return _api.formatAdDateTimeByPattern(
       pattern,
@@ -298,7 +363,10 @@ class NepaliDateConverter {
 
   /// A Bikram Sambat date and Nepali time as an ISO 8601 UTC timestamp.
   /// Without [time], the current Asia/Kathmandu time is used.
-  static Future<String> bsDateTimeToIso(SimpleDate date, {SimpleTime? time}) async {
+  static Future<String> bsDateTimeToIso(
+    SimpleDate date, {
+    SimpleTime? time,
+  }) async {
     await NepaliDateValidation.requireBsSimpleDate(_api, date);
     final resolved = time ?? await currentTime();
     NepaliDateValidation.requireTime(resolved);
@@ -307,9 +375,16 @@ class NepaliDateConverter {
 
   /// A Gregorian date and Nepali time as an ISO 8601 UTC timestamp.
   /// Without [time], the current Asia/Kathmandu time is used.
-  static Future<String> adDateTimeToIso(SimpleDate date, {SimpleTime? time}) async {
+  static Future<String> adDateTimeToIso(
+    SimpleDate date, {
+    SimpleTime? time,
+  }) async {
     await NepaliDateValidation.requireConvertibleAd(
-        _api, date.year, date.month, date.dayOfMonth);
+      _api,
+      date.year,
+      date.month,
+      date.dayOfMonth,
+    );
     final resolved = time ?? await currentTime();
     NepaliDateValidation.requireTime(resolved);
     return _api.adDateTimeToIso(dateToDto(date), timeToDto(resolved));
@@ -332,8 +407,7 @@ class NepaliDateConverter {
   static Future<String> localizeDigits(
     String text, {
     DigitScript script = DigitScript.devanagari,
-  }) =>
-      _api.localizeDigits(text, digitScriptToDto(script));
+  }) => _api.localizeDigits(text, digitScriptToDto(script));
 
   /// Rewrites Devanagari digits in [text] back to ASCII 0-9.
   static Future<String> toLatinDigits(String text) => _api.toLatinDigits(text);
