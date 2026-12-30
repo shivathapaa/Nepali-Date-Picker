@@ -49,8 +49,10 @@ class NepaliCalendarSystemToggleTest {
 
         onNodeWithText(english.bikramSambatShort).assertExists()
         onNodeWithText(english.gregorianShort).assertExists()
-        onNodeWithContentDescription(english.switchToBikramSambatContentDescription).assertIsSelected()
-        onNodeWithContentDescription(english.switchToGregorianContentDescription).assertIsNotSelected()
+        onNodeWithContentDescription(english.switchToBikramSambatContentDescription, substring = true)
+            .assertIsSelected()
+        onNodeWithContentDescription(english.switchToGregorianContentDescription, substring = true)
+            .assertIsNotSelected()
     }
 
     @Test
@@ -64,7 +66,7 @@ class NepaliCalendarSystemToggleTest {
             )
         }
 
-        onNodeWithContentDescription(english.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(english.switchToGregorianContentDescription, substring = true).performClick()
         assertEquals(listOf(CalendarSystem.GREGORIAN), reported)
     }
 
@@ -79,7 +81,7 @@ class NepaliCalendarSystemToggleTest {
             )
         }
 
-        onNodeWithContentDescription(english.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(english.switchToBikramSambatContentDescription, substring = true).performClick()
         assertEquals(emptyList(), reported)
     }
 
@@ -94,10 +96,12 @@ class NepaliCalendarSystemToggleTest {
             )
         }
 
-        onNodeWithContentDescription(english.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(english.switchToGregorianContentDescription, substring = true).performClick()
 
-        onNodeWithContentDescription(english.switchToGregorianContentDescription).assertIsSelected()
-        onNodeWithContentDescription(english.switchToBikramSambatContentDescription).assertIsNotSelected()
+        onNodeWithContentDescription(english.switchToGregorianContentDescription, substring = true)
+            .assertIsSelected()
+        onNodeWithContentDescription(english.switchToBikramSambatContentDescription, substring = true)
+            .assertIsNotSelected()
     }
 
     @Test
@@ -113,6 +117,21 @@ class NepaliCalendarSystemToggleTest {
 
         onNodeWithText(nepali.bikramSambatShort).assertExists()
         onNodeWithText(nepali.gregorianShort).assertExists()
-        onNodeWithContentDescription(nepali.switchToGregorianContentDescription).assertIsSelected()
+        onNodeWithContentDescription(nepali.switchToGregorianContentDescription, substring = true)
+            .assertIsSelected()
+    }
+
+    @Test
+    fun eachSegmentsDescriptionLeadsWithTheLettersItShows() = runComposeUiTest {
+        setContent {
+            NepaliCalendarSystemToggle(
+                calendarSystem = CalendarSystem.BIKRAM_SAMBAT,
+                onCalendarSystemChange = {},
+                language = english
+            )
+        }
+
+        onNodeWithContentDescription("B.S., Show the Bikram Sambat calendar").assertExists()
+        onNodeWithContentDescription("A.D., Show the Gregorian calendar").assertExists()
     }
 }

@@ -343,7 +343,7 @@ class NepaliAdjacentMonthDaysTest {
         }
 
         val before = runOnIdle { state.selectedDate }
-        onNodeWithContentDescription(english.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(english.switchToGregorianContentDescription, substring = true).performClick()
 
         runOnIdle {
             assertEquals(CalendarSystem.GREGORIAN, state.displayedCalendarSystem)
@@ -353,7 +353,7 @@ class NepaliAdjacentMonthDaysTest {
         // BS 2083-06-01 is AD 2026-09-17, so the Gregorian grid opens on September and still fills.
         onAllNodesWithText(borrowedInSeptember.dayOfMonth.toString()).onFirst().assertIsDisplayed()
 
-        onNodeWithContentDescription(english.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(english.switchToBikramSambatContentDescription, substring = true).performClick()
         runOnIdle {
             assertEquals(CalendarSystem.BIKRAM_SAMBAT, state.displayedCalendarSystem)
             assertEquals(before, state.selectedDate)
@@ -379,8 +379,8 @@ class NepaliAdjacentMonthDaysTest {
 
         val firstBikramSambatMonth = runOnIdle { state.displayedMonthCalendar }
         repeat(3) {
-            onNodeWithContentDescription(english.switchToGregorianContentDescription).performClick()
-            onNodeWithContentDescription(english.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(english.switchToGregorianContentDescription, substring = true).performClick()
+            onNodeWithContentDescription(english.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
         }
 

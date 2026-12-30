@@ -173,7 +173,7 @@ class NepaliDateRangeFieldTest {
 
         onNodeWithContentDescription(English.selectDateText).performClick()
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).assertExists()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).assertExists()
         onNodeWithText(English.englishDateRangePickerTitle).assertExists()
     }
 

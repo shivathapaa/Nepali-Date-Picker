@@ -55,7 +55,7 @@ class NepaliCalendarSystemSwitchTest {
         }
 
         val beforeSwitch = runOnIdle { state.selectedDate }
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
 
         runOnIdle {
             assertEquals(CalendarSystem.GREGORIAN, state.displayedCalendarSystem)
@@ -65,7 +65,7 @@ class NepaliCalendarSystemSwitchTest {
             assertEquals(9, state.displayedMonthCalendar.month)
         }
 
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         runOnIdle {
             assertEquals(CalendarSystem.BIKRAM_SAMBAT, state.displayedCalendarSystem)
             assertEquals(beforeSwitch, state.selectedDate, "switching back must not change it either")
@@ -121,8 +121,8 @@ class NepaliCalendarSystemSwitchTest {
         setContent {
             NepaliDatePicker(state = rememberNepaliDatePickerState(locale = EnglishLocale))
         }
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).assertDoesNotExist()
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).assertDoesNotExist()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
             .assertDoesNotExist()
     }
 
@@ -134,8 +134,8 @@ class NepaliCalendarSystemSwitchTest {
                 showCalendarSystemToggle = true
             )
         }
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).assertIsDisplayed()
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).assertIsDisplayed()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
             .assertIsDisplayed()
     }
 
@@ -169,7 +169,7 @@ class NepaliCalendarSystemSwitchTest {
         val startBefore = runOnIdle { state.selectedStartNepaliDate }
         val endBefore = runOnIdle { state.selectedEndNepaliDate }
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
         runOnIdle {
             assertEquals(CalendarSystem.GREGORIAN, state.displayedCalendarSystem)
             assertEquals(startBefore, state.selectedStartNepaliDate)
@@ -355,11 +355,11 @@ class NepaliCalendarSystemSwitchTest {
 
         onNodeWithText(English.datePickerTitle).assertIsDisplayed()
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
         onNodeWithText(English.englishDatePickerTitle).assertIsDisplayed()
         onNodeWithText(English.datePickerTitle).assertDoesNotExist()
 
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         onNodeWithText(English.datePickerTitle).assertIsDisplayed()
     }
 
@@ -392,14 +392,14 @@ class NepaliCalendarSystemSwitchTest {
 
         onNodeWithText("2083/06/01").assertIsDisplayed()
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
 
         // BS 2083-06-01 is AD 2026-09-17; the field types the calendar on screen.
         onNodeWithText("2026/09/17").assertIsDisplayed()
         onNodeWithText("2083/06/01").assertDoesNotExist()
         runOnIdle { assertEquals(SimpleDate(2083, 6, 1), state.selectedDate?.toSimpleDate()) }
 
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
 
         onNodeWithText("2083/06/01").assertIsDisplayed()
         runOnIdle { assertEquals(SimpleDate(2083, 6, 1), state.selectedDate?.toSimpleDate()) }
@@ -426,7 +426,7 @@ class NepaliCalendarSystemSwitchTest {
         onNodeWithText("2083/06/01").assertIsDisplayed()
         onNodeWithText("2083/06/10").assertIsDisplayed()
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
 
         // BS 2083-06-01 is AD 2026-09-17 and BS 2083-06-10 is AD 2026-09-26.
         onNodeWithText("2026/09/17").assertIsDisplayed()
@@ -469,7 +469,7 @@ class NepaliCalendarSystemSwitchTest {
 
         onNode(hasSetTextAction()).performTextInput("2083")
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
 
         // Nothing was selected, so there is no day to rewrite: the field starts clean rather than
         // keeping Bikram Sambat digits under a Gregorian label.
@@ -494,7 +494,7 @@ class NepaliCalendarSystemSwitchTest {
         onNode(hasSetTextAction()).performTextInput("20830132")
         onNodeWithText(English.errorInvalidDay).assertIsDisplayed()
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
 
         onNodeWithText(English.errorInvalidDay).assertDoesNotExist()
     }
@@ -519,7 +519,7 @@ class NepaliCalendarSystemSwitchTest {
 
         // The dropdown has to be open for the switch to be reachable.
         onNodeWithContentDescription(English.switchToCalendarModeContentDescription).performClick()
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
 
         // BS 2083-06-01 is AD 2026-09-17; the field is this variant's headline, so it follows.
         val englishText = model.formatEnglishDate(
@@ -561,7 +561,7 @@ class NepaliCalendarSystemSwitchTest {
         // BS 2083-06-01 is AD 2026-09-17; the default LONG format writes them like this.
         onNodeWithText("Asoj 1, 2083").assertIsDisplayed()
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
         onNodeWithText("September 17, 2026").assertIsDisplayed()
         runOnIdle {
             assertEquals(2083, state.selectedDate?.year)
@@ -569,7 +569,7 @@ class NepaliCalendarSystemSwitchTest {
             assertEquals(1, state.selectedDate?.dayOfMonth)
         }
 
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         onNodeWithText("Asoj 1, 2083").assertIsDisplayed()
     }
 
@@ -605,7 +605,7 @@ class NepaliCalendarSystemSwitchTest {
         // The switch shares the title's row, so it sits above the year button rather than below it.
         val titleTop = onNodeWithText(English.datePickerTitle)
             .fetchSemanticsNode().boundsInRoot.top
-        val switchTop = onNodeWithContentDescription(English.switchToGregorianContentDescription)
+        val switchTop = onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true)
             .fetchSemanticsNode().boundsInRoot.top
         val yearButtonTop = onNodeWithText("Asoj 2083", substring = true)
             .fetchSemanticsNode().boundsInRoot.top
@@ -638,7 +638,7 @@ class NepaliCalendarSystemSwitchTest {
             )
         }
         val dayCellHeight = onNodeWithText("15").fetchSemanticsNode().size.height
-        val segmentHeight = onNodeWithContentDescription(English.switchToGregorianContentDescription)
+        val segmentHeight = onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true)
             .fetchSemanticsNode().size.height
 
         assertTrue(
@@ -657,7 +657,7 @@ class NepaliCalendarSystemSwitchTest {
             )
         }
         onNodeWithContentDescription(English.switchToCalendarModeContentDescription).performClick()
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).assertIsDisplayed()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).assertIsDisplayed()
     }
 
     /**
@@ -680,7 +680,7 @@ class NepaliCalendarSystemSwitchTest {
         var gregorianMonth: Pair<Int, Int>? = null
 
         repeat(3) { round ->
-            onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+            onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
             waitForIdle()
             runOnIdle {
                 val shown = state.displayedMonthCalendar.year to state.displayedMonthCalendar.month
@@ -688,7 +688,7 @@ class NepaliCalendarSystemSwitchTest {
                 assertEquals(gregorianMonth, shown, "Gregorian month drifted on round ${round + 1}")
             }
 
-            onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
             waitForIdle()
             runOnIdle {
@@ -715,9 +715,9 @@ class NepaliCalendarSystemSwitchTest {
         val startNepaliMonth = runOnIdle { state.displayedMonth.year to state.displayedMonth.month }
 
         repeat(3) { round ->
-            onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+            onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
             waitForIdle()
-            onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
             waitForIdle()
             runOnIdle {
@@ -749,9 +749,9 @@ class NepaliCalendarSystemSwitchTest {
         val startNepaliMonth = runOnIdle { state.displayedMonth.year to state.displayedMonth.month }
 
         repeat(3) { round ->
-            onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+            onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
             waitForIdle()
-            onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
             waitForIdle()
             runOnIdle {
@@ -782,9 +782,9 @@ class NepaliCalendarSystemSwitchTest {
         val pagedTo = runOnIdle { state.displayedMonth.year to state.displayedMonth.month }
         assertEquals(2083 to 8, pagedTo, "two taps forward from Asoj should reach Mangsir")
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
         waitForIdle()
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         waitForIdle()
 
         runOnIdle {
@@ -835,7 +835,7 @@ class NepaliCalendarSystemSwitchTest {
         }
 
         repeat(2) {
-            onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+            onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
             waitForIdle()
             runOnIdle {
                 // BS 1970-01-01 is AD 1913-04-13, so the Gregorian grid opens on that April.
@@ -844,7 +844,7 @@ class NepaliCalendarSystemSwitchTest {
                     state.displayedMonthCalendar.year to state.displayedMonthCalendar.month
                 )
             }
-            onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
             waitForIdle()
             runOnIdle {
@@ -867,7 +867,7 @@ class NepaliCalendarSystemSwitchTest {
         }
 
         repeat(2) {
-            onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+            onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
             waitForIdle()
             runOnIdle {
                 assertTrue(
@@ -875,7 +875,7 @@ class NepaliCalendarSystemSwitchTest {
                     "Gregorian month ${state.displayedMonthCalendar.year} escaped ${state.englishYearRange}"
                 )
             }
-            onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
             waitForIdle()
             runOnIdle {
@@ -945,7 +945,7 @@ class NepaliCalendarSystemSwitchTest {
             )
         }
         waitForIdle()
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         waitForIdle()
 
         runOnIdle {
@@ -981,9 +981,9 @@ class NepaliCalendarSystemSwitchTest {
             NepaliDatePicker(state = state, showCalendarSystemToggle = true)
         }
         waitForIdle()
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
         waitForIdle()
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         waitForIdle()
 
         runOnIdle {
@@ -1031,7 +1031,7 @@ class NepaliCalendarSystemSwitchTest {
         }
 
         repeat(2) { round ->
-            onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+            onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
             waitForIdle()
             runOnIdle {
                 assertEquals(
@@ -1040,7 +1040,7 @@ class NepaliCalendarSystemSwitchTest {
                     "day 32 was lost going to Gregorian on round ${round + 1}"
                 )
             }
-            onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
             waitForIdle()
             runOnIdle {
@@ -1065,13 +1065,13 @@ class NepaliCalendarSystemSwitchTest {
         waitForIdle()
         runOnIdle { assertEquals(longMonth, reported) }
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
         waitForIdle()
         runOnIdle {
             assertEquals(longMonth, reported, "the Gregorian wheel lost day 32 of the month")
         }
 
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         waitForIdle()
         runOnIdle { assertEquals(longMonth, reported) }
     }
@@ -1098,13 +1098,13 @@ class NepaliCalendarSystemSwitchTest {
         }
 
         repeat(2) {
-            onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+            onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
             waitForIdle()
             runOnIdle {
                 assertEquals(start, state.selectedStartNepaliDate?.toSimpleDate())
                 assertEquals(end, state.selectedEndNepaliDate?.toSimpleDate())
             }
-            onNodeWithContentDescription(English.switchToBikramSambatContentDescription)
+            onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true)
                 .performClick()
             waitForIdle()
             runOnIdle {
@@ -1129,14 +1129,14 @@ class NepaliCalendarSystemSwitchTest {
             NepaliDatePicker(state = state, showCalendarSystemToggle = true)
         }
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
         waitForIdle()
         runOnIdle {
             assertEquals(nearTableEnd, state.selectedDate?.toSimpleDate())
             assertTrue(state.displayedMonthCalendar.year in state.englishYearRange)
         }
 
-        onNodeWithContentDescription(English.switchToBikramSambatContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToBikramSambatContentDescription, substring = true).performClick()
         waitForIdle()
         runOnIdle {
             assertEquals(nearTableEnd, state.selectedDate?.toSimpleDate())

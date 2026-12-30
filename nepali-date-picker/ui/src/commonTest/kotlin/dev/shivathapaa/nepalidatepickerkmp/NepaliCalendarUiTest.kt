@@ -266,7 +266,7 @@ class NepaliCalendarUiTest {
             )
         }
 
-        onNodeWithContentDescription(language.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(language.switchToGregorianContentDescription, substring = true).performClick()
 
         runOnIdle {
             assertEquals(CalendarSystem.GREGORIAN, state.displayedCalendarSystem)
@@ -290,7 +290,7 @@ class NepaliCalendarUiTest {
             )
         }
 
-        val toggle = onNodeWithContentDescription(language.switchToGregorianContentDescription)
+        val toggle = onNodeWithContentDescription(language.switchToGregorianContentDescription, substring = true)
             .getUnclippedBoundsInRoot()
         val nextMonth = onNodeWithContentDescription(language.nextMonthContentDescription)
             .getUnclippedBoundsInRoot()

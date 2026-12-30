@@ -181,7 +181,8 @@ private fun CalendarSystemSegment(
                 role = Role.RadioButton,
                 onClick = { if (!selected) onClick() }
             )
-            .semantics { contentDescription = segmentContentDescription }
+            // The letters on the segment lead its description, which is how voice control finds it.
+            .semantics { contentDescription = "$label, $segmentContentDescription" }
             .padding(horizontal = ToggleSegmentHorizontalPadding),
         contentAlignment = Alignment.Center
     ) {

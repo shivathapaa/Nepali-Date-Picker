@@ -171,7 +171,7 @@ class NepaliDateRangePickerWithEnglishDateTest {
             )
         }
 
-        onNodeWithContentDescription(English.switchToGregorianContentDescription).performClick()
+        onNodeWithContentDescription(English.switchToGregorianContentDescription, substring = true).performClick()
 
         runOnIdle {
             assertEquals(CalendarSystem.GREGORIAN, state.displayedCalendarSystem)
