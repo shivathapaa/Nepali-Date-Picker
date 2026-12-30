@@ -279,6 +279,16 @@ jobs:
         working-directory: js/packages/web-component
         run: npm run check:manifest
 
+      # The Flutter plugin ships these packages as one committed file, which pub.dev publishes as it is.
+      - name: Fail if the Flutter plugin's copy is stale
+        working-directory: js
+        run: |
+          npm run build:flutter
+          git diff --exit-code --stat -- ../flutter/nepali_date_picker_kmp/assets || {
+            echo "::error::Run 'npm run build' in js/ and commit flutter/nepali_date_picker_kmp/assets."
+            exit 1
+          }
+
       - name: Build the web-component showcase (sample/jsApp)
         working-directory: sample/jsApp
         run: |

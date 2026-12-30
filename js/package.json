@@ -9,7 +9,8 @@
   ],
   "scripts": {
     "pack:core": "cd .. && ./gradlew :nepali-date-picker:core:packJsCore",
-    "build": "npm run pack:core && npm run --workspace @nepali-date-picker/web-component build",
+    "build": "npm run pack:core && npm run --workspace @nepali-date-picker/web-component build && npm run build:flutter",
+    "build:flutter": "node scripts/build-flutter-bundle.mjs",
     "test": "npm run pack:core && npm run --workspace @nepali-date-picker/web-component test",
     "verify:pack": "node scripts/verify-pack.mjs",
     "clean": "rm -rf packages/*/dist packages/*/node_modules node_modules"
