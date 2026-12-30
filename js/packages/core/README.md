@@ -82,7 +82,8 @@ String enum arguments are case-insensitive.
 ### Names & formatting
 
 `getWeekdayName`, `getBsMonthName`, `getAdMonthName`, `formatBsDate`, `formatAdDate`,
-`formatBsDateByPattern`, `formatAdDateByPattern`, `formatTimeEnglish`, `formatTimeNepali`.
+`formatBsDateByPattern`, `formatAdDateByPattern`, `formatTimeByPattern`, `formatBsDateTimeByPattern`,
+`formatAdDateTimeByPattern`, `formatTimeEnglish`, `formatTimeNepali`.
 
 ### ISO 8601, wire text & digits
 

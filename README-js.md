@@ -885,6 +885,23 @@ formatTimeNepali(14, 5, 0, 0, true);   // localized Nepali time string
 formatTimeEnglish(14, 5, 0, 0, false); // "14:05"
 ```
 
+With a pattern, on its own or together with a date in either calendar: _(3.4.1)_
+
+```ts
+formatTimeByPattern('hh:mm a', 14, 5, 0, 0, 'en');                                 // "02:05 pm"
+formatBsDateTimeByPattern('yyyy-MM-dd HH:mm', 2081, 5, 24, 14, 5, 0, 0, 'ne');     // "२०८१-०५-२४ १४:०५"
+formatAdDateTimeByPattern('MMM d, yyyy h:mm A', 2024, 9, 9, 14, 5, 0, 0, 'en');    // "Sep 9, 2024 2:05 PM"
+```
+
+| Token | Meaning | Example |
+| --- | --- | --- |
+| `HH` / `H` | hour, 24-hour clock | `08` / `8` |
+| `hh` / `h` | hour, 12-hour clock | `08` / `8` |
+| `mm` / `m` | minute | `05` / `5` |
+| `ss` / `s` | second | `09` / `9` |
+| `S` to `SSSS` | one to four digits of the fraction of a second | `250` |
+| `a` / `A` | day period | `pm` / `PM` |
+
 ## ISO 8601 (persist & restore)
 
 Store a BS or AD date-time as a UTC ISO string, then read it back:
@@ -1112,7 +1129,8 @@ Classes `NepaliDate`, `NepaliDateParts`, `NepaliMonthInfo`, `NepaliTime`, `Nepal
 `getAdYearRangeForBsYears`,
 `getTotalDaysInBsMonth`, `getTotalDaysInAdMonth`, `addDaysToBsDate`, `getBsDaysBetween`,
 `getAdDaysBetween`, `compareBsDates`, `getWeekdayName`, `getBsMonthName`, `getAdMonthName`,
-`formatBsDate`, `formatAdDate`, `formatBsDateByPattern`, `formatAdDateByPattern`, `formatTimeEnglish`,
+`formatBsDate`, `formatAdDate`, `formatBsDateByPattern`, `formatAdDateByPattern`,
+`formatTimeByPattern`, `formatBsDateTimeByPattern`, `formatAdDateTimeByPattern`, `formatTimeEnglish`,
 `formatTimeNepali`, `bsDateTimeToIso`, `adDateTimeToIso`, `bsDateTimeFromIso`, `adDateTimeFromIso`,
 `formatBsDateText`, `parseBsDateText`, `formatTimeOfDay`, `parseTimeOfDay`,
 `localizeDigits`, `toLatinDigits`, `createEvent`, `createDetailedEvent`, `expandEventDays`,

@@ -65,6 +65,25 @@ class NepaliDateConverterJsTest {
     }
 
     @Test
+    fun formatsClockAndDateTimePatterns() {
+        assertEquals("02:05:09.250 pm", formatTimeByPattern("hh:mm:ss.SSS a", 14, 5, 9, 250_000_000, "en"))
+        assertEquals("१४:०५", formatTimeByPattern("HH:mm", 14, 5, 9, 0, "ne"))
+        assertEquals(
+            "2081-05-24 Monday 14:05",
+            formatBsDateTimeByPattern("yyyy-MM-dd EEEE HH:mm", 2081, 5, 24, 14, 5, 0, 0, "en")
+        )
+        assertEquals(
+            "Sep 9, 2024 2:05 PM",
+            formatAdDateTimeByPattern("MMM d, yyyy h:mm A", 2024, 9, 9, 14, 5, 0, 0, "en")
+        )
+        // Day and week of the year need the whole calendar, not only the date's own fields.
+        assertEquals(
+            formatAdDateByPattern("D w", 2024, 9, 9, "en"),
+            formatAdDateTimeByPattern("D w", 2024, 9, 9, 0, 0, 0, 0, "en")
+        )
+    }
+
+    @Test
     fun mapsTheGregorianMonthHelpers() {
         val september = getAdMonth(2026, 9)
         assertEquals(2026, september.year)

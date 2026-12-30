@@ -430,6 +430,60 @@ fun formatAdDateByPattern(pattern: String, year: Int, month: Int, dayOfMonth: In
     return NepaliDateConverter.formatEnglishDateByUnicodePattern(pattern, ad, lang(language))
 }
 
+/**
+ * Format a time of day with a Unicode-style pattern such as `"hh:mm a"` (e.g. `"02:05 pm"`).
+ *
+ * The time tokens are `HH`/`H` and `hh`/`h` for the 24- and 12-hour clock, `mm`/`m`, `ss`/`s`, `S` to
+ * `SSSS` for the fraction of a second, and `a` or `A` for the day period.
+ */
+@OptIn(ExperimentalJsExport::class)
+@JsExport
+fun formatTimeByPattern(
+    pattern: String,
+    hour: Int, minute: Int, second: Int, nanosecond: Int,
+    language: String
+): String = NepaliDateConverter.formatTimeByUnicodePattern(
+    pattern,
+    SimpleTime(hour, minute, second, nanosecond),
+    lang(language)
+)
+
+/**
+ * Format a Bikram Sambat date and a time of day with one Unicode-style pattern, which takes the
+ * tokens of both [formatBsDateByPattern] and [formatTimeByPattern].
+ */
+@OptIn(ExperimentalJsExport::class)
+@JsExport
+fun formatBsDateTimeByPattern(
+    pattern: String,
+    year: Int, month: Int, dayOfMonth: Int,
+    hour: Int, minute: Int, second: Int, nanosecond: Int,
+    language: String
+): String = NepaliDateConverter.formatNepaliDateTimeByUnicodePattern(
+    pattern,
+    NepaliDateConverter.getNepaliCalendar(year, month, dayOfMonth),
+    SimpleTime(hour, minute, second, nanosecond),
+    lang(language)
+)
+
+/**
+ * Format a Gregorian date and a time of day with one Unicode-style pattern, which takes the tokens
+ * of both [formatAdDateByPattern] and [formatTimeByPattern].
+ */
+@OptIn(ExperimentalJsExport::class)
+@JsExport
+fun formatAdDateTimeByPattern(
+    pattern: String,
+    year: Int, month: Int, dayOfMonth: Int,
+    hour: Int, minute: Int, second: Int, nanosecond: Int,
+    language: String
+): String = NepaliDateConverter.formatEnglishDateTimeByUnicodePattern(
+    pattern,
+    NepaliDateConverter.getEnglishCalendar(year, month, dayOfMonth),
+    SimpleTime(hour, minute, second, nanosecond),
+    lang(language)
+)
+
 /** Format a time of day in English, 12-hour (e.g. `"4:30 PM"`) or 24-hour (e.g. `"16:30"`). */
 @OptIn(ExperimentalJsExport::class)
 @JsExport
