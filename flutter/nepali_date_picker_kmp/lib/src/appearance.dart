@@ -16,9 +16,10 @@ enum NepaliPickerBrightness { system, light, dark }
 /// the whole app.
 ///
 /// This drives the platform appearance proxies (`NepaliPickerAppearance` on
-/// both Android and iOS): assign slots, then [apply]. Pickers already on
-/// screen repaint. A null slot keeps Material's own value for that role, so
-/// an app can override only its accent and leave the rest alone.
+/// both Android and iOS) and, on the web, the page's own styles: assign slots,
+/// then [apply]. Pickers already on screen repaint. A null slot keeps
+/// Material's own value for that role, so an app can override only its accent
+/// and leave the rest alone.
 ///
 /// ```dart
 /// NepaliPickerAppearance.brightness = NepaliPickerBrightness.dark;

@@ -13,6 +13,10 @@
 /// [showNepaliDatePickerFullScreenDialog]). [NepaliCalendar] is the browsable
 /// month calendar, where the events an app keeps are the point rather than an
 /// accent.
+///
+/// On the web the same widgets and dialogs hold the library's own web
+/// components, and the engine is its Kotlin code compiled to JavaScript. A few
+/// display options have no counterpart there; the package README lists them.
 library;
 
 export 'src/appearance.dart'

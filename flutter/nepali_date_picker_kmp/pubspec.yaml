@@ -1,7 +1,7 @@
 name: nepali_date_picker_kmp
 description: >-
-  Nepali (Bikram Sambat) date picker and BS/AD conversion engine for Flutter,
-  bridging the compiled Kotlin Multiplatform library: Material3 pickers,
+  Nepali (Bikram Sambat) date picker and BS/AD conversion engine for Android, iOS
+  and web, from the compiled Kotlin Multiplatform library: Material3 pickers,
   formatting and events.
 version: 3.4.1
 homepage: https://github.com/shivathapaa/Nepali-Date-Picker
@@ -17,7 +17,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
   meta: ^1.19.0
+  web: ^1.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -49,17 +52,15 @@ flutter:
         pluginClass: NepaliDatePickerKmpPlugin
       ios:
         pluginClass: NepaliDatePickerKmpPlugin
+      web:
+        pluginClass: NepaliDatePickerKmpWeb
+        fileName: nepali_date_picker_kmp_web.dart
 
-  # To add assets to your plugin package, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
-  #
-  # For details regarding assets in packages, see
-  # https://flutter.dev/to/asset-from-package
-  #
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
+  # The pickers and the conversion engine as a web build runs them, built from
+  # the repository's js/ folder. No other platform bundles it.
+  assets:
+    - path: assets/nepali_date_picker.js
+      platforms: [web]
 
   # To add custom fonts to your plugin package, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a

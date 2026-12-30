@@ -4,7 +4,7 @@
 
 // The shared plumbing every embedded picker widget rides on: one platform
 // view type, one creation-parameter map shape, and one callback hub keyed by
-// platform view id. The Kotlin and Swift factories parse the same keys.
+// platform view id. The Kotlin, Swift and web factories parse the same keys.
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -18,6 +18,7 @@ import '../model/events.dart';
 import '../model/nepali_date.dart';
 import '../model/picker_options.dart';
 import '../model/simple_types.dart';
+import 'html_picker_view.dart';
 
 /// The single platform view type; the `variant` creation parameter selects
 /// the picker.
@@ -46,9 +47,12 @@ class PickerViewCallbacks {
   final void Function(int year, int month, int era)? onDisplayedMonthChanged;
 }
 
-/// Routes native picker events to the widget that owns each view id.
+/// Routes picker events to the widget that owns each view id. The native
+/// sides reach it over the bridge and the web side calls [instance].
 class PickerViewEventHub implements PickerViewFlutterApi {
   PickerViewEventHub._();
+
+  static final PickerViewEventHub instance = PickerViewEventHub._();
 
   static final Map<int, PickerViewCallbacks> _views =
       <int, PickerViewCallbacks>{};
@@ -57,7 +61,7 @@ class PickerViewEventHub implements PickerViewFlutterApi {
   static void ensureInitialized() {
     if (_initialized) return;
     _initialized = true;
-    PickerViewFlutterApi.setUp(PickerViewEventHub._());
+    PickerViewFlutterApi.setUp(instance);
   }
 
   static void register(int viewId, PickerViewCallbacks callbacks) {
@@ -214,7 +218,7 @@ Map<String, Object?> buildPickerCreationParams({
   ...extras,
 };
 
-/// Hosts one native picker: the platform view is always measured at
+/// Hosts one picker: the platform view is always measured at
 /// [measurementHeight] while the widget itself takes the height Compose
 /// reports back, with the gap clipped away.
 ///
@@ -226,6 +230,9 @@ Map<String, Object?> buildPickerCreationParams({
 /// because Compose forbids infinite height above a vertically scrolling
 /// component and the range picker has one. This mirrors the `AutoSized`
 /// host the SwiftUI sample uses for the same reason.
+///
+/// On the web the picker is an element of the page, whose height does not
+/// depend on the frame around it, so the widget takes that height as it is.
 class NepaliPlatformPickerView extends StatefulWidget {
   const NepaliPlatformPickerView({
     super.key,
@@ -263,7 +270,9 @@ class _NepaliPlatformPickerViewState extends State<NepaliPlatformPickerView> {
         onHeightChanged: (height) {
           // Compose reports on every layout pass; ignore the noise, and
           // never take more than the frame the view is measured in.
-          final clamped = height.clamp(0.0, widget.measurementHeight);
+          final clamped = kIsWeb
+              ? height
+              : height.clamp(0.0, widget.measurementHeight);
           if (mounted && clamped > 0 && clamped != _height) {
             setState(() => _height = clamped);
           }
@@ -289,6 +298,18 @@ class _NepaliPlatformPickerViewState extends State<NepaliPlatformPickerView> {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      return SizedBox(
+        height: _height ?? widget.fallbackHeight,
+        width: double.infinity,
+        child: HtmlPickerView(
+          viewType: nepaliPickerViewType,
+          creationParams: widget.creationParams,
+          onViewCreated: _onViewCreated,
+        ),
+      );
+    }
+
     // The pickers scroll and drag internally, so the view claims vertical
     // gestures eagerly instead of arbitrating with enclosing scrollables.
     final gestures = <Factory<OneSequenceGestureRecognizer>>{
@@ -316,7 +337,7 @@ class _NepaliPlatformPickerViewState extends State<NepaliPlatformPickerView> {
       default:
         view = ErrorWidget(
           UnsupportedError(
-            'nepali_date_picker_kmp embeds pickers on Android and iOS only',
+            'nepali_date_picker_kmp embeds pickers on Android, iOS and the web',
           ),
         );
     }

@@ -4,8 +4,8 @@
 
 import 'messages.g.dart';
 
-/// The live pigeon clients every facade routes through. Mutable and
-/// unexported so unit tests can substitute fakes; production code never
-/// reassigns them.
+/// The live clients every facade routes through: the pigeon ones on Android
+/// and iOS, and the ones the web implementation puts in their place when it
+/// registers. Mutable and unexported, so unit tests can substitute fakes.
 EngineApi engineApi = EngineApi();
 PickerHostApi pickerHostApi = PickerHostApi();

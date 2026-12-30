@@ -116,8 +116,9 @@ Future<DialogConfigDto> _dialogConfig({
 /// with the confirmed date, or null when it was dismissed.
 ///
 /// The dialog is presented by the platform (a Compose dialog window on
-/// Android, a transparent modal controller on iOS), so no [BuildContext] is
-/// involved and the Flutter navigation stack is untouched.
+/// Android, a transparent modal controller on iOS, an element above the whole
+/// Flutter view on the web), so no [BuildContext] is involved and the Flutter
+/// navigation stack is untouched.
 Future<NepaliDate?> showNepaliDatePickerDialog({
   SimpleDate? initialSelectedDate,
   NepaliDateLocale locale = const NepaliDateLocale(),

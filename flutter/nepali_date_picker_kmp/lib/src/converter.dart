@@ -14,8 +14,9 @@ import 'validation.dart';
 /// Multiplatform `:core` module, the same binary the Android, iOS and npm
 /// artifacts ship.
 ///
-/// Every call crosses a platform channel, so everything returns a [Future];
-/// the work itself is a synchronous table lookup on the platform thread.
+/// Every call crosses a platform channel, or on the web waits for the engine to
+/// load, so everything returns a [Future]; the work itself is a synchronous
+/// table lookup.
 /// Dates use 1 based months and weekdays: month 1 is Baisakh or January,
 /// weekday 1 is Sunday through 7 for Saturday.
 ///
