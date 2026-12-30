@@ -50,7 +50,7 @@ there is nothing left for the browser to resolve:
 <nepali-date-picker value="2081-05-24"></nepali-date-picker>
 ```
 
-283 kB minified, 80 kB gzipped, all eight elements. It is ES-module only: every browser that
+293 kB minified, 83 kB gzipped, all eight elements. It is ES-module only: every browser that
 implements custom elements also supports module scripts. This file is browser-only; on a server,
 import the package itself (see [Server rendering](#server-rendering)).
 
@@ -125,8 +125,10 @@ An always-visible month calendar.
 | `show-calendar-toggle` | `showCalendarToggle` | boolean | `false` | Show the `B.S.` / `A.D.` switch. |
 | `show-adjacent-month-days` | `showAdjacentMonthDays` | boolean | `false` | Fill the grid's empty cells with the neighbouring months' days, drawn faded. Clicking one picks that day and moves the grid to its month. |
 | `show-secondary-date` | `showSecondaryDate` | boolean | `false` | Pair every day with the same day in the other calendar, drawn small in the corner of the cell, and name that calendar's months under the month header. |
+| `hide-today-button` | `hideTodayButton` | boolean | `false` | Leave out the Today shortcut under the grid. |
 | `events` | `events` | string | `""` | Days to mark, as JSON. See [Marking days](#marking-days-with-events-and-holidays). |
 | `weekly-off-days` | `weeklyOffDays` | string | `""` | Weekdays the institution never opens, e.g. `7` or `7,1`. Sunday is 1. |
+| - | `isDateDisabled` | function | - | Refuses single dates. See [Refusing single dates](#refusing-single-dates). |
 
 **Events:** `change` → `NepaliDatePickerChangeDetail`.
 
@@ -161,6 +163,7 @@ and can write the picked day and the month's events out under the grid. _(3.3.0)
 | `show-adjacent-month-days` | `showAdjacentMonthDays` | boolean | **`true`** | Fill the grid's empty cells with the neighbouring months' days. |
 | `show-day-summary` | `showDaySummary` | boolean | `false` | Write the picked day out under the grid: shut or working, why, and what is on it. |
 | `show-month-events` | `showMonthEvents` | boolean | `false` | List the month's events, a span gathered into one clickable line. |
+| `show-today-button` | `showTodayButton` | boolean | `false` | Show a Today shortcut under the grid. |
 | `events` | `events` | string | `""` | Days to mark, as JSON. See [Marking days](#marking-days-with-events-and-holidays). |
 | `weekly-off-days` | `weeklyOffDays` | string | `""` | Weekdays the institution never opens, e.g. `7` or `7,1`. Sunday is 1. |
 
@@ -193,9 +196,13 @@ A modal calendar with a headline and OK / Cancel actions. Add `fullscreen` for t
 | `show-calendar-toggle` | `showCalendarToggle` | boolean | `false` | Show the `B.S.` / `A.D.` switch. |
 | `show-adjacent-month-days` | `showAdjacentMonthDays` | boolean | `false` | Fill the grid's empty cells with the neighbouring months' days, drawn faded. Clicking one picks that day and moves the grid to its month. |
 | `show-secondary-date` | `showSecondaryDate` | boolean | `false` | Pair every day with the same day in the other calendar, drawn small in the corner of the cell. The headline then carries the Gregorian date on a second line. |
+| `hide-today-button` | `hideTodayButton` | boolean | `false` | Leave out the Today shortcut under the grid. |
 | `events` | `events` | string | `""` | Days to mark, as JSON. See [Marking days](#marking-days-with-events-and-holidays). |
 | `weekly-off-days` | `weeklyOffDays` | string | `""` | Weekdays the institution never opens, e.g. `7` or `7,1`. Sunday is 1. |
 | `heading` | `heading` | string | localized "Select Nepali Date" | Dialog title text. |
+| `confirm-label` | `confirmLabel` | string | localized "OK" | Text of the confirming action. |
+| `cancel-label` | `cancelLabel` | string | localized "Cancel" | Text of the dismissing action. |
+| - | `isDateDisabled` | function | - | Refuses single dates. See [Refusing single dates](#refusing-single-dates). |
 
 **Methods:** `show(): void`, `close(): void`.
 **Events:** `change` → `NepaliDatePickerChangeDetail` (on confirm); `cancel` (no detail) when dismissed
@@ -224,16 +231,26 @@ Closes on outside click or `Escape`.
 | `language` | `language` | `"en"` \| `"ne"` | `"en"` | Text + digit script. |
 | `min` / `max` | `min` / `max` | string | `""` | Selectable bounds. |
 | `disabled` | `disabled` | boolean | `false` | Read-only + dimmed. |
+| `readonly` | `readOnly` | boolean | `false` | The date can be read, focused and copied but not changed. |
+| `format` | `format` | string | `""` | Order and separator to write the date in and read it back in: `yyyy-mm-dd`, `yyyy/mm/dd`, `dd/mm/yyyy` or `dd-mm-yyyy`. Empty reads year, month, day. Either separator is accepted. |
+| `placeholder` | `placeholder` | string | the format | Text shown while the field is empty. |
+| `supporting-text` | `supportingText` | string | `""` | A line under the field. It gives way to the message while a typed date is rejected. |
+| `error` | `error` | boolean | `false` | Draw the field as rejected whatever it holds, for a rule your app checks itself. |
 | `show-english` | `showEnglish` | boolean | `false` | Show the Gregorian equivalent in the popover. |
 | `calendar-system` | `calendarSystem` | `"bs"` \| `"ad"` | `"bs"` | Calendar the grid displays. |
 | `show-calendar-toggle` | `showCalendarToggle` | boolean | `false` | Show the `B.S.` / `A.D.` switch. |
 | `show-adjacent-month-days` | `showAdjacentMonthDays` | boolean | `false` | Fill the grid's empty cells with the neighbouring months' days, drawn faded. Clicking one picks that day and moves the grid to its month. |
 | `show-secondary-date` | `showSecondaryDate` | boolean | `false` | Pair every day with the same day in the other calendar, drawn small in the corner of the cell, and name that calendar's months under the month header. |
+| `hide-today-button` | `hideTodayButton` | boolean | `false` | Leave out the Today shortcut under the grid. |
 | `events` | `events` | string | `""` | Days to mark, as JSON. See [Marking days](#marking-days-with-events-and-holidays). |
 | `weekly-off-days` | `weeklyOffDays` | string | `""` | Weekdays the institution never opens, e.g. `7` or `7,1`. Sunday is 1. |
 | `label` | `label` | string | `""` | Field label. |
+| - | `isDateDisabled` | function | - | Refuses single dates. See [Refusing single dates](#refusing-single-dates). |
+| - | `typedValue` | string, read-only | - | The date the text spells right now. See [Following what is typed](#following-what-is-typed). |
 
-**Events:** `change` → `NepaliDatePickerChangeDetail` (fires when a valid date is typed or clicked).
+**Events:** `change` → `NepaliDatePickerChangeDetail` (fires when a valid date is typed or clicked);
+`clear` (no detail) when a field that held a date is emptied; `invalid` → `NepaliDateFieldInvalidDetail`
+when typed text is rejected.
 
 ```html
 <nepali-date-picker-docked label="Appointment date" value="2081-05-24"></nepali-date-picker-docked>
@@ -256,8 +273,10 @@ starts a new range.
 | `show-calendar-toggle` | `showCalendarToggle` | boolean | `false` | Show the `B.S.` / `A.D.` switch. |
 | `show-adjacent-month-days` | `showAdjacentMonthDays` | boolean | `false` | Fill the grid's empty cells with the neighbouring months' days, drawn faded. Clicking one picks that day and moves the grid to its month. |
 | `show-secondary-date` | `showSecondaryDate` | boolean | `false` | Pair every day with the same day in the other calendar, drawn small in the corner of the cell, and name that calendar's months under the month header. |
+| `hide-today-button` | `hideTodayButton` | boolean | `false` | Leave out the Today shortcut under the grid. |
 | `events` | `events` | string | `""` | Days to mark, as JSON. See [Marking days](#marking-days-with-events-and-holidays). |
 | `weekly-off-days` | `weeklyOffDays` | string | `""` | Weekdays the institution never opens, e.g. `7` or `7,1`. Sunday is 1. |
+| - | `isDateDisabled` | function | - | Refuses single dates as either end; they can still fall inside a range. See [Refusing single dates](#refusing-single-dates). |
 
 **Events:** `change` → `NepaliDateRangeChangeDetail` on each pick.
 
@@ -281,14 +300,23 @@ forms. Accepts `YYYY/MM/DD` and Devanagari digits.
 | `language` | `language` | `"en"` \| `"ne"` | `"en"` | Text + digit script + error language. |
 | `min` / `max` | `min` / `max` | string | `""` | Allowed bounds. |
 | `disabled` | `disabled` | boolean | `false` | Read-only + dimmed. |
+| `readonly` | `readOnly` | boolean | `false` | The date can be read, focused and copied but not changed. |
+| `format` | `format` | string | `""` | Order and separator to write the date in and read it back in: `yyyy-mm-dd`, `yyyy/mm/dd`, `dd/mm/yyyy` or `dd-mm-yyyy`. Empty reads year, month, day. Either separator is accepted. |
+| `placeholder` | `placeholder` | string | the format | Text shown while the field is empty. |
+| `supporting-text` | `supportingText` | string | `""` | A line under the field. It gives way to the message while a typed date is rejected. |
+| `error` | `error` | boolean | `false` | Draw the field as rejected whatever it holds, for a rule your app checks itself. |
 | `calendar-system` | `calendarSystem` | `"bs"` \| `"ad"` | `"bs"` | Calendar the user types in. |
 | `label` | `label` | string | `""` | Field label. |
+| - | `isDateDisabled` | function | - | Refuses single dates. See [Refusing single dates](#refusing-single-dates). |
+| - | `typedValue` | string, read-only | - | The date the text spells right now. See [Following what is typed](#following-what-is-typed). |
 
-**Events:** `change` → `NepaliDatePickerChangeDetail` when the typed date becomes valid;
-`invalid` → `NepaliDateFieldInvalidDetail` when rejected. The host also toggles a `.invalid` class.
+**Events:** `change` → `NepaliDatePickerChangeDetail` when the typed date becomes valid; `clear` (no
+detail) when a field that held a date is emptied; `invalid` → `NepaliDateFieldInvalidDetail` when
+rejected. The host also toggles a `.invalid` class.
 
 ```html
 <nepali-date-field label="Date of birth" value="2050-04-12"></nepali-date-field>
+<nepali-date-field label="Joined on" format="dd/mm/yyyy" supporting-text="As on your letter"></nepali-date-field>
 <script type="module">
   import '@nepali-date-picker/web-component';
   const f = document.querySelector('nepali-date-field');
@@ -311,10 +339,17 @@ the start (localized error). The end field's lower bound follows the chosen star
 | `start-label` | `startLabel` | string | localized "Start date" | Start field label. |
 | `end-label` | `endLabel` | string | localized "End date" | End field label. |
 | `disabled` | `disabled` | boolean | `false` | Read-only + dimmed. |
+| `readonly` | `readOnly` | boolean | `false` | Both dates can be read, focused and copied but not changed. |
+| `format` | `format` | string | `""` | Order and separator of both dates: `yyyy-mm-dd`, `yyyy/mm/dd`, `dd/mm/yyyy` or `dd-mm-yyyy`. Empty reads year, month, day. |
+| `supporting-text` | `supportingText` | string | `""` | A line under the two fields. |
+| `start-error` / `end-error` | `startError` / `endError` | boolean | `false` | Draw that side as rejected whatever it holds. |
 | `calendar-system` | `calendarSystem` | `"bs"` \| `"ad"` | `"bs"` | Calendar the user types in. |
+| - | `isDateDisabled` | function | - | Refuses single dates. See [Refusing single dates](#refusing-single-dates). |
+| - | `typedStart` / `typedEnd` | string, read-only | - | The dates the two texts spell right now. See [Following what is typed](#following-what-is-typed). |
 
-**Events:** `change` → `NepaliDateRangeChangeDetail` whenever a valid start or end changes;
-`invalid` → `NepaliDateFieldInvalidDetail` from whichever inner field rejected the input.
+**Events:** `change` → `NepaliDateRangeChangeDetail` whenever a valid start or end changes, with `null`
+for a side that was emptied; `invalid` → `NepaliDateFieldInvalidDetail` from whichever inner field
+rejected the input.
 
 ```html
 <nepali-date-range-field start="2081-05-10" end="2081-05-20" start-label="From" end-label="To"></nepali-date-range-field>
@@ -323,12 +358,14 @@ the start (localized error). The end field's lower bound follows the chosen star
 ### `<nepali-wheel-date-picker>` - spinner
 
 Three scroll-snapping columns (year / month / day). The day column resizes to the selected month.
-Scroll, click an item, or use `ArrowUp` / `ArrowDown` on a focused column.
+Spin a column and it picks the value it stops on, click an item, or use `ArrowUp` / `ArrowDown` on a
+focused column.
 
 | Attribute | Property | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `value` | `value` | string | `""` | Selected BS date. Empty starts the wheels on today without setting the property. |
 | `language` | `language` | `"en"` \| `"ne"` | `"en"` | Text + digit script. |
+| `min` / `max` | `min` / `max` | string | `""` | First and last date the wheels offer. Years, months and days beyond them are left out. |
 | `disabled` | `disabled` | boolean | `false` | Read-only + dimmed. |
 | `calendar-system` | `calendarSystem` | `"bs"` \| `"ad"` | `"bs"` | Calendar the wheels spin in. |
 | `show-calendar-toggle` | `showCalendarToggle` | boolean | `false` | Show the `B.S.` / `A.D.` switch above the wheels. |
@@ -336,7 +373,7 @@ Scroll, click an item, or use `ArrowUp` / `ArrowDown` on a focused column.
 **Events:** `change` → `NepaliDatePickerChangeDetail` whenever the selection changes.
 
 ```html
-<nepali-wheel-date-picker value="2081-05-24"></nepali-wheel-date-picker>
+<nepali-wheel-date-picker value="2081-05-24" min="2080-01-01" max="2085-12-30"></nepali-wheel-date-picker>
 ```
 
 ---
@@ -368,9 +405,11 @@ interface NepaliDateRangeChangeDetail {
 }
 ```
 
-Both text field elements also emit `invalid` → `CustomEvent<NepaliDateFieldInvalidDetail>`
-(`{ message: string }`, already localized); on `<nepali-date-range-field>` it arrives from whichever
-inner field rejected the input. `<nepali-date-picker-dialog>` also emits `cancel` (no detail).
+The docked picker and both text field elements also emit `invalid` →
+`CustomEvent<NepaliDateFieldInvalidDetail>` (`{ message: string }`, already localized); on
+`<nepali-date-range-field>` it arrives from whichever inner field rejected the input. The docked picker
+and `<nepali-date-field>` emit `clear` (no detail) when the user empties a field that held a date, by
+which time `value` is empty. `<nepali-date-picker-dialog>` also emits `cancel` (no detail).
 
 For typing a listener without spelling out the `CustomEvent` wrapper, the package exports
 `NepaliDatePickerChangeEvent`, `NepaliDateRangeChangeEvent`, and `NepaliDateFieldInvalidEvent`:
@@ -380,6 +419,40 @@ import type { NepaliDatePickerChangeEvent } from '@nepali-date-picker/web-compon
 
 picker.addEventListener('change', (event) => {
   console.log((event as NepaliDatePickerChangeEvent).detail.bsIso);
+});
+```
+
+## Refusing single dates
+
+`min` and `max` hold the ends. For days in between, set `isDateDisabled` to a function that returns
+`true` for the ones to refuse. It takes the same Bikram Sambat date whichever calendar is on screen,
+and works on every calendar and text field. It is a property only, since an attribute cannot hold a
+function. _(3.4.1)_
+
+```js
+import { getBsCalendar } from '@nepali-date-picker/core';
+
+const picker = document.querySelector('nepali-date-picker');
+picker.min = '2083-06-01';
+picker.isDateDisabled = ({ year, month, dayOfMonth }) =>
+  getBsCalendar(year, month, dayOfMonth).dayOfWeek === 7;   // no Saturdays
+```
+
+A refused day is dimmed, cannot be clicked, and is announced as unavailable. Typed into a field, it is
+rejected with a message. In a range it cannot be an end, though it can fall in the middle. The wheel
+takes `min` and `max` only.
+
+## Following what is typed
+
+`change` waits until the user leaves the field or presses `Enter`. To react to every keystroke, listen
+for the ordinary `input` event and read `typedValue`: the date the text spells at that moment, or an
+empty string while it is blank or not an accepted date. The range field has `typedStart` and `typedEnd`.
+_(3.4.1)_
+
+```js
+const field = document.querySelector('nepali-date-field');
+field.addEventListener('input', () => {
+  submit.disabled = field.typedValue === '';
 });
 ```
 
@@ -471,7 +544,8 @@ they lean towards `--ndp-text`, which keeps the numbers readable on the tinted b
 | `Home` / `End` | Jump to the start / end of the week |
 | `PageUp` / `PageDown` | Previous / next month |
 | `Enter` / `Space` | Select the focused day |
-| `ArrowUp` / `ArrowDown` | Move a focused wheel column |
+| `ArrowUp` / `ArrowDown` | Move a focused wheel column by one |
+| `PageUp` / `PageDown` | Spin a focused wheel column by a page |
 | `Escape` | Close the dialog / docked popover |
 
 ## Theming
@@ -606,9 +680,9 @@ Two things about React are easy to get wrong, so the shipped types encode both:
 
 - **`onChange` hands you a React synthetic event, not the `CustomEvent`.** The payload is at
   `event.nativeEvent.detail`; `event.detail` is `undefined`.
-- **`invalid` and `cancel` never reach a prop.** React forwards only the events in its own synthetic
-  set, so `onInvalid` and `onCancel` are absent from the shipped types rather than type-checking and
-  silently doing nothing. Subscribe through a ref instead:
+- **`invalid`, `clear` and `cancel` never reach a prop.** React forwards only the events in its own
+  synthetic set, so `onInvalid`, `onClear` and `onCancel` are absent from the shipped types rather than
+  type-checking and silently doing nothing. Subscribe through a ref instead:
 
 ```tsx
 const ref = useRef<NepaliDateField>(null);
@@ -1087,6 +1161,8 @@ import type {
   NepaliDatePickerChangeDetail,   // single-date change payload
   NepaliDateRangeChangeDetail,    // range change payload
   NepaliDateFieldInvalidDetail,   // invalid payload
+  NepaliDateFieldFormat,          // the four orders of the `format` attribute
+  NepaliDatePredicate,            // (date: CalendarDate) => boolean, for `isDateDisabled`
   NepaliDatePickerChangeEvent,    // the CustomEvent wrappers, for listener callbacks
   NepaliDateRangeChangeEvent,
   NepaliDateFieldInvalidEvent,

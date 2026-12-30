@@ -40,7 +40,7 @@ months' days. The value stays Bikram Sambat either way:
 ></nepali-date-picker>
 ```
 
-No bundler? Swap that import for the self-contained build (82 kB gzipped, all seven elements):
+No bundler? Swap that import for the self-contained build (83 kB gzipped, all eight elements):
 `<script type="module" src="https://cdn.jsdelivr.net/npm/@nepali-date-picker/web-component"></script>`.
 
 Works in any framework (custom elements are standard DOM). Full attribute / event / theming reference

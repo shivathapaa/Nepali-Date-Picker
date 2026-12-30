@@ -12,7 +12,8 @@ platform.
 
 - Real DOM (not a canvas), keyboard-navigable, screen-reader labelled (ARIA grid pattern).
 - English / Nepali text and Latin / Devanagari digits.
-- Selectable-range limits (`min` / `max`), theming through CSS custom properties.
+- Selectable-range limits (`min` / `max`) and single refused days (`isDateDisabled`), theming through
+  CSS custom properties.
 - Holidays, weekly off days and your own events marked on the grid, colour and dots kept apart.
 
 ## Install
@@ -35,7 +36,7 @@ To register only one element, import its subpath:
 `import '@nepali-date-picker/web-component/nepali-date-field';`. The shared conversion engine is most
 of the payload, so this saves a few kB gzipped rather than a lot.
 
-Without a bundler, load the self-contained build from a CDN (283 kB minified, 80 kB gzipped, all
+Without a bundler, load the self-contained build from a CDN (293 kB minified, 83 kB gzipped, all
 eight elements, nothing left to resolve):
 
 ```html
@@ -70,18 +71,36 @@ same day selected.
 | `value` | `string` | all single-date elements | Selected date. |
 | `start` / `end` | `string` | range elements | Selected range ends. |
 | `language` | `"en"` \| `"ne"` | all | Text language and digit script. |
-| `min` / `max` | `string` | all | Selectable bounds. |
-| `disabled` | `boolean` | all | Read-only, dimmed. |
+| `min` / `max` | `string` | all but `<nepali-calendar>` | Selectable bounds. |
+| `disabled` | `boolean` | all but `<nepali-calendar>` and the dialog | Read-only, dimmed. |
 | `show-english` | `boolean` | calendar elements | Show the Gregorian equivalent. |
 | `calendar-system` | `"bs"` \| `"ad"` | all | Calendar shown or typed in. Values stay Bikram Sambat. |
 | `show-calendar-toggle` | `boolean` | calendar elements, wheel | Show the `B.S.` / `A.D.` switch. |
 | `show-adjacent-month-days` | `boolean` | calendar elements | Fill the empty cells with the neighbouring months' days, drawn faded. Each is announced with its own month and a note that it moves the grid. |
 | `show-secondary-date` | `boolean` | calendar elements | Pair every day with the same day in the other calendar, drawn small in the corner of the cell, and name that calendar's months under the month header. Both dates are announced. |
+| `hide-today-button` | `boolean` | calendar elements | Leave out the Today shortcut. `<nepali-calendar>` has none until `show-today-button` asks for it. |
 | `events` | `string` | calendar elements | Days to mark, as JSON. See [Marking days](#marking-days). |
 | `weekly-off-days` | `string` | calendar elements | Weekdays the institution never opens, e.g. `7` or `7,1`. Sunday is 1. |
 | `open` | `boolean` | dialog | Whether the dialog is shown (or call `.show()` / `.close()`). |
 | `fullscreen` | `boolean` | dialog | Full-screen layout. |
-| `label` | `string` | docked, field | Field label. |
+| `heading`, `confirm-label`, `cancel-label` | `string` | dialog | Its texts, localized when left out. |
+| `label` | `string` | docked, field | Field label (`start-label` and `end-label` on the range field). |
+| `format` | `string` | text fields | Order and separator of the date: `yyyy-mm-dd`, `yyyy/mm/dd`, `dd/mm/yyyy` or `dd-mm-yyyy`. |
+| `placeholder` | `string` | docked, field | Text shown while the field is empty. |
+| `supporting-text` | `string` | text fields | A line under the field, which gives way to a rejection's message. |
+| `readonly` | `boolean` | text fields | The date can be read and copied but not changed. |
+| `error` | `boolean` | docked, field | Draw the field as rejected (`start-error` and `end-error` on the range field). |
+
+"Text fields" are `<nepali-date-field>`, `<nepali-date-range-field>` and the docked picker.
+
+Two things are properties only. `isDateDisabled` is a function that returns `true` for the days to
+refuse, on every calendar and text field, and `typedValue` (`typedStart` and `typedEnd` on the range
+field) is the date a text field spells at this moment, for an `input` listener:
+
+```js
+picker.isDateDisabled = ({ month, dayOfMonth }) => month === 1 && dayOfMonth === 1;
+field.addEventListener('input', () => console.log(field.typedValue)); // "" until it is a date
+```
 
 ### Events
 
@@ -90,8 +109,9 @@ All events bubble and cross the shadow boundary, so you can listen on the elemen
 | Event | Emitted by | Detail |
 | --- | --- | --- |
 | `change` | single-date elements | `NepaliDatePickerChangeDetail`: `bs`, `ad`, `bsIso`, `adIso`, `formatted` |
-| `change` | range elements | `NepaliDateRangeChangeDetail`: `start`, `end`, `startBsIso`, `endBsIso`, `startAdIso`, `endAdIso` |
-| `invalid` | the text field elements | `NepaliDateFieldInvalidDetail`: `message`, already localized |
+| `change` | range elements | `NepaliDateRangeChangeDetail`: `start`, `end`, `startBsIso`, `endBsIso`, `startAdIso`, `endAdIso`, `null` for a side with no date |
+| `clear` | docked, field | none, the user emptied a field that held a date |
+| `invalid` | text fields | `NepaliDateFieldInvalidDetail`: `message`, already localized |
 | `cancel` | `<nepali-date-picker-dialog>` | none, dismissed without confirming |
 
 ```js
@@ -199,7 +219,7 @@ named on it) and `event-select` (the entry behind a clicked line, `id` and `payl
 
 Arrow keys move by day / week (crossing months), `Home` / `End` jump to the week edges,
 `PageUp` / `PageDown` change month, `Enter` / `Space` select. Wheel columns respond to `ArrowUp` /
-`ArrowDown`.
+`ArrowDown`, and spin by a page with `PageUp` / `PageDown`.
 
 ### Theming
 
@@ -246,8 +266,8 @@ export function Picker() {
 ```
 
 React hands `onChange` a synthetic event, so the payload is at `event.nativeEvent.detail`, not
-`event.detail`. React also forwards only the events in its own synthetic set, so `invalid` and
-`cancel` never reach a prop; reach them with a ref and `addEventListener`. On React 18 and earlier
+`event.detail`. React also forwards only the events in its own synthetic set, so `invalid`, `clear`
+and `cancel` never reach a prop; reach them with a ref and `addEventListener`. On React 18 and earlier
 every prop is written as a string attribute, so set non-string properties through that same ref.
 
 In the Next.js App Router, add `'use client'` to the file that renders the elements.

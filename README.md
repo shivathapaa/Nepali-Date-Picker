@@ -402,7 +402,7 @@ npm install @nepali-date-picker/core            # engine only
 <nepali-date-picker value="2081-05-24" language="ne"></nepali-date-picker>
 ```
 
-With no bundler, swap that import for the self-contained build (82 kB gzipped, every element):
+With no bundler, swap that import for the self-contained build (83 kB gzipped, every element):
 `<script type="module" src="https://cdn.jsdelivr.net/npm/@nepali-date-picker/web-component"></script>`.
 
 The web component ships every variant (inline, dialog, docked, range, field, range-field, wheel). See
