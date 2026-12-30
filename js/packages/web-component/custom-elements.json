@@ -342,6 +342,17 @@
             },
             {
               "kind": "field",
+              "name": "showTodayButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Show a shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "attribute": "show-today-button"
+            },
+            {
+              "kind": "field",
               "name": "events",
               "privacy": "public",
               "type": {
@@ -451,6 +462,15 @@
               "description": "List the month's events under the grid, a span gathered into a single line.",
               "default": "false",
               "fieldName": "showMonthEvents"
+            },
+            {
+              "name": "show-today-button",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Show a shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "fieldName": "showTodayButton"
             },
             {
               "name": "events",
@@ -901,6 +921,17 @@
             },
             {
               "kind": "field",
+              "name": "hideTodayButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "attribute": "hide-today-button"
+            },
+            {
+              "kind": "field",
               "name": "heading",
               "privacy": "public",
               "type": {
@@ -909,6 +940,28 @@
               "description": "Dialog heading; defaults to a localized \"Select Nepali Date\".",
               "default": "''",
               "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "confirmLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the confirming action; defaults to a localized \"OK\".",
+              "default": "''",
+              "attribute": "confirm-label"
+            },
+            {
+              "kind": "field",
+              "name": "cancelLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the dismissing action; defaults to a localized \"Cancel\".",
+              "default": "''",
+              "attribute": "cancel-label"
             },
             {
               "kind": "field",
@@ -1066,6 +1119,15 @@
               "fieldName": "showSecondaryDate"
             },
             {
+              "name": "hide-today-button",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "fieldName": "hideTodayButton"
+            },
+            {
               "name": "heading",
               "type": {
                 "text": "string"
@@ -1073,6 +1135,24 @@
               "description": "Dialog heading; defaults to a localized \"Select Nepali Date\".",
               "default": "''",
               "fieldName": "heading"
+            },
+            {
+              "name": "confirm-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the confirming action; defaults to a localized \"OK\".",
+              "default": "''",
+              "fieldName": "confirmLabel"
+            },
+            {
+              "name": "cancel-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the dismissing action; defaults to a localized \"Cancel\".",
+              "default": "''",
+              "fieldName": "cancelLabel"
             },
             {
               "name": "events",
@@ -1291,6 +1371,17 @@
             },
             {
               "kind": "field",
+              "name": "hideTodayButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "attribute": "hide-today-button"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -1416,6 +1507,15 @@
               "description": "Pair every day in the popover with the same day in the other calendar, drawn small in the\ncorner of the cell, and name that calendar's months under the month header.",
               "default": "false",
               "fieldName": "showSecondaryDate"
+            },
+            {
+              "name": "hide-today-button",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "fieldName": "hideTodayButton"
             },
             {
               "name": "label",
@@ -1645,6 +1745,17 @@
             },
             {
               "kind": "field",
+              "name": "hideTodayButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "attribute": "hide-today-button"
+            },
+            {
+              "kind": "field",
               "name": "events",
               "privacy": "public",
               "type": {
@@ -1765,6 +1876,15 @@
               "description": "Pair every day with the same day in the other calendar, drawn small in the corner of the cell,\nand name that calendar's months under the month header. The Bikram Sambat grid then reads\n\"2\" over \"18\", the way `NepaliDatePickerWithEnglishDate` does in Compose.",
               "default": "false",
               "fieldName": "showSecondaryDate"
+            },
+            {
+              "name": "hide-today-button",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "fieldName": "hideTodayButton"
             },
             {
               "name": "events",
@@ -2286,6 +2406,17 @@
             },
             {
               "kind": "field",
+              "name": "hideTodayButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "attribute": "hide-today-button"
+            },
+            {
+              "kind": "field",
               "name": "events",
               "privacy": "public",
               "type": {
@@ -2410,6 +2541,15 @@
               "description": "Pair every day with the same day in the other calendar, drawn small in the corner of the cell,\nand name that calendar's months under the month header. Matches\n`NepaliDateRangePickerWithEnglishDate` in Compose.",
               "default": "false",
               "fieldName": "showSecondaryDate"
+            },
+            {
+              "name": "hide-today-button",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leave out the shortcut under the grid that brings today's month back.",
+              "default": "false",
+              "fieldName": "hideTodayButton"
             },
             {
               "name": "events",

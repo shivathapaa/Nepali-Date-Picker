@@ -51,7 +51,10 @@ export class NepaliDatePickerDialog extends LitElement {
     showCalendarToggle: { type: Boolean, attribute: 'show-calendar-toggle' },
     showAdjacentMonthDays: { type: Boolean, attribute: 'show-adjacent-month-days' },
     showSecondaryDate: { type: Boolean, attribute: 'show-secondary-date' },
+    hideTodayButton: { type: Boolean, attribute: 'hide-today-button' },
     heading: { type: String },
+    confirmLabel: { type: String, attribute: 'confirm-label' },
+    cancelLabel: { type: String, attribute: 'cancel-label' },
     events: { type: String },
     weeklyOffDays: { type: String, attribute: 'weekly-off-days' },
   };
@@ -89,8 +92,14 @@ export class NepaliDatePickerDialog extends LitElement {
    * date on a second line.
    */
   declare showSecondaryDate: boolean;
+  /** Leave out the shortcut under the grid that brings today's month back. */
+  declare hideTodayButton: boolean;
   /** Dialog heading; defaults to a localized "Select Nepali Date". */
   declare heading: string;
+  /** Text of the confirming action; defaults to a localized "OK". */
+  declare confirmLabel: string;
+  /** Text of the dismissing action; defaults to a localized "Cancel". */
+  declare cancelLabel: string;
   /**
    * The days to mark, as JSON: `[{"date":"2083-06-03","name":"Constitution Day",
    * "kind":"governmentPublic"}]`. A holiday colours its day; add `"indicate": true` for an event
@@ -121,7 +130,10 @@ export class NepaliDatePickerDialog extends LitElement {
     this.showCalendarToggle = false;
     this.showAdjacentMonthDays = false;
     this.showSecondaryDate = false;
+    this.hideTodayButton = false;
     this.heading = '';
+    this.confirmLabel = '';
+    this.cancelLabel = '';
     this.events = '';
     this.weeklyOffDays = '';
   }
@@ -224,16 +236,18 @@ export class NepaliDatePickerDialog extends LitElement {
           ${renderCalendar(this.cal, {
             language: this.language,
             disabled: false,
-            showFooter: true,
+            showToday: !this.hideTodayButton,
             showEnglish: this.showEnglish,
             showCalendarToggle: this.showCalendarToggle,
             showAdjacentDays: this.showAdjacentMonthDays,
             showSecondaryDate: this.showSecondaryDate,
           })}
           <div class="actions">
-            <button @click=${this.onCancel}>${this.language === 'ne' ? 'रद्द गर्नुहोस्' : 'Cancel'}</button>
+            <button @click=${this.onCancel}>
+              ${this.cancelLabel || (this.language === 'ne' ? 'रद्द गर्नुहोस्' : 'Cancel')}
+            </button>
             <button ?disabled=${!this.cal.selected} @click=${this.onConfirm}>
-              ${this.language === 'ne' ? 'भयो' : 'OK'}
+              ${this.confirmLabel || (this.language === 'ne' ? 'भयो' : 'OK')}
             </button>
           </div>
         </div>

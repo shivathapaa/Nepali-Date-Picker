@@ -48,6 +48,7 @@ export class NepaliDatePickerDocked extends LitElement {
     showCalendarToggle: { type: Boolean, attribute: 'show-calendar-toggle' },
     showAdjacentMonthDays: { type: Boolean, attribute: 'show-adjacent-month-days' },
     showSecondaryDate: { type: Boolean, attribute: 'show-secondary-date' },
+    hideTodayButton: { type: Boolean, attribute: 'hide-today-button' },
     label: { type: String },
     _open: { state: true },
     events: { type: String },
@@ -83,6 +84,8 @@ export class NepaliDatePickerDocked extends LitElement {
    * corner of the cell, and name that calendar's months under the month header.
    */
   declare showSecondaryDate: boolean;
+  /** Leave out the shortcut under the grid that brings today's month back. */
+  declare hideTodayButton: boolean;
   /** Optional field label. */
   declare label: string;
   declare private _open: boolean;
@@ -136,6 +139,7 @@ export class NepaliDatePickerDocked extends LitElement {
     this.showCalendarToggle = false;
     this.showAdjacentMonthDays = false;
     this.showSecondaryDate = false;
+    this.hideTodayButton = false;
     this.label = '';
     this._open = false;
     this.events = '';
@@ -270,7 +274,7 @@ export class NepaliDatePickerDocked extends LitElement {
                 ${renderCalendar(this.cal, {
                   language: this.language,
                   disabled: false,
-                  showFooter: true,
+                  showToday: !this.hideTodayButton,
                   showEnglish: this.showEnglish,
                   showCalendarToggle: this.showCalendarToggle,
                   showAdjacentDays: this.showAdjacentMonthDays,

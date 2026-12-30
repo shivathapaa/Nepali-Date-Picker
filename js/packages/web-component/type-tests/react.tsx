@@ -23,6 +23,7 @@ export function AllElements() {
         disabled={false}
         showEnglish
         showSecondaryDate
+        hideTodayButton
         isDateDisabled={(date) => date.dayOfMonth === 13}
         onChange={(event) => {
           const detail: NepaliDatePickerChangeDetail = event.nativeEvent.detail;
@@ -36,7 +37,8 @@ export function AllElements() {
           console.info(event.nativeEvent.detail.startBsIso, event.nativeEvent.detail.endBsIso);
         }}
       />
-      <nepali-date-picker-dialog open heading="Pick a date" fullscreen />
+      <nepali-calendar showTodayButton />
+      <nepali-date-picker-dialog open heading="Pick a date" confirmLabel="Book" cancelLabel="Not now" fullscreen />
       <nepali-date-picker-docked label="Joined on" />
       <nepali-date-field label="Date of birth" />
       <nepali-date-range-field startLabel="From" endLabel="To" />

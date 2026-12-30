@@ -61,6 +61,7 @@ export class NepaliCalendar extends LitElement {
     showSecondaryDate: { type: Boolean, attribute: 'show-secondary-date' },
     showDaySummary: { type: Boolean, attribute: 'show-day-summary' },
     showMonthEvents: { type: Boolean, attribute: 'show-month-events' },
+    showTodayButton: { type: Boolean, attribute: 'show-today-button' },
     events: { type: String },
     weeklyOffDays: { type: String, attribute: 'weekly-off-days' },
   };
@@ -84,6 +85,8 @@ export class NepaliCalendar extends LitElement {
   declare showDaySummary: boolean;
   /** List the month's events under the grid, a span gathered into a single line. */
   declare showMonthEvents: boolean;
+  /** Show a shortcut under the grid that brings today's month back. */
+  declare showTodayButton: boolean;
   /**
    * The days to mark, as JSON: `[{"date":"2083-06-03","name":"Constitution Day",
    * "kind":"governmentPublic","id":"constitution-day","payload":"{\\"imageUrl\\":\\"…\\"}"}]`.
@@ -179,6 +182,7 @@ export class NepaliCalendar extends LitElement {
     this.showSecondaryDate = true;
     this.showDaySummary = false;
     this.showMonthEvents = false;
+    this.showTodayButton = false;
     this.events = '';
     this.weeklyOffDays = '';
     this.cal.onSelect = () => this.commit();
@@ -245,7 +249,7 @@ export class NepaliCalendar extends LitElement {
         ${renderCalendar(this.cal, {
           language: this.language,
           disabled: false,
-          showFooter: false,
+          showToday: this.showTodayButton,
           showEnglish: false,
           showCalendarToggle: this.showCalendarToggle,
           showAdjacentDays: this.showAdjacentMonthDays,

@@ -33,8 +33,8 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
 export interface CalendarViewOptions {
   language: NepaliLanguage;
   disabled: boolean;
-  /** Show the Today shortcut and (when enabled) the English-date line. */
-  showFooter?: boolean;
+  /** Show the shortcut that brings today's month back, under the grid. */
+  showToday?: boolean;
   /** Show the Gregorian equivalent of the current selection under the grid. */
   showEnglish?: boolean;
   /** Show the `B.S.` / `A.D.` switch above the month header. */
@@ -304,13 +304,15 @@ export function renderCalendar(c: CalendarController, opts: CalendarViewOptions)
       </div>
       ${rows}
     </div>
-    ${opts.showFooter
+    ${opts.showToday || opts.showEnglish
       ? html`
           <div class="footer">
             <span class="english">${english ?? ''}</span>
-            <button class="link" ?disabled=${disabled} @click=${() => c.goToToday()}>
-              ${language === 'ne' ? 'आज' : 'Today'}
-            </button>
+            ${opts.showToday
+              ? html`<button class="link" ?disabled=${disabled} @click=${() => c.goToToday()}>
+                  ${language === 'ne' ? 'आज' : 'Today'}
+                </button>`
+              : nothing}
           </div>
         `
       : nothing}

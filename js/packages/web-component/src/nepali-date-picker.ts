@@ -55,6 +55,7 @@ export class NepaliDatePicker extends LitElement {
     showCalendarToggle: { type: Boolean, attribute: 'show-calendar-toggle' },
     showAdjacentMonthDays: { type: Boolean, attribute: 'show-adjacent-month-days' },
     showSecondaryDate: { type: Boolean, attribute: 'show-secondary-date' },
+    hideTodayButton: { type: Boolean, attribute: 'hide-today-button' },
     events: { type: String },
     weeklyOffDays: { type: String, attribute: 'weekly-off-days' },
   };
@@ -94,6 +95,8 @@ export class NepaliDatePicker extends LitElement {
    * "2" over "18", the way `NepaliDatePickerWithEnglishDate` does in Compose.
    */
   declare showSecondaryDate: boolean;
+  /** Leave out the shortcut under the grid that brings today's month back. */
+  declare hideTodayButton: boolean;
   /**
    * The days to mark, as JSON: `[{"date":"2083-06-03","name":"Constitution Day",
    * "kind":"governmentPublic"}]`. A holiday colours its day; add `"indicate": true` for an event
@@ -138,6 +141,7 @@ export class NepaliDatePicker extends LitElement {
     this.showCalendarToggle = false;
     this.showAdjacentMonthDays = false;
     this.showSecondaryDate = false;
+    this.hideTodayButton = false;
     this.events = '';
     this.weeklyOffDays = '';
     this.cal.onSelect = () => this.commit();
@@ -183,7 +187,7 @@ export class NepaliDatePicker extends LitElement {
         ${renderCalendar(this.cal, {
           language: this.language,
           disabled: this.disabled,
-          showFooter: true,
+          showToday: !this.hideTodayButton,
           showEnglish: this.showEnglish,
           showCalendarToggle: this.showCalendarToggle,
           showAdjacentDays: this.showAdjacentMonthDays,
