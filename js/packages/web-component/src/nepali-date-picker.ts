@@ -8,7 +8,13 @@
 import { LitElement, css, html } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { convertBsToAd, formatBsDate } from '@nepali-date-picker/core';
-import type { CalendarDate, CalendarSystem, NepaliDatePickerChangeDetail, NepaliLanguage } from './types.js';
+import type {
+  CalendarDate,
+  CalendarSystem,
+  NepaliDatePickerChangeDetail,
+  NepaliDatePredicate,
+  NepaliLanguage,
+} from './types.js';
 import { parseEvents, parseIso, parseWeeklyOffDays, toIso } from './utils.js';
 import { CalendarController } from './internal/calendar-controller.js';
 import { weekdayOf } from './internal/calendar-model.js';
@@ -42,6 +48,7 @@ export class NepaliDatePicker extends LitElement {
     language: { type: String },
     min: { type: String },
     max: { type: String },
+    isDateDisabled: { attribute: false },
     disabled: { type: Boolean, reflect: true },
     showEnglish: { type: Boolean, attribute: 'show-english' },
     calendarSystem: { type: String, attribute: 'calendar-system' },
@@ -60,6 +67,11 @@ export class NepaliDatePicker extends LitElement {
   declare min: string;
   /** Latest selectable Bikram Sambat date as `YYYY-MM-DD`, or empty for no upper bound. */
   declare max: string;
+  /**
+   * Refuses the days it returns `true` for, on top of `min` and `max`. It is given each day as a
+   * Bikram Sambat date whichever calendar is on screen. Set it from JavaScript; it has no attribute.
+   */
+  declare isDateDisabled?: NepaliDatePredicate;
   /** When set, the picker is read-only and dims itself. */
   declare disabled: boolean;
   /** Show the Gregorian equivalent of the selected date under the calendar. */
@@ -135,8 +147,13 @@ export class NepaliDatePicker extends LitElement {
     if (changed.has('events') || changed.has('weeklyOffDays')) {
       this.cal.setCalendarEvents(parseWeeklyOffDays(this.weeklyOffDays), parseEvents(this.events));
     }
-    if (changed.has('min') || changed.has('max')) {
-      this.cal.configure({ mode: 'single', min: parseIso(this.min), max: parseIso(this.max) });
+    if (changed.has('min') || changed.has('max') || changed.has('isDateDisabled')) {
+      this.cal.configure({
+        mode: 'single',
+        min: parseIso(this.min),
+        max: parseIso(this.max),
+        isDateDisabled: this.isDateDisabled,
+      });
     }
     // Applied before the value so the grid lands on the selection in the right calendar.
     if (changed.has('calendarSystem')) {

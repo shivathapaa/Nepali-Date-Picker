@@ -37,6 +37,7 @@ export type {
   NepaliDateFieldInvalidEvent,
   NepaliDatePickerChangeDetail,
   NepaliDatePickerChangeEvent,
+  NepaliDatePredicate,
   NepaliDateRangeChangeDetail,
   NepaliDateRangeChangeEvent,
 } from './types.js';

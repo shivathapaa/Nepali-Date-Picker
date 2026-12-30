@@ -8,7 +8,13 @@
 import { LitElement, css, html } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { convertBsToAd } from '@nepali-date-picker/core';
-import type { CalendarDate, CalendarSystem, NepaliDateRangeChangeDetail, NepaliLanguage } from './types.js';
+import type {
+  CalendarDate,
+  CalendarSystem,
+  NepaliDatePredicate,
+  NepaliDateRangeChangeDetail,
+  NepaliLanguage,
+} from './types.js';
 import { parseIso, toIso } from './utils.js';
 import { compare } from './internal/calendar-model.js';
 import { tokens } from './internal/styles.js';
@@ -42,6 +48,7 @@ export class NepaliDateRangeField extends LitElement {
     language: { type: String },
     min: { type: String },
     max: { type: String },
+    isDateDisabled: { attribute: false },
     disabled: { type: Boolean, reflect: true },
     startLabel: { type: String, attribute: 'start-label' },
     endLabel: { type: String, attribute: 'end-label' },
@@ -54,6 +61,12 @@ export class NepaliDateRangeField extends LitElement {
   declare language: NepaliLanguage;
   declare min: string;
   declare max: string;
+  /**
+   * Refuses the days it returns `true` for as either end, on top of `min` and `max`. It is given each
+   * day as a Bikram Sambat date whichever calendar is typed in. Set it from JavaScript; it has no
+   * attribute.
+   */
+  declare isDateDisabled?: NepaliDatePredicate;
   declare disabled: boolean;
   declare startLabel: string;
   declare endLabel: string;
@@ -150,6 +163,7 @@ export class NepaliDateRangeField extends LitElement {
           .value=${this.start}
           min=${this.min}
           max=${this.max}
+          .isDateDisabled=${this.isDateDisabled}
           ?disabled=${this.disabled}
           calendar-system=${this.calendarSystem}
           @change=${this.onStart}
@@ -161,6 +175,7 @@ export class NepaliDateRangeField extends LitElement {
           .value=${this.end}
           min=${this.start || this.min}
           max=${this.max}
+          .isDateDisabled=${this.isDateDisabled}
           ?disabled=${this.disabled}
           calendar-system=${this.calendarSystem}
           @change=${this.onEnd}

@@ -177,6 +177,14 @@
         },
         {
           "kind": "js",
+          "name": "NepaliDatePredicate",
+          "declaration": {
+            "name": "NepaliDatePredicate",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "NepaliDateRangeChangeDetail",
           "declaration": {
             "name": "NepaliDateRangeChangeDetail",
@@ -571,6 +579,15 @@
             },
             {
               "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDatePredicate | undefined"
+              },
+              "description": "Refuses the days it returns `true` for, on top of `min` and `max`. It is given each day as a\nBikram Sambat date whichever calendar is typed in. Set it from JavaScript; it has no attribute."
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -807,6 +824,15 @@
               },
               "default": "''",
               "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDatePredicate | undefined"
+              },
+              "description": "Refuses the days it returns `true` for, on top of `min` and `max`. It is given each day as a\nBikram Sambat date whichever calendar is on screen. Set it from JavaScript; it has no attribute."
             },
             {
               "kind": "field",
@@ -1191,6 +1217,15 @@
             },
             {
               "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDatePredicate | undefined"
+              },
+              "description": "Refuses the days it returns `true` for, on top of `min` and `max`, typed or clicked. It is given\neach day as a Bikram Sambat date whichever calendar is on screen. Set it from JavaScript; it has\nno attribute."
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -1531,6 +1566,15 @@
               "description": "Latest selectable Bikram Sambat date as `YYYY-MM-DD`, or empty for no upper bound.",
               "default": "''",
               "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDatePredicate | undefined"
+              },
+              "description": "Refuses the days it returns `true` for, on top of `min` and `max`. It is given each day as a\nBikram Sambat date whichever calendar is on screen. Set it from JavaScript; it has no attribute."
             },
             {
               "kind": "field",
@@ -1891,6 +1935,15 @@
             },
             {
               "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDatePredicate | undefined"
+              },
+              "description": "Refuses the days it returns `true` for as either end, on top of `min` and `max`. It is given each\nday as a Bikram Sambat date whichever calendar is typed in. Set it from JavaScript; it has no\nattribute."
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -2156,6 +2209,15 @@
               },
               "default": "''",
               "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "NepaliDatePredicate | undefined"
+              },
+              "description": "Refuses the days it returns `true` for, on top of `min` and `max`. A refused day can still fall\ninside a range; it cannot start or end one. It is given each day as a Bikram Sambat date\nwhichever calendar is on screen. Set it from JavaScript; it has no attribute."
             },
             {
               "kind": "field",

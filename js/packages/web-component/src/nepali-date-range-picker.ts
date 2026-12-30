@@ -8,7 +8,13 @@
 import { LitElement, css, html } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { convertBsToAd } from '@nepali-date-picker/core';
-import type { CalendarDate, CalendarSystem, NepaliDateRangeChangeDetail, NepaliLanguage } from './types.js';
+import type {
+  CalendarDate,
+  CalendarSystem,
+  NepaliDatePredicate,
+  NepaliDateRangeChangeDetail,
+  NepaliLanguage,
+} from './types.js';
 import { parseEvents, parseIso, parseWeeklyOffDays, toIso } from './utils.js';
 import { CalendarController } from './internal/calendar-controller.js';
 import { renderCalendar } from './internal/calendar-view.js';
@@ -39,6 +45,7 @@ export class NepaliDateRangePicker extends LitElement {
     language: { type: String },
     min: { type: String },
     max: { type: String },
+    isDateDisabled: { attribute: false },
     disabled: { type: Boolean, reflect: true },
     showEnglish: { type: Boolean, attribute: 'show-english' },
     calendarSystem: { type: String, attribute: 'calendar-system' },
@@ -56,6 +63,12 @@ export class NepaliDateRangePicker extends LitElement {
   declare language: NepaliLanguage;
   declare min: string;
   declare max: string;
+  /**
+   * Refuses the days it returns `true` for, on top of `min` and `max`. A refused day can still fall
+   * inside a range; it cannot start or end one. It is given each day as a Bikram Sambat date
+   * whichever calendar is on screen. Set it from JavaScript; it has no attribute.
+   */
+  declare isDateDisabled?: NepaliDatePredicate;
   declare disabled: boolean;
   declare showEnglish: boolean;
   /**
@@ -130,8 +143,13 @@ export class NepaliDateRangePicker extends LitElement {
     if (changed.has('events') || changed.has('weeklyOffDays')) {
       this.cal.setCalendarEvents(parseWeeklyOffDays(this.weeklyOffDays), parseEvents(this.events));
     }
-    if (changed.has('min') || changed.has('max')) {
-      this.cal.configure({ mode: 'range', min: parseIso(this.min), max: parseIso(this.max) });
+    if (changed.has('min') || changed.has('max') || changed.has('isDateDisabled')) {
+      this.cal.configure({
+        mode: 'range',
+        min: parseIso(this.min),
+        max: parseIso(this.max),
+        isDateDisabled: this.isDateDisabled,
+      });
     }
     // Applied before the range so the grid lands on the start in the right calendar.
     if (changed.has('calendarSystem')) {

@@ -18,6 +18,7 @@ import type {
   CalendarSystem,
   NepaliDateFieldInvalidDetail,
   NepaliDatePickerChangeDetail,
+  NepaliDatePredicate,
   NepaliLanguage,
 } from './types.js';
 import { parseIso, toIso } from './utils.js';
@@ -53,6 +54,7 @@ export class NepaliDateField extends LitElement {
     language: { type: String },
     min: { type: String },
     max: { type: String },
+    isDateDisabled: { attribute: false },
     disabled: { type: Boolean, reflect: true },
     label: { type: String },
     calendarSystem: { type: String, attribute: 'calendar-system' },
@@ -63,6 +65,11 @@ export class NepaliDateField extends LitElement {
   declare language: NepaliLanguage;
   declare min: string;
   declare max: string;
+  /**
+   * Refuses the days it returns `true` for, on top of `min` and `max`. It is given each day as a
+   * Bikram Sambat date whichever calendar is typed in. Set it from JavaScript; it has no attribute.
+   */
+  declare isDateDisabled?: NepaliDatePredicate;
   declare disabled: boolean;
   declare label: string;
   /**
@@ -172,7 +179,7 @@ export class NepaliDateField extends LitElement {
     if (day < 1 || day > daysInMonth) return { date: null, error: this.t('day') };
     const canonical = toCanonical(system, { year, month, dayOfMonth: day });
     if (!canonical) return { date: null, error: this.t('range') };
-    if (!isSelectable(canonical, parseIso(this.min), parseIso(this.max))) {
+    if (!isSelectable(canonical, parseIso(this.min), parseIso(this.max), this.isDateDisabled)) {
       return { date: null, error: this.t('notAllowed') };
     }
     return { date: canonical, error: '' };

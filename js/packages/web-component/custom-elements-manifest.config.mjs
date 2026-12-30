@@ -11,9 +11,9 @@
  * element contract, and `custom-elements.json` is the input to the generated React types, so the
  * noise has to be removed before it reaches a published type.
  *
- * The surviving rule is deliberately strict: a field is public API only when it is backed by an
- * observed attribute, which is exactly what a `static properties` entry without `state: true`
- * produces.
+ * The surviving rule is deliberately strict: a field is public API when it is backed by an observed
+ * attribute, or when it carries documentation of its own, which is how a property without an
+ * attribute (`isDateDisabled`) and a read-only one (`typedValue`) are told apart from the noise.
  */
 function publicContractOnly() {
   const isInternal = (name) => typeof name === 'string' && name.startsWith('_');
@@ -32,7 +32,7 @@ function publicContractOnly() {
           declaration.members = (declaration.members ?? []).filter((member) => {
             if (member.privacy === 'private' || member.privacy === 'protected') return false;
             if (isInternal(member.name)) return false;
-            return member.kind === 'method' || Boolean(member.attribute);
+            return member.kind === 'method' || Boolean(member.attribute) || Boolean(member.description);
           });
         }
       }

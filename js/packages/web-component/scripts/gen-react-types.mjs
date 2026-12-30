@@ -23,8 +23,8 @@ const distDir = join(packageRoot, 'dist');
 // that type-checks and silently does nothing.
 const reactDeliveredEvents = new Set(['change', 'input', 'click', 'focus', 'blur']);
 
-// Types that come from the DOM lib rather than the package's own type module.
-const builtinTypes = new Set(['string', 'number', 'boolean']);
+// The package's own types named in a property's type, such as both halves of `Format | ''`.
+const packageTypes = (text) => text.match(/\b[A-Z]\w*/g) ?? [];
 
 if (!existsSync(manifestPath)) {
   console.error('custom-elements.json is missing. Run `npm run analyze` first.');
@@ -55,9 +55,8 @@ const propertyTypes = new Set();
 const detailTypes = new Set();
 for (const element of elements) {
   for (const member of element.members ?? []) {
-    if (member.kind === 'field' && member.type?.text && !builtinTypes.has(member.type.text)) {
-      propertyTypes.add(member.type.text);
-    }
+    if (member.kind !== 'field' || member.readonly) continue;
+    for (const name of packageTypes(member.type?.text ?? '')) propertyTypes.add(name);
   }
   for (const event of element.events ?? []) {
     if (!reactDeliveredEvents.has(event.name)) continue;
@@ -69,7 +68,7 @@ for (const element of elements) {
 const propsName = (element) => `${element.name}Props`;
 
 function renderElement(element) {
-  const fields = (element.members ?? []).filter((member) => member.kind === 'field');
+  const fields = (element.members ?? []).filter((member) => member.kind === 'field' && !member.readonly);
   const delivered = (element.events ?? []).filter((event) => reactDeliveredEvents.has(event.name));
   const undelivered = (element.events ?? []).filter((event) => !reactDeliveredEvents.has(event.name));
 

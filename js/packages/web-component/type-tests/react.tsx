@@ -23,6 +23,7 @@ export function AllElements() {
         disabled={false}
         showEnglish
         showSecondaryDate
+        isDateDisabled={(date) => date.dayOfMonth === 13}
         onChange={(event) => {
           const detail: NepaliDatePickerChangeDetail = event.nativeEvent.detail;
           console.info(detail.bsIso, detail.adIso, detail.bs.year);
@@ -51,6 +52,8 @@ export function TypeErrors() {
       <nepali-date-picker language="fr" />
       {/* @ts-expect-error `showEnglish` is a boolean property, not a string. */}
       <nepali-date-picker showEnglish="yes" />
+      {/* @ts-expect-error the wheel cannot refuse single dates. */}
+      <nepali-wheel-date-picker isDateDisabled={() => true} />
       {/* @ts-expect-error `_error` is internal state, never part of the element contract. */}
       <nepali-date-field _error="boom" />
       <nepali-date-picker

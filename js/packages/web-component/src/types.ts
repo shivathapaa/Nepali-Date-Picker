@@ -69,6 +69,9 @@ export type NepaliLanguage = 'en' | 'ne';
  */
 export type CalendarSystem = 'bs' | 'ad';
 
+/** Answers a yes-or-no question about one day, given as a Bikram Sambat date. */
+export type NepaliDatePredicate = (date: CalendarDate) => boolean;
+
 /**
  * Payload of the `change` event dispatched when the user picks a date.
  *

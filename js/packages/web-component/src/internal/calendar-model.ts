@@ -22,7 +22,7 @@ import {
   isAdDateConvertible,
   localizeDigits,
 } from '@nepali-date-picker/core';
-import type { CalendarDate, CalendarSystem, NepaliLanguage } from '../types.js';
+import type { CalendarDate, CalendarSystem, NepaliDatePredicate, NepaliLanguage } from '../types.js';
 import { digitScript } from '../utils.js';
 
 /** Inclusive supported Bikram Sambat year range, resolved once from the engine. */
@@ -154,12 +154,20 @@ export function compare(a: CalendarDate, b: CalendarDate): number {
   return compareBsDates(a.year, a.month, a.dayOfMonth, b.year, b.month, b.dayOfMonth);
 }
 
-/** Whether a Bikram Sambat date is within the supported range and any `min` / `max` bounds. */
-export function isSelectable(date: CalendarDate, min: CalendarDate | null, max: CalendarDate | null): boolean {
+/**
+ * Whether a Bikram Sambat date is within the supported range and any `min` / `max` bounds, and not
+ * one [isDisabled] refuses. The predicate only sees dates that pass the rest.
+ */
+export function isSelectable(
+  date: CalendarDate,
+  min: CalendarDate | null,
+  max: CalendarDate | null,
+  isDisabled?: NepaliDatePredicate,
+): boolean {
   if (date.year < YEAR_RANGE.first || date.year > YEAR_RANGE.last) return false;
   if (min && compare(date, min) < 0) return false;
   if (max && compare(date, max) > 0) return false;
-  return true;
+  return !isDisabled?.(date);
 }
 
 /** Whether a date falls strictly inside a `[start, end]` selection (for range shading). */

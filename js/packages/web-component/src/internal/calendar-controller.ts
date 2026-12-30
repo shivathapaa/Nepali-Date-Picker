@@ -7,7 +7,7 @@
 
 import type { LitElement, ReactiveController } from 'lit';
 import { addDaysToBsDate, getTodayBs } from '@nepali-date-picker/core';
-import type { CalendarDate, CalendarSystem, NepaliEventInput } from '../types.js';
+import type { CalendarDate, CalendarSystem, NepaliDatePredicate, NepaliEventInput } from '../types.js';
 import { eventKindOf, kindPriority, parseIso, toIso } from '../utils.js';
 import { fadeInRerenderedRegion } from './motion.js';
 import {
@@ -53,6 +53,7 @@ export class CalendarController implements ReactiveController {
   private mode: CalendarMode = 'single';
   private min: CalendarDate | null = null;
   private max: CalendarDate | null = null;
+  private isDateDisabled: NepaliDatePredicate | undefined;
   private pendingFocus = false;
   private pendingSwitchAnimation = false;
   private canonicalCache: { key: string; dates: (CalendarDate | null)[] } | null = null;
@@ -68,10 +69,17 @@ export class CalendarController implements ReactiveController {
     this.focus = { year: today.year, month: today.month, dayOfMonth: today.dayOfMonth };
   }
 
-  configure(options: { mode?: CalendarMode; min?: CalendarDate | null; max?: CalendarDate | null }): void {
-    if (options.mode) this.mode = options.mode;
-    if (options.min !== undefined) this.min = options.min;
-    if (options.max !== undefined) this.max = options.max;
+  /** Set how many days a pick chooses and which days can be picked. */
+  configure(options: {
+    mode: CalendarMode;
+    min: CalendarDate | null;
+    max: CalendarDate | null;
+    isDateDisabled: NepaliDatePredicate | undefined;
+  }): void {
+    this.mode = options.mode;
+    this.min = options.min;
+    this.max = options.max;
+    this.isDateDisabled = options.isDateDisabled;
   }
 
   /**
@@ -178,7 +186,7 @@ export class CalendarController implements ReactiveController {
   /** Whether a displayed cell can be picked. */
   isSelectable(date: CalendarDate): boolean {
     const canonical = this.canonicalOf(date);
-    return canonical != null && isSelectable(canonical, this.min, this.max);
+    return canonical != null && isSelectable(canonical, this.min, this.max, this.isDateDisabled);
   }
 
   isSelected(date: CalendarDate): boolean {
@@ -273,7 +281,7 @@ export class CalendarController implements ReactiveController {
   /** Pick a displayed day. In single mode it replaces the value; in range mode it sets start, then end. */
   pick(date: CalendarDate): void {
     const canonical = this.canonicalOf(date);
-    if (!canonical || !isSelectable(canonical, this.min, this.max)) return;
+    if (!canonical || !isSelectable(canonical, this.min, this.max, this.isDateDisabled)) return;
     this.focus = date;
     if (this.mode === 'single') {
       this.selected = canonical;
