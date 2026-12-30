@@ -11,7 +11,7 @@ sample/
 ├── iosApp/        SwiftUI host that renders the shared showcase through Compose Multiplatform
 ├── iosSwiftApp/   Native SwiftUI app that consumes the iOS XCFramework bridge
 ├── jsApp/         Vite showcase for the npm web packages (deployed to Pages under /demo)
-└── flutterApp/    Flutter showcase for the nepali_date_picker_kmp plugin (Android and iOS)
+└── flutterApp/    Flutter showcase for the nepali_date_picker_kmp plugin (Android, iOS and web)
 ```
 
 ## What each sample consumes
@@ -57,7 +57,7 @@ dependencies and can take several minutes; later runs are fast.
 | iOS, Compose UI | Open `sample/iosApp/iosApp.xcodeproj` in Xcode and run |
 | iOS, Swift consumer | `./gradlew :nepali-date-picker:ui:assembleNepali-date-pickerReleaseXCFramework`, then open `sample/iosSwiftApp/iosSwiftApp.xcodeproj` and run |
 | Web components (npm) | `cd js && npm install && npm run build`, then `cd sample/jsApp && npm install && npm run dev` |
-| Flutter | `./gradlew publishToMavenLocal`, then `cd sample/flutterApp && flutter run` (iOS first needs `flutter/nepali_date_picker_kmp/tool/stage_ios_framework.sh`) |
+| Flutter | `./gradlew publishToMavenLocal`, then `cd sample/flutterApp && flutter run` (iOS first needs `flutter/nepali_date_picker_kmp/tool/stage_ios_framework.sh`; in a browser, `flutter run -d chrome` needs neither step) |
 
 ### Prerequisites
 
@@ -65,7 +65,7 @@ dependencies and can take several minutes; later runs are fast.
 - **Android Studio** or the Android SDK for `androidApp` (`minSdk` 24, `compileSdk` 37.1).
 - **Xcode** on macOS for `iosApp` and `iosSwiftApp`.
 - **Node.js 20.19+ or 22.12+** for `jsApp`.
-- **Flutter 3.47 or newer** for `flutterApp` (Android and iOS only; the plugin bridges the compiled binaries, so web and desktop have no path to them).
+- **Flutter 3.47 or newer** for `flutterApp`, which runs on Android, iOS and the web. The plugin has no desktop support.
 
 ## Which one should I run?
 
