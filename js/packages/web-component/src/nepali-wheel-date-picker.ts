@@ -18,7 +18,7 @@ import {
 import type { CalendarDate, CalendarSystem, NepaliDatePickerChangeDetail, NepaliLanguage } from './types.js';
 import { parseIso, toIso } from './utils.js';
 import { buildChangeDetail } from './nepali-date-picker.js';
-import { YEAR_RANGE, compare, fromCanonical, toCanonical } from './internal/calendar-model.js';
+import { AD_YEAR_RANGE, YEAR_RANGE, compare, fromCanonical, toCanonical } from './internal/calendar-model.js';
 import { calendarStyles, tokens } from './internal/styles.js';
 
 type WheelPart = 'year' | 'month' | 'day';
@@ -40,6 +40,8 @@ const LAST_DATE: CalendarDate = {
   month: 12,
   dayOfMonth: getTotalDaysInBsMonth(YEAR_RANGE.last, 12),
 };
+/** The last Gregorian day that converts back. The last Bikram Sambat year runs a few months past it. */
+const LAST_AD_DATE: CalendarDate = { year: AD_YEAR_RANGE.last, month: 12, dayOfMonth: 31 };
 
 /** How long a column has to hold still before the value in its centre counts as chosen. */
 const SETTLE_MS = 120;
@@ -99,6 +101,8 @@ export class NepaliWheelDatePicker extends LitElement {
   declare private _month: number;
   declare private _day: number;
 
+  /** Calendar the three numbers above are in, which trails `calendarSystem` until they move over. */
+  private positionSystem: CalendarSystem = 'bs';
   /** Columns on the move, with the timer that notices one has stopped. */
   private readonly moving = new Map<WheelPart, ReturnType<typeof setTimeout>>();
   /** Whether a finger rests on the wheels, which holds a column where it is without settling it. */
@@ -240,7 +244,7 @@ export class NepaliWheelDatePicker extends LitElement {
 
   /** The wheels' current position read as a Bikram Sambat date, or `null` when it has none. */
   private canonicalPosition(): CalendarDate | null {
-    return toCanonical(this.system(), this.position());
+    return toCanonical(this.positionSystem, this.position());
   }
 
   private position(): CalendarDate {
@@ -261,11 +265,11 @@ export class NepaliWheelDatePicker extends LitElement {
     const first = min && compare(min, FIRST_DATE) > 0 ? min : FIRST_DATE;
     const last = max && compare(max, LAST_DATE) < 0 ? max : LAST_DATE;
     const system = this.system();
-    const displayedFirst = fromCanonical(system, first) ?? first;
-    return {
-      first: displayedFirst,
-      last: compare(last, first) < 0 ? displayedFirst : (fromCanonical(system, last) ?? last),
+    const displayed = (date: CalendarDate): CalendarDate => {
+      const day = fromCanonical(system, date) ?? date;
+      return system === 'ad' && order(day, LAST_AD_DATE) > 0 ? LAST_AD_DATE : day;
     };
+    return { first: displayed(first), last: displayed(compare(last, first) < 0 ? first : last) };
   }
 
   private daysInSelectedMonth(): number {
@@ -287,6 +291,7 @@ export class NepaliWheelDatePicker extends LitElement {
     this._year = date.year;
     this._month = date.month;
     this._day = date.dayOfMonth;
+    this.positionSystem = this.system();
   }
 
   private syncWheelsToValue(): void {

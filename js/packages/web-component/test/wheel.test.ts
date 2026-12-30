@@ -6,6 +6,7 @@
  */
 
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import { getAdMonthName, getTodayAd } from '@nepali-date-picker/core';
 import '../src/index.js';
 import type { NepaliWheelDatePicker } from '../src/index.js';
 import type { NepaliDatePickerChangeDetail } from '../src/types.js';
@@ -101,6 +102,44 @@ describe('the Gregorian wheel', () => {
     expect(selected(wheel)).toEqual(['1913', 'April', '13']);
     expect(options(wheel, 'month')[0]).toBe('April');
     expect(options(wheel, 'day')[0]).toBe('13');
+  });
+
+  it('starts on today, and keeps its day when the calendar is changed from outside', async () => {
+    const today = getTodayAd();
+    const written = [String(today.year), getAdMonthName(today.month, 'full', 'en'), String(today.dayOfMonth)];
+    expect(selected(await mount({ calendarSystem: 'ad' }))).toEqual(written);
+
+    const wheel = await mount();
+    wheel.calendarSystem = 'ad';
+    await wheel.updateComplete;
+    expect(selected(wheel)).toEqual(written);
+
+    // 2081-05-24 is 2024-09-09.
+    const holding = await mount({ value: '2081-05-24' });
+    holding.calendarSystem = 'ad';
+    await holding.updateComplete;
+    expect(selected(holding)).toEqual(['2024', 'September', '9']);
+    holding.calendarSystem = 'bs';
+    await holding.updateComplete;
+    expect(selected(holding)).toEqual(['2081', 'Bhadra', '24']);
+  });
+
+  it('ends in 2043, the last Gregorian year that converts back, although 2100 runs past it', async () => {
+    // 2100-12-01 is in March 2044.
+    const wheel = await mount({ calendarSystem: 'ad', value: '2100-12-01' });
+    expect(options(wheel, 'year').at(-1)).toBe('2043');
+    expect(selected(wheel)).toEqual(['2043', 'December', '31']);
+
+    const reported: string[] = [];
+    wheel.addEventListener('change', (e) => reported.push((e as CustomEvent<NepaliDatePickerChangeDetail>).detail.adIso));
+    await choose(wheel, 'day', '30');
+    expect(reported).toEqual(['2043-12-30']);
+  });
+
+  it('stays on the last day it can report when `min` lies beyond it', async () => {
+    const wheel = await mount({ calendarSystem: 'ad', min: '2100-12-01' });
+    expect(selected(wheel)).toEqual(['2043', 'December', '31']);
+    expect(options(wheel, 'year')).toEqual(['2043']);
   });
 });
 
