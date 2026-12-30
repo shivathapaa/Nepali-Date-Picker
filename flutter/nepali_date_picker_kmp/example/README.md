@@ -1,7 +1,7 @@
 # nepali_date_picker_kmp example
 
 A compact, single-file demo of the plugin: today's date through the conversion engine, the
-embedded Material3 picker, and the native dialog. The full multi-page showcase, covering every
+embedded Material3 picker, and the dialog. The full multi-page showcase, covering every
 picker variant, events, working days and theming, lives in the repository at
 [`sample/flutterApp`](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/flutterApp).
 
@@ -15,6 +15,12 @@ flutter run
 
 While the wrapped library version is unpublished, publish it locally first from the repository
 root (`./gradlew publishToMavenLocal`); the example already resolves `mavenLocal()`.
+
+The web needs no preparation:
+
+```sh
+flutter run -d chrome
+```
 
 iOS additionally needs the Kotlin framework staged once:
 

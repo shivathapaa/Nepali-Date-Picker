@@ -23,8 +23,7 @@ Two things the bridge cannot carry are absent: custom selectable-date predicates
 before, after, range, weekend and closure rules stand in) and provider objects (events travel as
 lists, so merging and filtering happen on the Dart lists to the same effect).
 
-Android and iOS only, which is what the plugin supports. Flutter web and desktop consumers use
-`@nepali-date-picker/core` from npm instead.
+It runs on Android, iOS and the web, which is what the plugin supports.
 
 ## Running
 
@@ -42,6 +41,13 @@ Android:
 ```sh
 cd sample/flutterApp
 flutter run
+```
+
+The web needs neither the library nor a framework built first:
+
+```sh
+cd sample/flutterApp
+flutter run -d chrome
 ```
 
 iOS additionally needs the Kotlin framework staged once:
