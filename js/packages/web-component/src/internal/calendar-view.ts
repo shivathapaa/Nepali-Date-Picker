@@ -98,7 +98,7 @@ function renderCalendarToggle(c: CalendarController, language: NepaliLanguage, d
       type="button"
       role="radio"
       aria-checked=${c.system === system ? 'true' : 'false'}
-      aria-label=${TOGGLE_DESCRIPTIONS[system][language]}
+      aria-label=${`${TOGGLE_LABELS[system][language]}, ${TOGGLE_DESCRIPTIONS[system][language]}`}
       ?disabled=${disabled}
       @click=${() => c.setSystem(system)}
     >
@@ -160,16 +160,15 @@ export function renderCalendar(c: CalendarController, opts: CalendarViewOptions)
     const weekdayName = getWeekdayName(c.weekdayOf(date), 'full', language);
     const cellMonthName = monthNameOf(c.system, date.month, language);
     const adjacentHint = adjacent ? `, ${ADJACENT_DAY_DESCRIPTIONS[language]}` : '';
-    // A paired cell draws two numbers, and the label speaks both dates in place of them. The label
-    // writes its numbers in the digits the cell shows, so the large number a speech user reads off
-    // the cell is part of its name.
-    const secondaryPart = secondary
-      ? `, ${monthNameOf(otherSystem, secondary.month, language)} ${loc(secondary.dayOfMonth)}, ${loc(secondary.year)}`
-      : '';
+    // The label holds what the cell shows, in the same digits, so a speech user can name the cell by
+    // reading it. A paired cell shows two numbers, and its dates meet at the day to keep them side
+    // by side: "10 25" is in "2083 Poush 10, 25 December 2026", with each number spoken once.
+    const datePart = secondary
+      ? `${loc(date.year)} ${cellMonthName} ${loc(date.dayOfMonth)}, ` +
+        `${loc(secondary.dayOfMonth)} ${monthNameOf(otherSystem, secondary.month, language)} ${loc(secondary.year)}`
+      : `${cellMonthName} ${loc(date.dayOfMonth)}, ${loc(date.year)}`;
     const markedPart = markedNames.length > 0 ? `, ${markedNames.join(', ')}` : '';
-    const ariaLabel =
-      `${weekdayName}, ${cellMonthName} ${loc(date.dayOfMonth)}, ${loc(date.year)}` +
-      `${secondaryPart}${adjacentHint}${markedPart}`;
+    const ariaLabel = `${weekdayName}, ${datePart}${adjacentHint}${markedPart}`;
     return html`
       <button
         class=${classMap({

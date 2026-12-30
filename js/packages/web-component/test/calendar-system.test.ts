@@ -83,6 +83,26 @@ describe('calendar system switching', () => {
     expect(ad.getAttribute('aria-checked')).toBe('false');
   });
 
+  // A speech user picks a calendar by the letters on the switch, so they lead its label.
+  it.each([
+    ['nepali-date-picker', 'en'],
+    ['nepali-date-picker', 'ne'],
+    ['nepali-wheel-date-picker', 'en'],
+    ['nepali-wheel-date-picker', 'ne'],
+  ])('labels each half of the switch in %s with the text it shows, in %s', async (tag, language) => {
+    const el = document.createElement(tag) as LitElement;
+    el.setAttribute('language', language);
+    el.setAttribute('show-calendar-toggle', '');
+    document.body.appendChild(el);
+    await el.updateComplete;
+
+    expect(segments(el)).toHaveLength(2);
+    for (const segment of segments(el)) {
+      const label = segment.getAttribute('aria-label') ?? '';
+      expect(label.startsWith(`${segment.textContent!.trim()}, `), label).toBe(true);
+    }
+  });
+
   it('renders Gregorian month lengths in the Gregorian grid', async () => {
     // BS 2083-06-01 is AD 2026-09-17, so the grid opens on a 30-day September.
     const el = await mount({ value: '2083-06-01', 'calendar-system': 'ad' });

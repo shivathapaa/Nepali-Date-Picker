@@ -29,10 +29,8 @@ async function mount(attrs: Record<string, string> = {}): Promise<NepaliDatePick
 }
 
 function dayCell(el: NepaliDatePicker, day: number): HTMLButtonElement {
-  const cells = Array.from(
-    el.shadowRoot?.querySelectorAll<HTMLButtonElement>('button.day') ?? [],
-  );
-  const match = cells.find((cell) => cell.getAttribute('aria-label')?.includes(` ${day}, ${MONTH.year}`));
+  const cells = el.shadowRoot?.querySelectorAll<HTMLButtonElement>('button.day:not(.adjacent)');
+  const match = cells?.[day - 1];
   if (!match) throw new Error(`no cell for day ${day}`);
   return match;
 }

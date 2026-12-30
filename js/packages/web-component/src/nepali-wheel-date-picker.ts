@@ -304,7 +304,7 @@ export class NepaliWheelDatePicker extends LitElement {
         type="button"
         role="radio"
         aria-checked=${target === system ? 'true' : 'false'}
-        aria-label=${description}
+        aria-label=${`${label}, ${description}`}
         ?disabled=${this.disabled}
         @click=${() => this.setSystem(target)}
       >

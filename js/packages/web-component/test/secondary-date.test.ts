@@ -55,6 +55,12 @@ function subtitleOf(el: LitElement): string | null {
   return textOf(el.renderRoot, '.secondary-month');
 }
 
+/** The words of a text in order, spaced so that one run of words can be looked for in another. */
+function wordsOf(text: string | null): string {
+  const words = (text ?? '').split(/[^\p{L}\p{M}\p{N}]+/u).filter((word) => word !== '');
+  return ` ${words.join(' ')} `;
+}
+
 afterEach(() => {
   document.body.innerHTML = '';
 });
@@ -118,6 +124,10 @@ describe('paired dates', () => {
       nepali.filter((date) => date === null).length,
     );
     expect(rendered[anchor.dayOfMonth - 1]).toBe('1');
+    // With one date to speak, the label reads as it does in a grid that pairs nothing.
+    expect(ownCells(el)[0]?.getAttribute('aria-label')).toContain(
+      `${getAdMonthName(anchor.month, 'full', 'en')} 1, ${anchor.year}`,
+    );
   });
 
   it('names one month when the counterparts do not straddle two', async () => {
@@ -239,9 +249,9 @@ describe('paired dates', () => {
     const gregorian = getAdCalendarsInBsMonth(MONTH.year, MONTH.month)[0];
     const label = ownCells(el)[0]?.getAttribute('aria-label') ?? '';
 
-    expect(label).toContain(`${getBsMonthName(MONTH.month, 'full', 'en')} 1, ${MONTH.year}`);
     expect(label).toContain(
-      `${getAdMonthName(gregorian.month, 'full', 'en')} ${gregorian.dayOfMonth}, ${gregorian.year}`,
+      `${MONTH.year} ${getBsMonthName(MONTH.month, 'full', 'en')} 1, ` +
+        `${gregorian.dayOfMonth} ${getAdMonthName(gregorian.month, 'full', 'en')} ${gregorian.year}`,
     );
   });
 
@@ -255,9 +265,9 @@ describe('paired dates', () => {
     const nepali = getBsCalendarsInAdMonth(displayed.year, displayed.month)[0];
     const label = ownCells(el)[0]?.getAttribute('aria-label') ?? '';
 
-    expect(label).toContain(`${getAdMonthName(displayed.month, 'full', 'en')} 1, ${displayed.year}`);
     expect(label).toContain(
-      `${getBsMonthName(nepali!.month, 'full', 'en')} ${nepali!.dayOfMonth}, ${nepali!.year}`,
+      `${displayed.year} ${getAdMonthName(displayed.month, 'full', 'en')} 1, ` +
+        `${nepali!.dayOfMonth} ${getBsMonthName(nepali!.month, 'full', 'en')} ${nepali!.year}`,
     );
   });
 
@@ -273,11 +283,33 @@ describe('paired dates', () => {
     const year = (value: number): string => localizeDigits(String(value), 'devanagari');
 
     expect(label).toContain(
-      `${getBsMonthName(MONTH.month, 'full', 'ne')} ${textOf(first!, '.primary')}, ${year(MONTH.year)}`,
+      `${year(MONTH.year)} ${getBsMonthName(MONTH.month, 'full', 'ne')} ${textOf(first!, '.primary')}, ` +
+        `${textOf(first!, '.secondary')} ${getAdMonthName(gregorian.month, 'full', 'ne')} ${year(gregorian.year)}`,
     );
-    expect(label).toContain(
-      `${getAdMonthName(gregorian.month, 'full', 'ne')} ${textOf(first!, '.secondary')}, ${year(gregorian.year)}`,
-    );
+  });
+
+  // A speech user names a cell by reading it, so its two numbers have to stand together in the label,
+  // in the order the cell shows them.
+  it.each([
+    ['bs', 'en'],
+    ['bs', 'ne'],
+    ['ad', 'en'],
+    ['ad', 'ne'],
+  ])('names every cell of the %s grid by the pair it shows, in %s', async (system, language) => {
+    const el = await mount<NepaliDatePicker>('nepali-date-picker', {
+      value: iso(TALL_MONTH, 15),
+      'calendar-system': system,
+      language,
+      'show-adjacent-month-days': '',
+      'show-secondary-date': '',
+    });
+    const cells = [...el.renderRoot.querySelectorAll<HTMLButtonElement>('button.day')];
+
+    expect(cells.some((cell) => cell.classList.contains('adjacent'))).toBe(true);
+    for (const cell of cells) {
+      expect(secondaryNumbers([cell])).not.toEqual([null]);
+      expect(wordsOf(cell.getAttribute('aria-label'))).toContain(wordsOf(cell.textContent));
+    }
   });
 });
 
