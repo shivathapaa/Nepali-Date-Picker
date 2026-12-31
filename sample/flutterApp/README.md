@@ -1,14 +1,22 @@
 # flutterApp
 
+**[Open it in your browser](https://shivathapaa.github.io/Nepali-Date-Picker/flutter/)** or
+[download the Android app](https://github.com/shivathapaa/Nepali-Date-Picker/releases/latest/download/nepali-date-picker-flutter-sample.apk).
+
+<a href="https://shivathapaa.github.io/Nepali-Date-Picker/flutter/"><img src="../../.github/assets/flutter-web.png" alt="The showcase in a browser: the list of demos beside a live picker" width="100%"></a>
+
 The Flutter showcase for the [`nepali_date_picker_kmp`](../../flutter/nepali_date_picker_kmp)
 plugin, structured the way `composeApp` and `iosSwiftApp` are: a Today readout, then an index
-grouped into **Pickers**, **Fields**, **Events** and **Engine**, with the shared appearance menu
-in the app bar. The screens mirror the SwiftUI showcase row for row, so a demo found in one has
-an obvious home in the other:
+grouped into **Pickers**, **Fields**, **Calendar**, **Events** and **Engine**, with the shared
+appearance menu in the app bar. The screens mirror the SwiftUI showcase row for row, so a demo found
+in one has an obvious home in the other. In a browser every screen has its own address, such as
+[`#/wheel-docked`](https://shivathapaa.github.io/Nepali-Date-Picker/flutter/#/wheel-docked), and a
+button that opens its code:
 
 - **Pickers**: Pickers, Calendar switch, Wheel & Docked, Dialogs, Chrome and dimensions,
   Customization
 - **Fields**: Text fields, Field states, Selectable dates, Composing rules
+- **Calendar**: Month calendar
 - **Events**: Events, Event queries
 - **Engine**: Utilities, Engine queries (including a month grid rendered purely with Flutter
   widgets from engine data)
@@ -27,10 +35,8 @@ It runs on Android, iOS and the web, which is what the plugin supports.
 
 ## Running
 
-Every release carries this showcase as
-[`nepali-date-picker-flutter-sample.apk`](https://github.com/shivathapaa/Nepali-Date-Picker/releases/latest/download/nepali-date-picker-flutter-sample.apk),
-installable without a toolchain. To build it instead, and while the wrapped library version is
-unpublished, publish the library locally first from the repository root:
+To build it with a library version that is not published yet, publish that locally first, from the
+repository root:
 
 ```sh
 ./gradlew publishToMavenLocal

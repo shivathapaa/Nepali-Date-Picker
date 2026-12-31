@@ -2,7 +2,8 @@
 
 A compact, single-file demo of the plugin: today's date through the conversion engine, the
 embedded Material3 picker, and the dialog. The full multi-page showcase, covering every
-picker variant, events, working days and theming, lives in the repository at
+picker variant, events, working days and theming, runs
+[in your browser](https://shivathapaa.github.io/Nepali-Date-Picker/flutter/). Its code is at
 [`sample/flutterApp`](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/flutterApp).
 
 ## Running
