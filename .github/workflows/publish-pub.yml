@@ -40,7 +40,8 @@ jobs:
     name: Publish to pub.dev
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Longer than pin_ios_framework.sh waits for the SPM release, which takes most of this job.
+    timeout-minutes: 60
     environment: pub
     permissions:
       contents: read

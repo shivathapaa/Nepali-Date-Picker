@@ -16,12 +16,13 @@ SPM_MANIFEST_URL="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Pick
 
 # One release event publishes every channel at once, and the SPM repository's
 # tag is written by its own workflow, so wait for it rather than racing it.
+WAIT_MINUTES=50
 MANIFEST=""
-for attempt in $(seq 1 30); do
+for attempt in $(seq 1 "$WAIT_MINUTES"); do
   if MANIFEST="$(curl --fail --silent "$SPM_MANIFEST_URL")"; then
     break
   fi
-  echo "SPM manifest for $VERSION not published yet (attempt $attempt/30); retrying in 60s" >&2
+  echo "SPM manifest for $VERSION not published yet (attempt $attempt/$WAIT_MINUTES); retrying in 60s" >&2
   sleep 60
 done
 
