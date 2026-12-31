@@ -1,13 +1,14 @@
 name: Deploy demo and API docs to Pages
 
-# Builds the wasmJs sample, the web-component showcase, and the Dokka API reference on every push to
-# main and publishes them together to a single Pages site:
-#   https://shivathapaa.github.io/Nepali-Date-Picker/       -> Compose (wasm) demo
-#   https://shivathapaa.github.io/Nepali-Date-Picker/demo/  -> web-component showcase
-#   https://shivathapaa.github.io/Nepali-Date-Picker/api/   -> API reference
+# Builds the wasmJs sample, the web-component showcase, the Flutter showcase and the Dokka API
+# reference on every push to main and publishes them together to a single Pages site:
+#   https://shivathapaa.github.io/Nepali-Date-Picker/         -> Compose (wasm) demo
+#   https://shivathapaa.github.io/Nepali-Date-Picker/demo/    -> web-component showcase
+#   https://shivathapaa.github.io/Nepali-Date-Picker/flutter/ -> Flutter showcase
+#   https://shivathapaa.github.io/Nepali-Date-Picker/api/     -> API reference
 #
-# One live Pages environment per repo, so all three share a single artifact. PRs do
-# not deploy for the same reason; they still get a build from ci.yml.
+# One live Pages environment per repo, so all of them share a single artifact. PRs do
+# not deploy for the same reason; they still get a build from ci.yml and flutter.yml.
 
 on:
   push:
@@ -36,7 +37,7 @@ jobs:
     name: Build wasmJs distribution
     needs: validate-wrapper
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -58,6 +59,12 @@ jobs:
           cache-dependency-path: |
             js/package-lock.json
             sample/jsApp/package-lock.json
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
 
       - name: Read VERSION_NAME
         id: version
@@ -105,6 +112,13 @@ jobs:
           dist=sample/composeApp/build/dist/wasmJs/productionExecutable
           mkdir -p "$dist/demo"
           cp -r sample/jsApp/dist/. "$dist/demo/"
+
+      - name: Build the Flutter showcase (sample/flutterApp) under /flutter
+        working-directory: sample/flutterApp
+        run: |
+          flutter pub get
+          flutter build web --wasm --base-href /Nepali-Date-Picker/flutter/
+          cp -r build/web "$GITHUB_WORKSPACE/sample/composeApp/build/dist/wasmJs/productionExecutable/flutter"
 
       - name: Report bundle size
         run: |

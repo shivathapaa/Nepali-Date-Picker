@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'flutter/**'
+      - 'sample/flutterApp/**'
       - 'nepali-date-picker/**'
       - 'build-logic/**'
       - 'gradle/**'
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - 'flutter/**'
+      - 'sample/flutterApp/**'
       - 'nepali-date-picker/**'
       - 'build-logic/**'
       - 'gradle/**'
@@ -128,9 +130,11 @@ jobs:
             (cd "$app" && flutter pub get && flutter build web)
           done
 
-      - name: Build the example for WebAssembly
-        working-directory: flutter/nepali_date_picker_kmp/example
-        run: flutter build web --wasm
+      - name: Build both for WebAssembly
+        run: |
+          for app in flutter/nepali_date_picker_kmp/example sample/flutterApp; do
+            (cd "$app" && flutter build web --wasm)
+          done
 
       # The same golden conversion dates the device tests check, then the pickers as a user uses them.
       - name: Integration tests in Chrome
