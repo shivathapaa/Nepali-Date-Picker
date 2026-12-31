@@ -15,9 +15,7 @@ enum NepaliEventKind {
   observance;
 
   /// Whether this kind shuts offices unless the event says otherwise.
-  bool get closesOfficesByDefault =>
-      this == NepaliEventKind.governmentPublic ||
-      this == NepaliEventKind.religious;
+  bool get closesOfficesByDefault => this != NepaliEventKind.observance;
 }
 
 /// One thing on one Bikram Sambat day: a public holiday, a festival, a
@@ -37,10 +35,7 @@ class NepaliEvent {
     bool? closesOffices,
     this.id,
     this.payload,
-  }) : closesOffices =
-           closesOffices ??
-           (kind == NepaliEventKind.governmentPublic ||
-               kind == NepaliEventKind.religious);
+  }) : closesOffices = closesOffices ?? kind != NepaliEventKind.observance;
 
   final int year;
   final int month;

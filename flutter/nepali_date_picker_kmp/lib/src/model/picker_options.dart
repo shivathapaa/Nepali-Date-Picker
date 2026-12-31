@@ -108,10 +108,7 @@ class NepaliPickerEvent {
     this.indicate = false,
     this.id,
     this.payload,
-  }) : closesOffices =
-           closesOffices ??
-           (kind == NepaliEventKind.governmentPublic ||
-               kind == NepaliEventKind.religious);
+  }) : closesOffices = closesOffices ?? kind != NepaliEventKind.observance;
 
   final int year;
   final int month;

@@ -86,6 +86,35 @@ void main() {
     expect(openHoliday.closesOffices, isFalse);
   });
 
+  test('every kind but an observance closes offices unless told otherwise', () {
+    for (final kind in NepaliEventKind.values) {
+      final closes = kind != NepaliEventKind.observance;
+      expect(kind.closesOfficesByDefault, closes, reason: kind.name);
+      expect(
+        NepaliEvent(
+          year: 2083,
+          month: 9,
+          dayOfMonth: 27,
+          name: 'A day',
+          kind: kind,
+        ).closesOffices,
+        closes,
+        reason: kind.name,
+      );
+      expect(
+        NepaliPickerEvent(
+          year: 2083,
+          month: 9,
+          dayOfMonth: 27,
+          name: 'A day',
+          kind: kind,
+        ).closesOffices,
+        closes,
+        reason: kind.name,
+      );
+    }
+  });
+
   test('wire patterns expose their printable shape', () {
     expect(DatePattern.yyyyDashMmDashDd.literal, 'YYYY-MM-DD');
     expect(DatePattern.ddSlashMmSlashYyyy.literal, 'DD/MM/YYYY');
