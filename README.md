@@ -60,7 +60,7 @@ Linux and Windows.
 ## Quick start
 
 ```kotlin
-implementation("io.github.shivathapaa:nepali-date-picker-ui:3.5.0")
+implementation("io.github.shivathapaa:nepali-date-picker-ui:3.5.1")
 ```
 
 ```kotlin
@@ -356,7 +356,7 @@ To add the nepali-date-picker library to your Android project, include the follo
 [versions]
 # ...
 kotlin = "2.5.0"
-nepaliDatePicker = "3.5.0" // Check for latest release
+nepaliDatePicker = "3.5.1" // Check for latest release
 
 [libraries]
 nepali-date-picker-ui = { module = "io.github.shivathapaa:nepali-date-picker-ui", version.ref = "nepaliDatePicker" }

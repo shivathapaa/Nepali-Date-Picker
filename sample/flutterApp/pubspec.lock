@@ -171,7 +171,7 @@ packages:
       path: "../../flutter/nepali_date_picker_kmp"
       relative: true
     source: path
-    version: "3.5.0"
+    version: "3.5.1"
   path:
     dependency: transitive
     description:

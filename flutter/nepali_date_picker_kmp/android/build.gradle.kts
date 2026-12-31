@@ -76,7 +76,7 @@ kotlin {
 dependencies {
     // The compiled KMP picker library; it api-exposes :core, so the whole
     // conversion engine arrives through this one coordinate.
-    implementation("io.github.shivathapaa:nepali-date-picker-ui:3.5.0")
+    implementation("io.github.shivathapaa:nepali-date-picker-ui:3.5.1")
 
     // The pigeon-generated Flutter API and the async host methods are
     // suspend functions.
