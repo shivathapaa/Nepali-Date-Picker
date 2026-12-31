@@ -1117,6 +1117,7 @@ val formattedEnglishTime = NepaliDateConverter.getFormattedTimeInEnglish(simpleT
 // s - Seconds, no padding (e.g., "9" or "९")
 
 // Fractional Seconds
+// SSSSSS - Microsecond precision, or any length up to nine S (e.g., "123456" or "१२३४५६")
 // SSSS - Four-digit nanosecond precision (e.g., "1234" or "१२३४")
 // SSS - Millisecond precision (e.g., "123" or "१२३")
 // SS - Two-digit fractional seconds (e.g., "12" or "१२")

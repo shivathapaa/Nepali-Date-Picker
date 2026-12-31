@@ -590,6 +590,8 @@ object NepaliDateConverter {
      * - `ss`: Seconds, two-digit (e.g., "09" or "०९")
      * - `s`: Seconds, no padding (e.g., "9" or "९")
      *
+     * - `SSSSS` to `SSSSSSSSS`: Five to nine digits of the fraction of a second (e.g., "123456" for
+     *   `SSSSSS`, which is microseconds)
      * - `SSSS`: Four-digit nanosecond precision (e.g., "1234" or "१२३४")
      * - `SSS`: Millisecond precision (e.g., "123" or "१२३")
      * - `SS`: Two-digit fractional seconds (e.g., "12" or "१२")
@@ -758,6 +760,8 @@ object NepaliDateConverter {
      * - `ss`: Seconds, two-digit (e.g., "09" or "०९")
      * - `s`: Seconds, no padding (e.g., "9" or "९")
      *
+     * - `SSSSS` to `SSSSSSSSS`: Five to nine digits of the fraction of a second (e.g., "123456" for
+     *   `SSSSSS`, which is microseconds)
      * - `SSSS`: Four-digit nanosecond precision (e.g., "1234" or "१२३४")
      * - `SSS`: Millisecond precision (e.g., "123" or "१२३")
      * - `SS`: Two-digit fractional seconds (e.g., "12" or "१२")
@@ -832,6 +836,8 @@ object NepaliDateConverter {
      * - `ss`: Seconds, two-digit (e.g., "09" or "०९")
      * - `s`: Seconds, no padding (e.g., "9" or "९")
      *
+     * - `SSSSS` to `SSSSSSSSS`: Five to nine digits of the fraction of a second (e.g., "123456" for
+     *   `SSSSSS`, which is microseconds)
      * - `SSSS`: Four-digit nanosecond precision (e.g., "1234" or "१२३४")
      * - `SSS`: Millisecond precision (e.g., "123" or "१२३")
      * - `SS`: Two-digit fractional seconds (e.g., "12" or "१२")

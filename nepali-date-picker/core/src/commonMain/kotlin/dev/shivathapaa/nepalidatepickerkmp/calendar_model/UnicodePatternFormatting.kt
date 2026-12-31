@@ -34,14 +34,16 @@ internal val DateFormatTokens = listOf(
     "EEEEE", "EEEE", "E", "ee", "e", "w"
 )
 
-/** Every token [timeFormatReplacements] produces. */
-internal val TimeFormatTokens = listOf(
-    "HH", "H", "hh", "h", "mm", "m", "ss", "s",
-    "SSSS", "SSS", "SS", "S", "a", "A"
-)
-
 /** A nanosecond count is a nine-digit fraction of a second, which the S tokens read from the left. */
 private const val NanosecondDigits = 9
+
+/** `S` to `SSSSSSSSS`: a fraction of a second written to as many digits as the token has letters. */
+private val FractionTokens = (1..NanosecondDigits).map { digits -> "S".repeat(digits) }
+
+/** Every token [timeFormatReplacements] produces. */
+internal val TimeFormatTokens = listOf(
+    "HH", "H", "hh", "h", "mm", "m", "ss", "s", "a", "A"
+) + FractionTokens
 
 internal val dateTokenRegex: Regex = tokenRegex(DateFormatTokens)
 internal val timeTokenRegex: Regex = tokenRegex(TimeFormatTokens)
@@ -97,10 +99,6 @@ internal fun timeFormatReplacements(
 
     // Padded to all nine digits before the S tokens take theirs, so 5 ms reads 005, not 500.
     val fraction = time.nanosecond.toString().padStart(NanosecondDigits, '0')
-    val nanoStr = fraction.take(1)
-    val nanoStr2Digit = fraction.take(2)
-    val nanoStr3Digit = fraction.take(3)
-    val nanoStr4Digit = fraction.take(4)
 
     val amPm = when (language) {
         NepaliDatePickerLang.NEPALI -> nepaliDayPeriod(hour)
@@ -122,13 +120,9 @@ internal fun timeFormatReplacements(
         "m" to digits.localize(minute),
         "ss" to digits.localize(second2Digit),
         "s" to digits.localize(second),
-        "SSSS" to digits.localize(nanoStr4Digit),
-        "SSS" to digits.localize(nanoStr3Digit),
-        "SS" to digits.localize(nanoStr2Digit),
-        "S" to digits.localize(nanoStr),
         "a" to amPmLowerCase,
         "A" to amPm
-    )
+    ) + FractionTokens.associateWith { token -> digits.localize(fraction.take(token.length)) }
 }
 
 /**

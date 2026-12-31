@@ -76,6 +76,7 @@ class NepaliDateConverterJsTest {
             "Sep 9, 2024 2:05 PM",
             formatAdDateTimeByPattern("MMM d, yyyy h:mm A", 2024, 9, 9, 14, 5, 0, 0, "en")
         )
+        assertEquals("09.120000", formatTimeByPattern("ss.SSSSSS", 14, 5, 9, 120_000_000, "en"))
         // Day and week of the year need the whole calendar, not only the date's own fields.
         assertEquals(
             formatAdDateByPattern("D w", 2024, 9, 9, "en"),

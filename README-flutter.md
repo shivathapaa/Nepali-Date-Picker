@@ -547,7 +547,7 @@ final text = await NepaliDateConverter.formatBsDate(bs); // Poush 16, 2083
 | `HH`, `H` | Hour out of 24 | `16`, `16` |
 | `hh`, `h` | Hour out of 12 | `04`, `4` |
 | `mm`, `ss` | Minutes, seconds | `05`, `09` |
-| `S` to `SSSS` | Fraction of a second, one to four digits | |
+| `S` to `SSSSSSSSS` | Fraction of a second, one to nine digits | |
 | `a`, `A` | Day period | `pm`, `PM` |
 
 The pattern methods write Nepali text by default for Bikram Sambat dates. Pass

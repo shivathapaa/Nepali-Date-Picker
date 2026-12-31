@@ -88,7 +88,7 @@ fun PatternsAndIsoShowcase(modifier: Modifier = Modifier) {
         DemoSection(
             "A pattern for a time",
             "Tokens: HH H for the 24-hour clock, hh h for the 12-hour one, mm m ss s for minutes " +
-                    "and seconds, S through SSSS for fractions, a A for the meridiem in either case."
+                    "and seconds, one to nine S for fractions, a A for the meridiem in either case."
         ) {
             var pattern by rememberSaveable { mutableStateOf(StartingTimePattern) }
             OutlinedTextField(

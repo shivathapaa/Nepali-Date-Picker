@@ -152,6 +152,41 @@ class UnicodePatternTokenTests {
     }
 
     @Test
+    fun fractionalSeconds_goUpToNineDigits() {
+        val rows = mapOf(
+            120_000_000 to "120000000",
+            123_456_789 to "123456789",
+            5_000 to "000005000",
+            0 to "000000000"
+        )
+        for ((nanosecond, digits) in rows) {
+            val time = SimpleTime(hour = 14, minute = 45, second = 15, nanosecond = nanosecond)
+            for (length in 1..9) {
+                assertEquals(
+                    digits.take(length),
+                    NepaliDateConverter.formatTimeByUnicodePattern("S".repeat(length), time, english),
+                    "nanosecond $nanosecond, $length digits"
+                )
+            }
+        }
+    }
+
+    @Test
+    fun microseconds_readTheSameInsideALongerPattern() {
+        val time = SimpleTime(hour = 14, minute = 45, second = 15, nanosecond = 120_000_000)
+        assertEquals(
+            "14:45:15.120000",
+            NepaliDateConverter.formatTimeByUnicodePattern("HH:mm:ss.SSSSSS", time, english)
+        )
+        assertEquals(
+            "१४:४५:१५.१२००००",
+            NepaliDateConverter.formatTimeByUnicodePattern(
+                "HH:mm:ss.SSSSSS", time, NepaliDatePickerLang.NEPALI
+            )
+        )
+    }
+
+    @Test
     fun fractionalSeconds_keepTheirLeadingZerosInDevanagari() {
         val fiveMilliseconds = SimpleTime(hour = 14, minute = 45, second = 15, nanosecond = 5_000_000)
         assertEquals(
@@ -302,7 +337,7 @@ class UnicodePatternTokenTests {
         )
         val TimeTokens = listOf(
             "HH", "H", "hh", "h", "mm", "m", "ss", "s",
-            "SSSS", "SSS", "SS", "S", "a", "A"
+            "SSSSSSSSS", "SSSSSSSS", "SSSSSSS", "SSSSSS", "SSSSS", "SSSS", "SSS", "SS", "S", "a", "A"
         )
     }
 }

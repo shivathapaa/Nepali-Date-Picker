@@ -288,7 +288,7 @@ struct EngineQueriesScreen: View {
     private var timePatternSection: some View {
         DemoSection(
             title: "A pattern for a time",
-            subtitle: "Tokens: HH H for the 24-hour clock, hh h for the 12-hour one, mm m ss s for minutes and seconds, S through SSSS for fractions, a A for the meridiem in either case. The date-time formatters take both families at once."
+            subtitle: "Tokens: HH H for the 24-hour clock, hh h for the 12-hour one, mm m ss s for minutes and seconds, one to nine S for fractions, a A for the meridiem in either case. The date-time formatters take both families at once."
         ) {
             TextField("Time pattern", text: $timePattern)
                 .textFieldStyle(.roundedBorder)

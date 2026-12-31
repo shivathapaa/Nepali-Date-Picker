@@ -433,8 +433,8 @@ fun formatAdDateByPattern(pattern: String, year: Int, month: Int, dayOfMonth: In
 /**
  * Format a time of day with a Unicode-style pattern such as `"hh:mm a"` (e.g. `"02:05 pm"`).
  *
- * The time tokens are `HH`/`H` and `hh`/`h` for the 24- and 12-hour clock, `mm`/`m`, `ss`/`s`, `S` to
- * `SSSS` for the fraction of a second, and `a` or `A` for the day period.
+ * The time tokens are `HH`/`H` and `hh`/`h` for the 24- and 12-hour clock, `mm`/`m`, `ss`/`s`, one to
+ * nine `S` for that many digits of the fraction of a second, and `a` or `A` for the day period.
  */
 @OptIn(ExperimentalJsExport::class)
 @JsExport

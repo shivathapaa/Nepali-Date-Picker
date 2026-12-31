@@ -1004,7 +1004,7 @@ formatAdDateTimeByPattern('MMM d, yyyy h:mm A', 2024, 9, 9, 14, 5, 0, 0, 'en'); 
 | `hh` / `h` | hour, 12-hour clock | `08` / `8` |
 | `mm` / `m` | minute | `05` / `5` |
 | `ss` / `s` | second | `09` / `9` |
-| `S` to `SSSS` | one to four digits of the fraction of a second | `250` |
+| `S` to `SSSSSSSSS` | one to nine digits of the fraction of a second | `250` |
 | `a` / `A` | day period | `pm` / `PM` |
 
 ## ISO 8601 (persist & restore)
