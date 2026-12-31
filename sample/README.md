@@ -1,5 +1,14 @@
 # Samples
 
+**Live, without installing anything:**
+[Compose](https://shivathapaa.github.io/Nepali-Date-Picker/) |
+[Flutter](https://shivathapaa.github.io/Nepali-Date-Picker/flutter/) |
+[web components](https://shivathapaa.github.io/Nepali-Date-Picker/demo/)
+
+<p align="center">
+  <img src="../.github/assets/platforms.png" alt="The samples in a desktop window, on an Android phone, on two iPhones and in a browser" width="100%">
+</p>
+
 Runnable apps that consume the library exactly the way a real project would. None of them is
 published as a package; the `androidApp` and `flutterApp` showcases ride along on each GitHub
 release as `nepali-date-picker-sample.apk` and `nepali-date-picker-flutter-sample.apk`.
@@ -11,7 +20,7 @@ sample/
 ├── iosApp/        SwiftUI host that renders the shared showcase through Compose Multiplatform
 ├── iosSwiftApp/   Native SwiftUI app that consumes the iOS XCFramework bridge
 ├── jsApp/         Vite showcase for the npm web packages (deployed to Pages under /demo)
-└── flutterApp/    Flutter showcase for the nepali_date_picker_kmp plugin (Android, iOS and web)
+└── flutterApp/    Flutter showcase for the nepali_date_picker_kmp plugin (deployed to Pages under /flutter)
 ```
 
 ## What each sample consumes
@@ -84,8 +93,9 @@ dependencies and can take several minutes; later runs are fast.
 
 `composeApp`, `iosSwiftApp` and `flutterApp` are each an index of screens grouped into
 **Pickers**, **Fields**, **Events** and **Engine**, so the three read the same way;
-`flutterApp` mirrors the `iosSwiftApp` rows one for one. `jsApp` is a single scrolling page of
-cards covering the same ground for the custom elements.
+`flutterApp` mirrors the `iosSwiftApp` rows one for one, and on a wide window keeps its index beside
+the open screen. `jsApp` is a single scrolling page of cards covering the same ground for the custom
+elements.
 
 Each also covers the Bikram Sambat and Gregorian display options: `composeApp` folds them into the
 picker, wheel, docked, dialog and text-field screens, `iosSwiftApp` gives them a "Calendar switch"

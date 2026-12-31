@@ -1,5 +1,7 @@
 # @nepali-date-picker/web-component
 
+<img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/nepaliDatePickerBanner.png" alt="Nepali date pickers in several colours, in English and in Nepali" width="100%">
+
 Framework-agnostic Bikram Sambat (Nepali) date picker **custom elements** that work in **React, Vue,
 Angular, Svelte, and plain HTML**.
 
@@ -8,7 +10,31 @@ Built on [Lit](https://lit.dev) and powered by
 conversion engine used by the Kotlin, Android, and Python builds, so dates agree across every
 platform.
 
-**[▶ Live demo](https://shivathapaa.github.io/Nepali-Date-Picker/demo/)** - every variant and use-case.
+**[Live demo](https://shivathapaa.github.io/Nepali-Date-Picker/demo/)** - every variant and use-case.
+
+| Calendar | Range | Wheel |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/web-picker.png" alt="A month of Poush 2083 with the 22nd selected" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/web-range.png" alt="Poush 12 to 23 selected as a range" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/web-wheel.png" alt="Scrolling wheels for year, month and day" width="240"> |
+| `<nepali-date-picker>` | `<nepali-date-range-picker>` | `<nepali-wheel-date-picker>` |
+
+| Dropdown field | Typed fields | Month calendar |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/web-docked.png" alt="A text field with a calendar open under it" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/web-field.png" alt="A date field and a pair of range fields" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/web-calendar.png" alt="A month with both calendars' dates and its events listed below" width="240"> |
+| `<nepali-date-picker-docked>` | `<nepali-date-field>` | `<nepali-calendar>` |
+
+Paste this into an HTML file and open it:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@nepali-date-picker/web-component"></script>
+
+<nepali-date-picker show-secondary-date></nepali-date-picker>
+
+<script>
+  document.querySelector('nepali-date-picker').addEventListener('change', (event) => {
+    console.log(event.detail.bsIso, event.detail.adIso); // 2083-09-22 2027-01-06
+  });
+</script>
+```
 
 - Real DOM (not a canvas), keyboard-navigable, screen-reader labelled (ARIA grid pattern).
 - English / Nepali text and Latin / Devanagari digits.

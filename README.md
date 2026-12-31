@@ -1,7 +1,7 @@
 # Nepali Date Picker
 
 <p align="center">
-  <img src=".github/assets/nepaliDatePickerBanner.png" alt="" width="100%">
+  <img src=".github/assets/nepaliDatePickerBanner.png" alt="Nepali date pickers in several colours, in English and in Nepali" width="100%">
 </p>
 
 A Nepali (Bikram Sambat) date picker for Kotlin Multiplatform, aligned with the Material3
@@ -35,16 +35,82 @@ Linux and Windows.
   <img alt="npm core" src="https://img.shields.io/npm/v/@nepali-date-picker/core?label=npm%20core&logo=npm&labelColor=E2E3D8&color=CB3837"></a>&nbsp;
   <a href="https://pub.dev/packages/nepali_date_picker_kmp">
   <img alt="pub.dev" src="https://img.shields.io/pub/v/nepali_date_picker_kmp?label=pub.dev&logo=dart&labelColor=E2E3D8&color=0175C2"></a>&nbsp;
-  <a href="#screenshots">
-  <img alt="See Screenshots" src="https://img.shields.io/badge/see_screenshots-blue?color=D6E6DF"></a>&nbsp;
   <a href="https://github.com/shivathapaa/Nepali-Date-Picker/releases/latest/download/nepali-date-picker-sample.apk">
     <img alt="Download the sample Android app" src="https://img.shields.io/badge/download-%20Sample%20Android%20App-3DDC84?logo=android&labelColor=E2E3D8&color=4C662B"></a>&nbsp;
   <a href="https://github.com/shivathapaa/Nepali-Date-Picker/releases/latest/download/nepali-date-picker-flutter-sample.apk">
     <img alt="Download the sample Flutter app" src="https://img.shields.io/badge/download-%20Sample%20Flutter%20App-0175C2?logo=flutter&labelColor=E2E3D8&color=0175C2"></a>
 </p>
-<br>
+
+**Try it in your browser:** [Compose](https://shivathapaa.github.io/Nepali-Date-Picker/) |
+[Flutter](https://shivathapaa.github.io/Nepali-Date-Picker/flutter/) |
+[web components](https://shivathapaa.github.io/Nepali-Date-Picker/demo/)
+
+## Screenshots
+
+| Calendar | Range | Wheel |
+| :---: | :---: | :---: |
+| <img src=".github/assets/pickers/picker.png" alt="A month of Poush 2083 with the 22nd selected" width="260"> | <img src=".github/assets/pickers/range.png" alt="Poush 12 to 23 selected as a range" width="260"> | <img src=".github/assets/pickers/wheel.png" alt="Scrolling wheels for year, month and day" width="260"> |
+| `NepaliDatePicker` | `NepaliDateRangePicker` | `NepaliWheelDatePicker` |
+
+| Dialog | Dropdown field | Month calendar |
+| :---: | :---: | :---: |
+| <img src=".github/assets/pickers/dialog.png" alt="The picker in a dialog" width="260"> | <img src=".github/assets/pickers/docked.png" alt="A text field with a calendar open under it" width="260"> | <img src=".github/assets/pickers/calendar.png" alt="A month with both calendars' dates and its events listed below" width="260"> |
+| `NepaliDatePickerDialog` | `NepaliDatePickerDocked` | `NepaliCalendar` |
+
+## Quick start
+
+```kotlin
+implementation("io.github.shivathapaa:nepali-date-picker-ui:3.5.0")
+```
+
+```kotlin
+val state = rememberNepaliDatePickerState()
+
+NepaliDatePicker(state = state)
+
+state.selectedDate        // the picked day in Bikram Sambat, or null
+state.selectedEnglishDate // the same day in the Gregorian calendar
+```
+
+Only the dates, without any UI, come from `nepali-date-picker-core`:
+
+```kotlin
+val bs = NepaliDateConverter.convertEnglishToNepali(2026, 12, 31) // 2083, 9, 16
+val ad = NepaliDateConverter.convertNepaliToEnglish(2083, 9, 16)  // 2026, 12, 31
+```
+
+Next: [setup for each platform](#using-in-your-projects), [dialogs and options](#basic-usage),
+[events and holidays](#events-policies-and-day-marking), and the
+[API reference](https://shivathapaa.github.io/Nepali-Date-Picker/api/).
+
+## Make it yours
+
+| Both calendars | In Nepali | Your events |
+| :---: | :---: | :---: |
+| <img src=".github/assets/pickers/both-calendars.png" alt="Every day with its Gregorian date, and a B.S. / A.D. switch" width="260"> | <img src=".github/assets/pickers/nepali.png" alt="The picker with Nepali names and digits" width="260"> | <img src=".github/assets/pickers/events.png" alt="Saturdays and holidays marked in red" width="260"> |
+
+```kotlin
+NepaliDatePicker(
+    state = rememberNepaliDatePickerState(
+        locale = NepaliDateLocale(language = NepaliDatePickerLang.NEPALI) // Nepali names and digits
+    ),
+    secondaryDateLocale = NepaliDatePickerDefaults.DefaultLocale, // the Gregorian date in every cell
+    showCalendarSystemToggle = true, // the B.S. / A.D. switch
+    dayDecorator = NepaliDatePickerDefaults.eventDecorator(policy = officeCalendar) // your holidays
+)
+```
+
+It takes its colours from your `MaterialTheme`, light or dark:
+
+<p align="center">
+  <img src=".github/assets/themes.png" alt="The same picker in six palettes, three light and three dark" width="100%">
+</p>
 
 ## Documentation for other platforms
+
+<p align="center">
+  <img src=".github/assets/platforms.png" alt="The same picker in a desktop window, on an Android phone, on two iPhones and in a browser" width="100%">
+</p>
 
 This README covers **Kotlin Multiplatform and Android**. The same calendar tables power the Swift,
 JavaScript and Python builds, so results match across all of them, and each one has its own complete
@@ -54,22 +120,21 @@ guide:
 | --- | --- | --- |
 | **Kotlin / Android / KMP** | This README | [Maven Central](https://central.sonatype.com/namespace/io.github.shivathapaa), [klibs.io](https://klibs.io/project/shivathapaa/Nepali-Date-Picker) |
 | **Swift / iOS** | [**README-spm.md**](./README-spm.md) - hosting, options, sizing, and the full Swift API | [Nepali-Date-Picker-SPM](https://github.com/shivathapaa/Nepali-Date-Picker-SPM) |
-| **Flutter / Dart** | [**README-flutter.md**](./README-flutter.md) - install, the async engine API, embedded pickers and native dialogs | [`nepali_date_picker_kmp`](https://pub.dev/packages/nepali_date_picker_kmp) |
+| **Flutter / Dart** | [**README-flutter.md**](./README-flutter.md) - every picker with its options, theming, events, the engine and the web ([live demo](https://shivathapaa.github.io/Nepali-Date-Picker/flutter/)) | [`nepali_date_picker_kmp`](https://pub.dev/packages/nepali_date_picker_kmp) |
 | **JavaScript / TypeScript / web** | [**README-js.md**](./README-js.md) - custom elements, attributes, events, theming, and the headless engine | [`@nepali-date-picker/web-component`](https://www.npmjs.com/package/@nepali-date-picker/web-component), [`@nepali-date-picker/core`](https://www.npmjs.com/package/@nepali-date-picker/core) |
 | **Python / backend** | [nepali_calendar_utils](https://github.com/shivathapaa/nepali_calendar_utils) | [PyPI](https://pypi.org/project/nepali_calendar_utils/) |
 
 Runnable demos for every one of these live in [`sample/`](./sample) (Android, desktop, web, Compose
 on iOS, native SwiftUI, Flutter, and the web components). See the [samples guide](./sample/README.md).
 
-Live: the [Compose demo](https://shivathapaa.github.io/Nepali-Date-Picker/), the
-[web-component demo](https://shivathapaa.github.io/Nepali-Date-Picker/demo/), and the
-[API reference](https://shivathapaa.github.io/Nepali-Date-Picker/api/).
-
 <br>
 
 <details>
   <summary><b>Table of Contents</b></summary>
 
+* [Screenshots](#screenshots)
+* [Quick start](#quick-start)
+* [Make it yours](#make-it-yours)
 * [Documentation for other platforms](#documentation-for-other-platforms)
 * [Design overview](#design-overview)
 * [Types and features](#types-and-features)
@@ -103,7 +168,6 @@ Live: the [Compose demo](https://shivathapaa.github.io/Nepali-Date-Picker/), the
 * [Migrating](#migrating)
     * [From 2.6.x to 3.0.x](#from-26x-to-30x)
     * [From the 3.1.0 holiday API](#from-the-310-holiday-api)
-* [Screenshots](#screenshots)
 * [Support](#support)
 * [License](#license)
 </details>
@@ -123,10 +187,11 @@ from common Kotlin Multiplatform code.
 
 ## Types and features
 
-The library is not limited to the picker UI. The `-core` artifact is a complete Bikram Sambat
-engine that works without any Compose UI.
+Everything the library offers, by area. The `-core` artifact is a complete Bikram Sambat engine that
+works without any UI. Open a group for its types.
 
-### Data and conversion
+<details>
+  <summary><b>Data and conversion</b></summary>
 
 - `CustomCalendar` - A fully resolved date in either calendar: year, month, day, `era`, the month's shape, and the day's position in week, month and year.
 - `SimpleDate` / `SimpleTime` - A plain year/month/day and a plain wall clock, for when a full `CustomCalendar` says more than you mean.
@@ -137,16 +202,20 @@ engine that works without any Compose UI.
 - `MonthCalendar` - Calendar-agnostic month geometry, the shape a grid is laid out from in either calendar. _(3.2.0)_
 - `NepaliDateConverter` - The public facade over the engine: BS to AD conversion and back, month details and whole-month batch conversion, date arithmetic, comparison, days between two dates, ISO 8601 in both directions, and six formatting entry points.
 - `NepaliCalendarDefaults` - The supported year ranges, the boundary calendars, and the exact convertible Gregorian window.
+</details>
 
-### Localization
+<details>
+  <summary><b>Localization</b></summary>
 
 - `NepaliDateLocale` - Language, date format style, weekday-name width, month-name width and digit script in one value.
 - `NepaliDatePickerLang` - `{ ENGLISH, NEPALI }`, carrying every label, month name and weekday name the picker draws.
 - `DigitScript` - `{ LATIN, DEVANAGARI }`. Decouples the numeral script from the language, so locales that share the Devanagari digits (Maithili, Newari, Hindi, Marathi, Bhojpuri) reuse the same rendering. Comes with `String.localizeDigits(...)` and `String.toLatinDigits()`. _(3.1.0)_
 - `NepaliDateFormatter` - Text-field parse and format primitive with slash and dash patterns (`YYYY_...`, `DD_...`) that accepts both Latin and Devanagari input. `YYYY_DASH_MM_DASH_DD` with `LATIN` is also the canonical `SimpleDate` wire form. _(3.1.0)_
 - `NepaliTimeFormatter` - The matching time-of-day primitive: `format` and `parse` for `HH:mm:ss` with an optional nine-digit fractional part, the form a `SimpleTime` takes on the wire. Ships on every target, so Swift and JavaScript reach it without `kotlinx-serialization`. _(3.3.0)_
+</details>
 
-### Events and working days _(3.3.0)_
+<details>
+  <summary><b>Events and working days (3.3.0)</b></summary>
 
 - `NepaliCalendarEvent` / `NepaliEventKind` - One thing on one Bikram Sambat day: a public holiday, a festival, a school programme, a deadline, a birthday. `closesOffices` says whether the institution is actually shut for it, and `id` / `payload` carry an app's own record back untouched. An event covers one day, so `spanningDays(10)` and `spanningThrough(end)` expand one that runs longer into per-day entries.
 - `NepaliEventProvider` - The SPI an app implements to supply events. **No event data ships with the library, by design.** `plus` and `filtered` compose a national list with an institution's own.
@@ -157,14 +226,18 @@ engine that works without any Compose UI.
 
 The 3.1.0 `holiday` package remains as deprecated aliases, so old imports keep resolving. See
 [Migrating from the 3.1.0 holiday API](#from-the-310-holiday-api).
+</details>
 
-### Serialization _(optional)_
+<details>
+  <summary><b>Serialization (optional)</b></summary>
 
 - `nepali-date-picker-serialization` provides `KSerializer`s for `SimpleDate`, `SimpleTime`, `CustomCalendar`, `NepaliMonthCalendar`, `MonthCalendar`, `CalendarSystem`, `NepaliCalendarEvent`, `NepaliEventKind` and `NepaliDayStatus`, registered together by `NepaliDatePickerSerializersModule`. Kotlin-only by design: Swift and JavaScript consumers reach the identical payloads through `-core`'s formatters. See [Reading the same payload from Swift or JavaScript](#reading-the-same-payload-from-swift-or-javascript). _(3.2.0, extended in 3.3.0)_
 
 Every event carries two fields the library never reads: `id`, which correlates it to the app's own record and gathers a span into one line of a list, and `payload`, an opaque string. A calendar that shows pictures keeps its image URLs in the payload and draws them itself: the library hands the string back untouched when a day or a line is tapped, on Kotlin, Swift, Android views, Flutter and the browser alike, and never fetches anything.
+</details>
 
-### Picker UI
+<details>
+  <summary><b>Picker UI</b></summary>
 
 Calendar-grid pickers:
 - `NepaliDatePicker()` - Pick a Nepali date via a calendar UI which displays Nepali dates. Takes `secondaryDateLocale` to pair every day with the other calendar, `showCalendarSystemToggle` for the `B.S.` / `A.D.` switch, and `showAdjacentMonthDays` to fill the grid's empty cells with the neighbouring months. _(3.2.0)_
@@ -198,6 +271,7 @@ Styling and state:
 - `rememberNepaliDatePickerState()` / `rememberNepaliDateRangePickerState()` - Read, write and manage the picker state, saved across configuration changes. Both have a plain factory twin for use outside composition.
 
 > Anything marked _(experimental)_ requires `@OptIn(ExperimentalNepaliDatePickerApi::class)` and may change in a future release.
+</details>
 
 ## Using in your projects
 
@@ -416,12 +490,12 @@ way a real project would:
 
 | Sample | What it shows | Run |
 | --- | --- | --- |
-| [`composeApp`](./sample/composeApp) | The shared Compose showcase: every picker, field, dialog and utility | `./gradlew :sample:composeApp:run` |
+| [`composeApp`](./sample/composeApp) | The shared Compose showcase: every picker, field, dialog and utility ([live](https://shivathapaa.github.io/Nepali-Date-Picker/)) | `./gradlew :sample:composeApp:run` |
 | [`androidApp`](./sample/androidApp) | The showcase in a real Android app | `./gradlew :sample:androidApp:installDebug` |
 | [`iosApp`](./sample/iosApp) | Compose Multiplatform hosted in SwiftUI | Open `sample/iosApp/iosApp.xcodeproj` |
 | [`iosSwiftApp`](./sample/iosSwiftApp) | A native SwiftUI app consuming the XCFramework | Open `sample/iosSwiftApp/iosSwiftApp.xcodeproj` |
-| [`jsApp`](./sample/jsApp) | The web components and the headless engine | `cd js && npm run build`, then `cd sample/jsApp && npm run dev` |
-| [`flutterApp`](./sample/flutterApp) | The Flutter showcase over the plugin, Android, iOS and web | `./gradlew publishToMavenLocal`, then `cd sample/flutterApp && flutter run` |
+| [`jsApp`](./sample/jsApp) | The web components and the headless engine ([live](https://shivathapaa.github.io/Nepali-Date-Picker/demo/)) | `cd js && npm run build`, then `cd sample/jsApp && npm run dev` |
+| [`flutterApp`](./sample/flutterApp) | The Flutter showcase over the plugin, Android, iOS and web ([live](https://shivathapaa.github.io/Nepali-Date-Picker/flutter/)) | `./gradlew publishToMavenLocal`, then `cd sample/flutterApp && flutter run` |
 
 Prerequisites and the details for each are in the [samples guide](./sample/README.md).
 
@@ -892,7 +966,12 @@ NepaliDateConverter.getNepaliCalendar(2082, 4, 16) // returns CustomCalendar
 val totalDaysInMagh2081 = NepaliDateConverter.getTotalDaysInNepaliMonth(2081, 10) // returns 30 (Int)
 
 val getCompleteDetailsOfAsar2078Month = NepaliDateConverter.getNepaliMonthCalendar(2078, 3) // returns NepaliMonthCalendar
+
+val totalDaysInFebruary2024 = NepaliDateConverter.getTotalDaysInEnglishMonth(2024, 2) // returns 29 (Int)
 ```
+
+`toMonthCalendar()` turns a `NepaliMonthCalendar` into the calendar-agnostic `MonthCalendar`, and
+`toNepaliMonthCalendar()` turns it back.
 
 ### Add or subtract days
 
@@ -1463,106 +1542,6 @@ A typealias cannot rename a member, so an **implementation** of the old provider
 Swift consumers have to rename the types as well. A Kotlin typealias produces no Objective-C name,
 so none of the old names reaches Swift at all. See
 [README-spm.md](./README-spm.md#migrating-from-310).
-
-## Screenshots
-
-Every shot below is the sample app in [`sample/`](./sample) on a real device, simulator, window or
-browser.
-
-### One engine, six samples
-
-The same calendar on Android, on iOS twice (once as Compose Multiplatform, once as native SwiftUI
-over the XCFramework), on the desktop JVM, in the browser as Compose for Web, and in the browser as
-a framework-agnostic custom element.
-
-<p align="center">
-  <img src=".github/assets/screenshots/platform-android.png" alt="The Nepali date picker on Android" width="23%">&nbsp;
-  <img src=".github/assets/screenshots/platform-ios-compose.png" alt="The same picker on iOS through Compose Multiplatform" width="23%">&nbsp;
-  <img src=".github/assets/screenshots/platform-ios-swiftui.png" alt="The same picker in a native SwiftUI app" width="23%">
-</p>
-<p align="center">
-  <em>Android &nbsp;·&nbsp; iOS (Compose Multiplatform) &nbsp;·&nbsp; iOS (native SwiftUI)</em>
-</p>
-
-<p align="center">
-  <img src=".github/assets/screenshots/platform-desktop.png" alt="The picker in a desktop JVM window" width="46%">&nbsp;
-  <img src=".github/assets/screenshots/platform-web-compose.png" alt="The picker running as Compose for Web" width="46%">
-</p>
-<p align="center">
-  <em>Desktop (JVM) &nbsp;·&nbsp; Web (Compose / Wasm)</em>
-</p>
-
-<p align="center">
-  <img src=".github/assets/screenshots/platform-web-component.png" alt="The web-component showcase in a browser" width="70%">
-</p>
-<p align="center">
-  <em>Web (<code>&lt;nepali-date-picker&gt;</code> custom element, no framework)</em>
-</p>
-
-### Pickers
-
-A calendar grid, the same grid localized into Nepali with Devanagari digits, Bikram Sambat with the
-Gregorian day under each cell, the scrolling wheel, a compact field with a dropdown calendar, a
-range in a modal, a modal single-date dialog, and typed entry.
-
-<p align="center">
-  <img src=".github/assets/screenshots/picker-nepali.png" alt="The picker in Nepali with Devanagari digits" width="19%">&nbsp;
-  <img src=".github/assets/screenshots/picker-dual-date.png" alt="Bikram Sambat days paired with their Gregorian day" width="19%">&nbsp;
-  <img src=".github/assets/screenshots/picker-wheel.png" alt="The wheel picker" width="19%">&nbsp;
-  <img src=".github/assets/screenshots/picker-range.png" alt="A date range selected in a modal dialog" width="19%">&nbsp;
-  <img src=".github/assets/screenshots/picker-dialog.png" alt="The single-date picker in a modal dialog" width="19%">
-</p>
-<p align="center">
-  <img src=".github/assets/screenshots/picker-fields.png" alt="Typed date entry fields" width="19%">&nbsp;
-  <img src=".github/assets/screenshots/picker-docked.png" alt="The docked field with its dropdown calendar open" width="24%">
-</p>
-
-### Events and closures
-
-A provider supplies the days. The picker colours a closed day, dots an event, and layers the two;
-`NepaliCalendarPolicy` answers the working-day arithmetic behind it. No event data ships with the
-library.
-
-<p align="center">
-  <img src=".github/assets/screenshots/events-android.png" alt="A school week with two weekly closures marked" width="21%">&nbsp;
-  <img src=".github/assets/screenshots/events-web.png" alt="Holidays and events marked in the web component" width="30%">
-</p>
-
-### Theming
-
-The pickers take every colour from `MaterialTheme.colorScheme`, so a palette swap restyles the
-grids, the fields, the dialogs and the event markers together. The same six palettes drive the
-Compose sample, the SwiftUI sample and the web components.
-
-<p align="center">
-  <img src=".github/assets/screenshots/theme-default-light.png" alt="The default palette, light" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-green-light.png" alt="A green palette, light" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-blue-light.png" alt="A blue palette, light" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-orange-light.png" alt="An orange palette, light" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-red-light.png" alt="A red palette, light" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-yellow-light.png" alt="A yellow palette, light" width="15%">
-</p>
-<p align="center">
-  <img src=".github/assets/screenshots/theme-default-dark.png" alt="The default palette, dark" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-green-dark.png" alt="A green palette, dark" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-blue-dark.png" alt="A blue palette, dark" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-orange-dark.png" alt="An orange palette, dark" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-red-dark.png" alt="A red palette, dark" width="15%">&nbsp;
-  <img src=".github/assets/screenshots/theme-yellow-dark.png" alt="A yellow palette, dark" width="15%">
-</p>
-
-### Dark mode
-
-Light and dark are the same code path: the scheme changes, nothing else does.
-
-<p align="center">
-  <img src=".github/assets/screenshots/dark-android.png" alt="The picker in dark mode on Android" width="21%">&nbsp;
-  <img src=".github/assets/screenshots/dark-ios-swiftui.png" alt="The picker in dark mode in a SwiftUI app" width="21%">&nbsp;
-  <img src=".github/assets/screenshots/dark-desktop.png" alt="The picker in dark mode on the desktop" width="44%">
-</p>
-
-> Reproduce any of these by running the sample for that platform and using the appearance menu in
-> its top bar. See the [samples guide](./sample/README.md).
 
 ## Support
 

@@ -1,13 +1,23 @@
 # Nepali Date Picker - Swift Package Manager (iOS, macOS engine)
 
 <p align="center">
-  <img src=".github/assets/nepaliDatePickerBanner.png" alt="" width="100%">
+  <img src=".github/assets/nepaliDatePickerBanner.png" alt="Nepali date pickers in several colours, in English and in Nepali" width="100%">
 </p>
 
 A **Bikram Sambat (Nepali) date picker** for iOS, plus a headless **BS ↔ AD conversion, comparison
 and formatting engine** for iOS and macOS. The pickers are the same Material3-aligned Compose
 Multiplatform UI that ships to Android, hosted inside a `UIViewController` so SwiftUI and UIKit can
 embed them directly.
+
+| Calendar | Range | Wheel |
+| :---: | :---: | :---: |
+| <img src=".github/assets/pickers/picker.png" alt="A month of Poush 2083 with the 22nd selected" width="240"> | <img src=".github/assets/pickers/range.png" alt="Poush 12 to 23 selected as a range" width="240"> | <img src=".github/assets/pickers/wheel.png" alt="Scrolling wheels for year, month and day" width="240"> |
+| [Calendar picker](#calendar-picker) | [Range picker](#range-picker) | [Wheel picker](#wheel-picker) |
+
+| Dialog | Dropdown field | Month calendar |
+| :---: | :---: | :---: |
+| <img src=".github/assets/pickers/dialog.png" alt="The picker in a dialog" width="240"> | <img src=".github/assets/pickers/docked.png" alt="A text field with a calendar open under it" width="240"> | <img src=".github/assets/pickers/calendar.png" alt="A month with both calendars' dates and its events listed below" width="240"> |
+| [Dialogs](#dialogs) | [Docked picker](#docked-picker) | [The browsable calendar](#the-browsable-calendar) |
 
 <p align="center">
   <a href="https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases">

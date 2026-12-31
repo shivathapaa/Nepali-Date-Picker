@@ -1,13 +1,23 @@
 # Nepali-Date-Picker-SPM
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/nepaliDatePickerBanner.png" alt="" width="100%">
+  <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/nepaliDatePickerBanner.png" alt="Nepali date pickers in several colours, in English and in Nepali" width="100%">
 </p>
 
 The Swift Package Manager distribution of the
 [Nepali Date Picker](https://github.com/shivathapaa/Nepali-Date-Picker): a **Bikram Sambat (Nepali)
 date picker and month calendar** for iOS, plus a headless **BS to AD conversion, comparison and
 formatting engine** for iOS and macOS.
+
+| Calendar | Range | Wheel |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/picker.png" alt="A month of Poush 2083 with the 22nd selected" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/range.png" alt="Poush 12 to 23 selected as a range" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/wheel.png" alt="Scrolling wheels for year, month and day" width="240"> |
+| [Calendar picker](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#calendar-picker) | [Range picker](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#range-picker) | [Wheel picker](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#wheel-picker) |
+
+| Dialog | Dropdown field | Month calendar |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/dialog.png" alt="The picker in a dialog" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/docked.png" alt="A text field with a calendar open under it" width="240"> | <img src="https://raw.githubusercontent.com/shivathapaa/Nepali-Date-Picker/main/.github/assets/pickers/calendar.png" alt="A month with both calendars' dates and its events listed below" width="240"> |
+| [Dialogs](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#dialogs) | [Docked picker](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#docked-picker) | [The browsable calendar](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#the-browsable-calendar) |
 
 <p align="center">
   <a href="https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases">

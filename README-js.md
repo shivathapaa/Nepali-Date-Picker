@@ -1,4 +1,8 @@
-# Nepali Date Picker
+# Nepali Date Picker for the web
+
+<p align="center">
+  <img src=".github/assets/nepaliDatePickerBanner.png" alt="Nepali date pickers in several colours, in English and in Nepali" width="100%">
+</p>
 
 [![npm web-component](https://img.shields.io/npm/v/@nepali-date-picker/web-component?label=npm%20web-component&logo=npm&color=CB3837)](https://www.npmjs.com/package/@nepali-date-picker/web-component)
 [![npm core](https://img.shields.io/npm/v/@nepali-date-picker/core?label=npm%20core&logo=npm&color=CB3837)](https://www.npmjs.com/package/@nepali-date-picker/core)
@@ -8,7 +12,34 @@ A **Bikram Sambat (Nepali) date picker** for the web, plus a headless **BS ↔ A
 formatting engine**. Works in **React, Vue, Angular, Svelte, plain HTML, and Node** - standard DOM
 custom elements, no framework required.
 
-**[▶ Live demo](https://shivathapaa.github.io/Nepali-Date-Picker/demo/)** - every variant and option.
+**[Live demo](https://shivathapaa.github.io/Nepali-Date-Picker/demo/)** - every variant and option.
+
+| Calendar | Range | Wheel |
+| :---: | :---: | :---: |
+| <img src=".github/assets/pickers/web-picker.png" alt="A month of Poush 2083 with the 22nd selected" width="240"> | <img src=".github/assets/pickers/web-range.png" alt="Poush 12 to 23 selected as a range" width="240"> | <img src=".github/assets/pickers/web-wheel.png" alt="Scrolling wheels for year, month and day" width="240"> |
+| `<nepali-date-picker>` | `<nepali-date-range-picker>` | `<nepali-wheel-date-picker>` |
+
+| Dropdown field | Typed fields | Month calendar |
+| :---: | :---: | :---: |
+| <img src=".github/assets/pickers/web-docked.png" alt="A text field with a calendar open under it" width="240"> | <img src=".github/assets/pickers/web-field.png" alt="A date field and a pair of range fields" width="240"> | <img src=".github/assets/pickers/web-calendar.png" alt="A month with both calendars' dates and its events listed below" width="240"> |
+| `<nepali-date-picker-docked>` | `<nepali-date-field>` | `<nepali-calendar>` |
+
+There is also a dialog, `<nepali-date-picker-dialog>`, and a pair of range fields,
+`<nepali-date-range-field>`.
+
+Paste this into an HTML file and open it:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@nepali-date-picker/web-component"></script>
+
+<nepali-date-picker show-secondary-date></nepali-date-picker>
+
+<script>
+  document.querySelector('nepali-date-picker').addEventListener('change', (event) => {
+    console.log(event.detail.bsIso, event.detail.adIso); // 2083-09-22 2027-01-06
+  });
+</script>
+```
 
 Two packages. Install whichever you need (the UI package already includes the engine):
 
