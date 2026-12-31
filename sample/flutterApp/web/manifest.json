@@ -3,10 +3,9 @@
     "short_name": "Nepali Date Picker",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Showcase for the nepali_date_picker_kmp Flutter plugin.",
-    "orientation": "portrait-primary",
+    "background_color": "#FEF7FF",
+    "theme_color": "#6750A4",
+    "description": "Nepali (Bikram Sambat) date pickers, a month calendar, events and date conversion for Flutter.",
     "prefer_related_applications": false,
     "icons": [
         {

@@ -91,8 +91,7 @@ class _SelectableDatesScreenState extends State<SelectableDatesScreen> {
         ),
         DemoSection(
           title: 'A window without its Saturdays',
-          subtitle: 'The same window with the weekly off day refused; rules '
-              'compose instead of crossing the bridge as code.',
+          subtitle: 'The same thirty days with every Saturday refused.',
           child: NepaliDatePicker(
             selectableDates: NepaliSelectableDates(
               minDate: today,

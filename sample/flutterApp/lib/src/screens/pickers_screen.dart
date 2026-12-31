@@ -2,6 +2,7 @@
 // Use of this source code is governed by the MPL 2.0 license that can be
 // found in the LICENSE file.
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
@@ -42,8 +43,10 @@ class _PickersScreenState extends State<PickersScreen> {
         children: [
           DemoSection(
             title: 'Default picker',
-            subtitle: 'No initial selection. The mode toggle switches between '
-                'calendar and typed input.',
+            subtitle: kIsWeb
+                ? 'No initial selection. Today is outlined.'
+                : 'No initial selection. The mode toggle switches between '
+                    'calendar and typed input.',
             child: Column(children: [
               NepaliDatePicker(
                 onDateSelected: (date) =>
@@ -97,8 +100,10 @@ class _PickersScreenState extends State<PickersScreen> {
           ),
           DemoSection(
             title: 'Range picker',
-            subtitle: 'A ten-day range pre-selected, months stacked '
-                'vertically the Material way.',
+            subtitle: kIsWeb
+                ? 'A ten-day range, already selected.'
+                : 'A ten-day range pre-selected, months stacked '
+                    'vertically the Material way.',
             child: Column(children: [
               NepaliDateRangePicker(
                 initialSelectedStartDate: SampleDefaults.preselectedDate,
@@ -115,7 +120,7 @@ class _PickersScreenState extends State<PickersScreen> {
           ),
           DemoSection(
             title: 'Range with Gregorian dates',
-            subtitle: 'Horizontal paging, and both calendars on every day.',
+            subtitle: 'One month at a time, and both calendars on every day.',
             child: Column(children: [
               NepaliDateRangePicker(
                 showMonthsVertically: false,

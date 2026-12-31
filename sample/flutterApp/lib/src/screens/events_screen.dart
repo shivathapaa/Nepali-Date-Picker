@@ -2,6 +2,7 @@
 // Use of this source code is governed by the MPL 2.0 license that can be
 // found in the LICENSE file.
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
@@ -109,16 +110,19 @@ class _EventsScreenState extends State<EventsScreen> {
               value: _markEvents,
               onChanged: (value) => setState(() => _markEvents = value),
             ),
-            SwitchListTile(
-              title: const Text('Tint the day container'),
-              value: _tintContainer,
-              onChanged: (value) => setState(() => _tintContainer = value),
-            ),
-            SwitchListTile(
-              title: const Text('Dot the weekly off day'),
-              value: _indicateWeeklyOff,
-              onChanged: (value) => setState(() => _indicateWeeklyOff = value),
-            ),
+            if (!kIsWeb) ...[
+              SwitchListTile(
+                title: const Text('Tint the day container'),
+                value: _tintContainer,
+                onChanged: (value) => setState(() => _tintContainer = value),
+              ),
+              SwitchListTile(
+                title: const Text('Dot the weekly off day'),
+                value: _indicateWeeklyOff,
+                onChanged: (value) =>
+                    setState(() => _indicateWeeklyOff = value),
+              ),
+            ],
             SwitchListTile(
               title: const Text('Describe events for accessibility'),
               value: _describeEvents,
@@ -134,7 +138,9 @@ class _EventsScreenState extends State<EventsScreen> {
         ),
         DemoSection(
           title: 'Colours of your own',
-          subtitle: 'Every palette slot overridden and the container tinted.',
+          subtitle: kIsWeb
+              ? 'A colour for the weekly off day and for each kind of event.'
+              : 'Every palette slot overridden and the container tinted.',
           child: NepaliDatePicker(events: branded, onDateSelected: (_) {}),
         ),
         DemoSection(
@@ -154,7 +160,7 @@ class _EventsScreenState extends State<EventsScreen> {
         ),
         DemoSection(
           title: 'The range calendar',
-          subtitle: 'Horizontal paging with the same marking.',
+          subtitle: 'One month at a time with the same marking.',
           child: NepaliDateRangePicker(
             showMonthsVertically: false,
             events: officeWeek,

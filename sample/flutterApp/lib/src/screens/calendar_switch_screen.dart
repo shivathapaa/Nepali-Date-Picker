@@ -153,7 +153,7 @@ class _CalendarSwitchScreenState extends State<CalendarSwitchScreen> {
           ),
           DemoSection(
             title: 'Range picker, switchable',
-            subtitle: 'A pre-selected week, horizontal paging, and the '
+            subtitle: 'A pre-selected week, one month at a time, and the '
                 'system toggle.',
             child: Column(children: [
               NepaliDateRangePicker(

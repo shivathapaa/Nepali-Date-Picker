@@ -53,7 +53,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         DemoSection(
           title: 'A calendar and what is on it',
           subtitle: 'The day written out and the month listed under the grid, '
-              'drawn natively so all three read one policy.',
+              'all three from the same events.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -72,10 +72,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
         DemoSection(
           title: 'What an event can carry',
-          subtitle: 'The bridge hands an event back with its id and payload '
-              'untouched. The card above is this sample reading its own JSON '
-              'out of that payload: a colour, an icon, tags, a venue and image '
-              'links it could fetch.',
+          subtitle: 'An event comes back with its id and payload untouched. '
+              'The card above is this sample reading its own JSON out of that '
+              'payload: a colour, an icon, tags, a venue and image links it '
+              'could fetch.',
           child: Text(_tapped?.payload ?? 'Tap a line of the list above.'),
         ),
         DemoSection(

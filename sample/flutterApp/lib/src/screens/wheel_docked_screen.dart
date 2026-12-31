@@ -2,6 +2,7 @@
 // Use of this source code is governed by the MPL 2.0 license that can be
 // found in the LICENSE file.
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
@@ -66,9 +67,13 @@ class _WheelDockedScreenState extends State<WheelDockedScreen> {
             ]),
           ),
           DemoSection(
-            title: 'Docked with a compact format',
-            subtitle: 'The field writes a compact year-first date and drops '
-                'the today button.',
+            title: kIsWeb
+                ? 'Docked without a today button'
+                : 'Docked with a compact format',
+            subtitle: kIsWeb
+                ? 'The same field, its calendar without the shortcut.'
+                : 'The field writes a compact year-first date and drops '
+                    'the today button.',
             child: Column(children: [
               NepaliDatePickerDocked(
                 label: 'Date',

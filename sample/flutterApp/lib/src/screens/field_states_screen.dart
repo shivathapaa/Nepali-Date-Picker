@@ -2,6 +2,7 @@
 // Use of this source code is governed by the MPL 2.0 license that can be
 // found in the LICENSE file.
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
@@ -137,8 +138,10 @@ class _FieldStatesScreenState extends State<FieldStatesScreen> {
         ),
         DemoSection(
           title: 'The filled style and its own words',
-          subtitle: 'Nepali labels, placeholder and dialog buttons on the '
-              'filled variant.',
+          subtitle: kIsWeb
+              ? 'A Nepali label and placeholder on the filled variant.'
+              : 'Nepali labels, placeholder and dialog buttons on the '
+                  'filled variant.',
           child: NepaliDateField(
             outlined: false,
             locale: SampleDefaults.nepali,

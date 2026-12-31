@@ -2,6 +2,7 @@
 // Use of this source code is governed by the MPL 2.0 license that can be
 // found in the LICENSE file.
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nepali_date_picker_kmp/nepali_date_picker_kmp.dart';
 
@@ -59,8 +60,11 @@ class _CustomizationScreenState extends State<CustomizationScreen> {
         children: [
           DemoSection(
             title: 'Locale',
-            subtitle: 'Language, name lengths and the digit script, the four '
-                'axes one NepaliDateLocale carries.',
+            subtitle: kIsWeb
+                ? 'What one NepaliDateLocale carries. The text below follows '
+                    'all four; the picker follows the language.'
+                : 'Language, name lengths and the digit script, the four '
+                    'axes one NepaliDateLocale carries.',
             child: Column(children: [
               _segmented<NepaliLanguage>(
                 label: 'Language',
@@ -95,7 +99,7 @@ class _CustomizationScreenState extends State<CustomizationScreen> {
                 label: 'Digits',
                 value: _digitScript,
                 options: const [
-                  (null, 'Locale default'),
+                  (null, 'Default'),
                   (DigitScript.latin, 'Latin'),
                   (DigitScript.devanagari, 'Devanagari'),
                 ],
@@ -107,32 +111,28 @@ class _CustomizationScreenState extends State<CustomizationScreen> {
             title: 'Format style',
             subtitle: 'Every preset shape, applied to today.',
             child: Column(children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: DropdownButton<NepaliDateFormatStyle>(
-                  value: _dateFormat,
-                  isExpanded: true,
-                  onChanged: (style) {
-                    if (style != null) _update(() => _dateFormat = style);
-                  },
-                  items: [
-                    for (final style in NepaliDateFormatStyle.values)
-                      DropdownMenuItem(value: style, child: Text(style.name)),
-                  ],
-                ),
+              ChoiceWrap<NepaliDateFormatStyle>(
+                value: _dateFormat,
+                options: [
+                  for (final style in NepaliDateFormatStyle.values)
+                    (style, style.name),
+                ],
+                onChanged: (style) => _update(() => _dateFormat = style),
               ),
               LabeledValue('Today', _today),
             ]),
           ),
           DemoSection(
             title: 'Picker chrome',
-            subtitle: 'The header toggles the picker itself carries.',
+            subtitle: 'What the picker shows around its grid.',
             child: Column(children: [
-              SwitchListTile(
-                title: const Text('Show mode toggle'),
-                value: _showModeToggle,
-                onChanged: (value) => setState(() => _showModeToggle = value),
-              ),
+              if (!kIsWeb)
+                SwitchListTile(
+                  title: const Text('Show mode toggle'),
+                  value: _showModeToggle,
+                  onChanged: (value) =>
+                      setState(() => _showModeToggle = value),
+                ),
               SwitchListTile(
                 title: const Text('Show today button'),
                 value: _showTodayButton,
@@ -142,8 +142,7 @@ class _CustomizationScreenState extends State<CustomizationScreen> {
           ),
           DemoSection(
             title: 'Live picker',
-            subtitle: 'Rebuilt for every choice above; the key is the whole '
-                'configuration.',
+            subtitle: 'Follows every choice above.',
             child: NepaliDatePicker(
               key: ValueKey('$_language-$_dateFormat-$_weekDayName-'
                   '$_monthName-$_digitScript-$_showModeToggle-'
@@ -164,11 +163,14 @@ class _CustomizationScreenState extends State<CustomizationScreen> {
     required ValueChanged<T> onChanged,
   }) =>
       Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-        child: Row(children: [
-          SizedBox(width: 88, child: Text(label)),
-          Expanded(
-            child: SegmentedButton<T>(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(label),
+            const SizedBox(height: 4),
+            SegmentedButton<T>(
+              showSelectedIcon: false,
               segments: [
                 for (final (option, text) in options)
                   ButtonSegment(value: option, label: Text(text)),
@@ -176,7 +178,7 @@ class _CustomizationScreenState extends State<CustomizationScreen> {
               selected: {value},
               onSelectionChanged: (selection) => onChanged(selection.first),
             ),
-          ),
-        ]),
+          ],
+        ),
       );
 }
